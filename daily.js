@@ -159,7 +159,10 @@ function renderRoutine(){
   select.innerHTML='<option value="inicial">Inicial: suave</option><option value="medio">Intermedio: un poco más</option><option value="alto">Activo: más volumen</option>';
   const label=document.createElement('label');label.htmlFor='vemNivel';label.textContent='Elegí una intensidad que te resulte cómoda';
   container.before(label,select);
-  select.addEventListener('change',()=>{save('vem_nivel',select.value);renderRoutine();renderHome()});
+  select.addEventListener('change',()=>{
+   if(!save('vem_nivel',select.value)){select.value=preferences().level;return}
+   renderRoutine();renderHome();
+  });
  }
  select.value=p.level;
  const steps=['Entrada en calor: 3 minutos de marcha y movilidad suave.'].concat(r.steps,['Vuelta a la calma: respiración normal y movimientos suaves.']);
@@ -168,7 +171,13 @@ function renderRoutine(){
  container.querySelectorAll('input').forEach(input=>input.addEventListener('change',()=>{
   const data=read('vf_rutina',{});
   data[dateKey(today())]=Array.from(container.querySelectorAll('input:checked'),x=>x.value);
-  save('vf_rutina',data);renderHome();
+  if(!save('vf_rutina',data)){
+   // No mostrar una casilla como completada si no pudo guardarse.
+   const previous=read('vf_rutina',{})[dateKey(today())]||[];
+   container.querySelectorAll('input').forEach(box=>{box.checked=previous.includes(box.value)});
+   return;
+  }
+  renderHome();
  }));
  const note=card.querySelector('.muted');
  if(note)note.textContent='Avanzás de nivel después de varios días completados, no por el paso del tiempo. Podés reducir intensidad o descansar. Si tenés dolor de pecho, mareos, dificultad para respirar, enfermedad cardiovascular o indicación médica, no hagas la rutina sin evaluación profesional.';
