@@ -154,8 +154,8 @@ button.secondary{background:#fff;color:#176b4d;border:1px solid #176b4d;border-r
 
 <section id="progreso" class="hidden">
 <div class="card"><h2>Tus avances</h2><p class="muted">Registrá los datos que te resulten útiles. El peso es opcional: los hábitos, la energía y la constancia también importan.</p>
-<label>🥗 ¿Qué comiste hoy?</label><input id="comidaDia" maxlength="300" placeholder="Anotá tus comidas"><label>💧 Vasos de agua</label><input id="aguaDia" type="number" min="0" max="50" placeholder="Ej. 6"><label>🚶 Minutos de movimiento</label><input id="movimientoDia" type="number" min="0" max="1440" placeholder="Ej. 20"><label>Peso en kg (opcional)</label><input id="peso" type="number" min="1" max="500" step="0.1" placeholder="Ej. 80,5">
-<label>Nota del día</label><input id="nota" maxlength="180" placeholder="Ej. Caminé y dormí mejor">
+<label for="comidaDia">🥗 ¿Qué comiste hoy?</label><input id="comidaDia" maxlength="300" placeholder="Anotá tus comidas"><label for="aguaDia">💧 Vasos de agua</label><input id="aguaDia" type="number" min="0" max="50" placeholder="Ej. 6"><label for="movimientoDia">🚶 Minutos de movimiento</label><input id="movimientoDia" type="number" min="0" max="1440" placeholder="Ej. 20"><label for="peso">Peso en kg (opcional)</label><input id="peso" type="number" min="1" max="500" step="0.1" placeholder="Ej. 80,5">
+<label for="nota">Nota del día</label><input id="nota" maxlength="180" placeholder="Ej. Caminé y dormí mejor">
 <button class="primary" id="registrar">Guardar registro de hoy</button>
 </div>
 <div class="card"><h2>Tu historial</h2><div id="historial"><p class="muted">Todavía no hay registros.</p></div><button class="primary" id="borrar" style="background:#7b4747">Borrar historial</button></div>
@@ -224,25 +224,25 @@ button.secondary{background:#fff;color:#176b4d;border:1px solid #176b4d;border-r
 <div class="card">
 <h2>Tu plan personalizado</h2>
 <p>Contanos tus preferencias para recibir ideas prácticas de alimentación y movimiento.</p>
-<label>Tu objetivo</label>
+<label for="ppObjetivo">Tu objetivo</label>
 <select id="ppObjetivo">
 <option value="habitos">Mejorar mis hábitos</option>
 <option value="grasa">Reducir grasa corporal gradualmente</option>
 <option value="fuerza">Mejorar fuerza y condición física</option>
 </select>
-<label>Tu edad</label>
+<label for="ppEdad">Tu edad</label>
 <input id="ppEdad" type="number" min="18" max="100" placeholder="Edad (18 o más)">
-<label>Tipo de alimentación</label>
+<label for="ppAlimentacion">Tipo de alimentación</label>
 <select id="ppAlimentacion">
 <option value="variada">Variada</option>
 <option value="vegetariana">Vegetariana</option>
 </select>
-<label>Presupuesto para las comidas</label>
+<label for="ppPresupuesto">Presupuesto para las comidas</label>
 <select id="ppPresupuesto">
 <option value="ajustado">Ajustado: priorizar economía</option>
 <option value="medio">Moderado: más variedad</option>
 </select>
-<label>Nivel de actividad actual</label>
+<label for="ppActividad">Nivel de actividad actual</label>
 <select id="ppActividad">
 <option value="inicial">Estoy empezando</option>
 <option value="medio">Me muevo regularmente</option>
@@ -280,7 +280,12 @@ $('porcentaje').textContent=Math.round(n/4*100)+'%';
 $('barra').style.width=(n/4*100)+'%';
 const data=leer('vf_habitos',{});
 data[hoy()]=checks.filter(c=>c.checked).map(c=>c.value);
-if(persistir)guardar('vf_habitos',data);
+if(persistir&&!guardar('vf_habitos',data)){
+  // El progreso visible debe coincidir con el último guardado confirmado.
+  const previous=leer('vf_habitos',{})[hoy()]||[];
+  checks.forEach(c=>{c.checked=previous.includes(c.value)});
+  actualizarHabitos(false);
+}
 }
 function cargarRutina(){
 const r=leer('vf_rutina',{});
@@ -306,7 +311,10 @@ document.querySelectorAll('#habitos input').forEach(c=>c.onchange=actualizarHabi
 document.querySelectorAll('#rutina input').forEach(c=>c.onchange=()=>{
 const r=leer('vf_rutina',{});
 r[hoy()]=[...document.querySelectorAll('#rutina input:checked')].map(x=>x.value);
-guardar('vf_rutina',r);
+if(!guardar('vf_rutina',r)){
+  const previous=leer('vf_rutina',{})[hoy()]||[];
+  document.querySelectorAll('#rutina input').forEach(c=>{c.checked=previous.includes(c.value)});
+}
 });
 $('registrar').onclick=()=>{
 const peso=$('peso').value,nota=$('nota').value.trim();
@@ -383,8 +391,7 @@ function guardarPlanPersonalizado(){
     objetivo:$('ppObjetivo').value,
     alimentacion:$('ppAlimentacion').value,
     presupuesto:$('ppPresupuesto').value,
-    actividad:$('ppActividad').value,
-    html:$('resultadoPlan').innerHTML
+    actividad:$('ppActividad').value
   });
   if(guardado)alert('¡Plan guardado en este navegador!');
 }
