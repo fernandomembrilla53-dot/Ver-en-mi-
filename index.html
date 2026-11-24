@@ -266,13 +266,16 @@ const p=leer('vf_perfil',{});
 ['nombre','edad','objetivo','alimentacion'].forEach(k=>{if(p[k]!==undefined)$(k).value=p[k]});
 $('saludo').textContent=p.nombre?'¡Vamos, '+p.nombre+'! Cada paso cuenta.':'Tu plan empieza con pequeños hábitos.';
 }
+let fechaHabitos;
 function cargarHabitos(){
+fechaHabitos=hoy();
 const data=leer('vf_habitos',{});
 const valores=data[hoy()]||[];
 document.querySelectorAll('#habitos input').forEach(c=>c.checked=valores.includes(c.value));
 actualizarHabitos(false);
 }
 function actualizarHabitos(persistir=true){
+if(persistir&&fechaHabitos!==hoy()){cargarHabitos();return}
 const checks=[...document.querySelectorAll('#habitos input')];
 const n=checks.filter(c=>c.checked).length;
 $('contador').textContent=n+' de 4 hábitos completados';
