@@ -170,7 +170,9 @@ function renderRoutine(){
  container.innerHTML=steps.map((step,i)=>'<label class="item"><input type="checkbox" value="paso-'+i+'" '+(completed.includes('paso-'+i)?'checked':'')+'><span><strong>'+(i+1)+'. '+safe(step)+'</strong></span></label>').join('');
  container.querySelectorAll('input').forEach(input=>input.addEventListener('change',()=>{
   const data=read('vf_rutina',{});
-  data[dateKey(today())]=Array.from(container.querySelectorAll('input:checked'),x=>x.value);
+  // Una pantalla abierta durante medianoche no debe guardar la rutina anterior en el día nuevo.
+  if(dateKey(today())!==dateKey(now)){renderAll();if(typeof window.cargarHabitos==='function')window.cargarHabitos();return}
+  data[dateKey(now)]=Array.from(container.querySelectorAll('input:checked'),x=>x.value);
   if(!save('vf_rutina',data)){
    // No mostrar una casilla como completada si no pudo guardarse.
    const previous=read('vf_rutina',{})[dateKey(today())]||[];
