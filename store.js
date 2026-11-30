@@ -40,9 +40,27 @@ dialog.innerHTML = '<div class="shop-order-top"><h2 id="vem-order-title">Tu pedi
 document.body.append(dialog);
 const form = dialog.querySelector("#vem-order-form");
 const errorBox = dialog.querySelector("#vem-order-error");
+const qtyInput=dialog.querySelector('#vem-order-qty');
+const qtyLabel=dialog.querySelector('label[for="vem-order-qty"]');
+let cartMode=false;
+const cartKey='vem_carrito_v1';
+const loadCart=()=>{try{const data=JSON.parse(localStorage.getItem(cartKey)||'[]');return Array.isArray(data)?data.filter(x=>x&&typeof x.code==='string'&&x.code.length<=80&&Number.isInteger(x.qty)&&x.qty>=1&&x.qty<=20).slice(0,30):[]}catch{return []}};
+let cart=loadCart();
+const saveCart=()=>{try{localStorage.setItem(cartKey,JSON.stringify(cart))}catch{}refreshCart()};
+const cartButton=document.createElement('button');cartButton.type='button';cartButton.className='primary';cartButton.id='vemCartButton';cartButton.style.margin='10px 0';
+const cartStatus=document.createElement('p');cartStatus.className='muted';cartStatus.setAttribute('role','status');cartStatus.style.margin='4px 0 10px';
+const cartList=document.createElement('div');cartList.id='vemCartList';cartList.hidden=true;dialog.querySelector('.shop-order-choice').after(cartList);
+const addButton=document.createElement('button');addButton.type='button';addButton.className='secondary';addButton.textContent='Agregar al carrito';qtyInput.after(addButton);
+function refreshCart(){const n=cart.reduce((a,x)=>a+x.qty,0);cartButton.textContent='Mi carrito ('+n+')';cartButton.disabled=!n;cartStatus.textContent=n?'Podés reunir varios productos y enviarlos juntos por WhatsApp.':'';}
+function updateTotal(){const total=cart.reduce((n,x)=>{const p=catalog.find(y=>y.code===x.code);return n+(p?.price||0)*x.qty},0);return {total,unknown:cart.some(x=>!catalog.find(y=>y.code===x.code)?.price)}}
+function renderCart(){cartList.replaceChildren();for(const item of cart){const p=catalog.find(x=>x.code===item.code);const row=document.createElement('div');row.className='vem-cart-row';const label=document.createElement('div');const name=document.createElement('strong');name.textContent=p?.name||'Producto no disponible en el catálogo actual';const cost=document.createElement('small');cost.textContent=p?.price?money(p.price*item.qty)+' · precio orientativo':'Consultar precio';label.append(name,cost);const controls=document.createElement('div');controls.className='vem-cart-controls';const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.setAttribute('aria-label','Quitar una unidad de '+name.textContent);minus.onclick=()=>{item.qty--;cart=cart.filter(x=>x.qty>0);saveCart();renderCart()};const count=document.createElement('span');count.textContent=String(item.qty);const plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.disabled=item.qty>=20;plus.setAttribute('aria-label','Agregar una unidad de '+name.textContent);plus.onclick=()=>{item.qty++;saveCart();renderCart()};controls.append(minus,count,plus);row.append(label,controls);cartList.append(row)}const summary=document.createElement('p');summary.className='muted';const t=updateTotal();summary.textContent=cart.length?'Subtotal orientativo: '+money(t.total)+(t.unknown?' + productos a consultar':''):'Tu carrito está vacío.';cartList.append(summary);form.querySelector('[type=submit]').disabled=!cart.length||cart.some(x=>!catalog.some(p=>p.code===x.code));}
+function openCart(){cartMode=true;chosen=null;form.reset();errorBox.hidden=true;dialog.querySelector('#vem-order-title').textContent='Mi carrito';dialog.querySelector('.shop-order-choice').hidden=true;cartList.hidden=false;qtyInput.hidden=true;qtyInput.required=false;qtyLabel.hidden=true;addButton.hidden=true;renderCart();if(!dialog.open)dialog.showModal()}
+cartButton.onclick=openCart;
+addButton.onclick=()=>{if(!chosen)return;const qty=Number(qtyInput.value);if(!Number.isInteger(qty)||qty<1||qty>20){errorBox.textContent='Elegí entre 1 y 20 unidades.';errorBox.hidden=false;return}const existing=cart.find(x=>x.code===chosen.code);if(existing&&existing.qty+qty>20){errorBox.textContent='El máximo es 20 unidades por producto.';errorBox.hidden=false;return}if(!existing&&cart.length>=30){errorBox.textContent='El carrito admite hasta 30 productos distintos.';errorBox.hidden=false;return}if(existing)existing.qty+=qty;else cart.push({code:chosen.code,qty});saveCart();dialog.close();cartStatus.textContent='Agregaste '+chosen.name+' al carrito.'};
 let chosen = null;
 function openOrder(product) {
  chosen = product;
+ cartMode=false;cartList.hidden=true;dialog.querySelector('.shop-order-choice').hidden=false;qtyInput.hidden=false;qtyInput.required=true;qtyLabel.hidden=false;addButton.hidden=false;form.querySelector('[type=submit]').disabled=false;dialog.querySelector('#vem-order-title').textContent='Tu pedido';
  form.reset();
  errorBox.hidden = true;
  errorBox.textContent = "";
@@ -88,16 +106,16 @@ let category='Todos';
 const normalize=v=>String(v||'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function render(){grid.replaceChildren();const query=normalize(search.value.trim());const visible=catalog.filter(p=>(category==='Todos'||p.category===category)&&normalize(p.name+' '+p.description).includes(query));visible.forEach(p=>addTile(grid,p));if(!visible.length){const p=document.createElement('p');p.textContent='No encontramos productos con esa búsqueda.';grid.append(p)}}
 ['Todos',...new Set(catalog.map(p=>p.category))].forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.setAttribute('aria-pressed',String(c===category));b.onclick=()=>{category=c;categories.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()};categories.append(b)});
-search.addEventListener('input',render);filters.append(search,categories);preview.insertBefore(filters,grid);render();
+search.addEventListener('input',render);filters.append(search,categories);preview.insertBefore(filters,grid);preview.insertBefore(cartButton,grid);preview.insertBefore(cartStatus,grid);refreshCart();render();
 window.vemOpenProduct=code=>{const p=catalog.find(x=>x.code===code);if(p)openOrder(p)};
 form.addEventListener("submit",e => {
  e.preventDefault();
- if(!chosen || !form.reportValidity()) return;
+ if((!cartMode&&!chosen)||!form.reportValidity()) return;
  const fd = new FormData(form);
  const name = String(fd.get("nombre")||"").trim();
  const phone = String(fd.get("telefono")||"").trim();
  const digits = phone.replace(/\D/g,"");
- const qty = Number(fd.get("cantidad"));
+ const qty = cartMode?1:Number(fd.get("cantidad"));
  if(digits.length<8 || digits.length>15) {
   errorBox.textContent="Escribí un número de WhatsApp válido, con código de área.";
   errorBox.hidden=false;
@@ -110,16 +128,12 @@ form.addEventListener("submit",e => {
  }
  const delivery = String(fd.get("entrega")||"A coordinar");
  const notes = String(fd.get("aclaracion")||"").trim();
- const lines = [
-  "Hola, quiero hacer un pedido de Ver en Mi.",
-  "",
-  "Producto: "+chosen.name+(chosen.unit?" ("+chosen.unit+")":""),
-  "Cantidad: "+qty
- ];
- if(chosen.price)lines.push("Precio por unidad: "+money(chosen.price));
- // Las fotos del catálogo inicial no tienen nombres propios todavía.
- // Conservamos su enlace solo en ese caso para que puedan identificarlas.
- if(!chosen.price && chosen.code.startsWith("FOTO-"))lines.push("Foto elegida: "+chosen.photo);
+ const entries=cartMode?cart.map(x=>({product:catalog.find(p=>p.code===x.code),qty:x.qty})):[{product:chosen,qty}];
+ if(!entries.length||entries.some(x=>!x.product)){errorBox.textContent='Revisá los productos del carrito antes de enviar.';errorBox.hidden=false;return}
+ const lines=["Hola, quiero hacer un pedido de Ver en Mi.",""];
+ let total=0,unknown=false;
+ for(const {product,qty} of entries){lines.push(qty+" × "+product.name+(product.unit?" ("+product.unit+")":""));if(product.price){total+=product.price*qty;lines.push("  "+money(product.price*qty)+" (referencia)")}else{unknown=true;lines.push("  Consultar precio")}}
+ lines.push("Subtotal orientativo: "+money(total)+(unknown?" + productos a consultar":""));
  if(name)lines.push("Nombre: "+name);
  lines.push("Mi WhatsApp: "+phone,"Entrega: "+delivery);
  if(notes)lines.push("Aclaración: "+notes);
@@ -148,7 +162,7 @@ async function loadPublished() {
    const b=document.createElement("button");b.type="button";b.textContent="Otros productos";b.setAttribute("aria-pressed","false");b.onclick=()=>{category=b.textContent;categories.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));render()};categories.append(b)
   }
   if(category==="Otros productos"&&!catalog.some(p=>p.category===category)){category="Todos";categories.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x.textContent===category)))}
-  render();
+  render();refreshCart();if(cartMode&&dialog.open)renderCart();
  }catch(_){ /* La galería con fotografías sigue funcionando sin conexión al catálogo. */ }
 }
 loadPublished();
