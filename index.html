@@ -118,7 +118,7 @@ html[data-theme="dark"] nav[aria-label="Secciones de Ver en Mi"] button.active .
 </style>
 </head>
 <body>
-<header class="hero-header"><div class="hero-top"><div class="brand-lockup"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="32" height="32"><path d="M9 13l10 23 7-15 5 10 8-18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><div class="brand-name">ver<span>en</span>mi.</div><div class="brand-caption" id="heroFecha">Tu espacio personal</div></div></div><button id="tema" type="button" class="theme-toggle" aria-label="Cambiar apariencia"><svg viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg></button></div></header>
+<header class="hero-header"><div class="hero-top"><div class="brand-lockup"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="32" height="32"><path d="M37 9C22 9 11 17 11 29c0 8 6 12 12 12C36 41 40 24 37 9Z" fill="#c6ed9f"/><path d="M10 40C16 29 25 21 33 16" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M23 29C20 21 14 17 6 17c0 10 6 17 13 17" fill="none" stroke="#c6ed9f" stroke-width="2.5" stroke-linecap="round"/></svg></span><div><div class="brand-name">Ver<span> en </span>Mi</div><div class="brand-caption" id="heroFecha">Tu espacio personal</div></div></div><button id="tema" type="button" class="theme-toggle" aria-label="Cambiar apariencia"><svg viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg></button></div></header>
 <main>
 <nav aria-label="Secciones de Ver en Mi">
 <button type="button" class="active" data-tab="inicio" aria-label="Inicio" aria-current="page"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/></svg></span><span>Inicio</span></button>
@@ -691,13 +691,39 @@ html:not([data-theme="dark"]) #productos .shop-preview-action{color:#6536b2}
  card.innerHTML='<div class="shop-home-head"><div><h2>Descubrí nuestros productos</h2><small>Consultas y pedidos por WhatsApp</small></div><button class="shop-home-all" type="button">Ver todos</button></div><div class="shop-home-grid"></div>';
  card.querySelector('.shop-home-all').onclick=()=>nav.click();
  const grid=card.querySelector('.shop-home-grid');
- for(let i=1;i<=4;i++){
-  const code=String(i).padStart(2,'0');const button=document.createElement('button');button.type='button';button.className='shop-home-tile';button.setAttribute('aria-label','Consultar producto '+code);
-  const img=document.createElement('img');img.src='./assets/producto-'+code+'.jpg';img.alt='Producto '+code;img.width=160;img.height=160;img.decoding='async';
-  const label=document.createElement('span');label.textContent='Consultar';button.append(img,label);button.onclick=()=>{nav.click();const tile=document.querySelectorAll('#vemProductosMount .shop-preview-tile')[i-1];if(tile)tile.click()};grid.append(button);
+ const featured=[['ensalada-mixta','01','Ensalada mixta'],['frutas','03','Ensalada de frutas'],['arrollado-acelga','05','Arrollado de acelga'],['morron','07','Mix de morrones']];
+ for(const [id,code,name] of featured){const button=document.createElement('button');button.type='button';button.className='shop-home-tile';button.setAttribute('aria-label','Consultar '+name);
+  const img=document.createElement('img');img.src='./assets/producto-'+code+'.jpg';img.alt=name;img.width=160;img.height=160;img.decoding='async';
+  const label=document.createElement('span');label.textContent=name;button.append(img,label);button.onclick=()=>{nav.click();if(window.vemOpenProduct)window.vemOpenProduct(id)};grid.append(button);
  }
  home.prepend(card);
 })();
 </script>
+<style>
+/* Identidad de marca: huerta, frescura y elaboración artesanal. */
+html:not([data-theme="dark"]){--bg:#f6f7ed;--surface:#fffefa;--surface-soft:#edf4e4;--ink:#193b2d;--ink-2:#325744;--muted:#4f685a;--line:#dce9d7;--brand:#19613e;--shadow:0 8px 28px #284d2b12}
+html:not([data-theme="dark"]) body{background:radial-gradient(ellipse at 5% 4%,#e1f1ca,transparent 45%),radial-gradient(ellipse at 95% 60%,#ffe6ca,transparent 38%),#faf8ee;background-attachment:fixed}
+html:not([data-theme="dark"]) .brand-mark{background:linear-gradient(150deg,#287748,#174c35);box-shadow:0 5px 14px #28774835}
+html:not([data-theme="dark"]) .brand-name span{color:#36794c}
+html:not([data-theme="dark"]) .theme-toggle{background:#e1edcf;color:#245c3a}
+html:not([data-theme="dark"]) #vemHoy{background:linear-gradient(145deg,#fffefa,#e8f5db);border-color:#dce9d7}
+html:not([data-theme="dark"]) #vemHoy .progress-ring{background:conic-gradient(#2d8552 calc(var(--percent,0)*1%),#d9e7cd 0)}
+html:not([data-theme="dark"]) #vemHoy .daily-stats>div{border-color:#e0ead7}
+html:not([data-theme="dark"]) button.primary,html:not([data-theme="dark"]) .quick-actions button:first-child{background:linear-gradient(120deg,#205c3e,#39824a)}
+html:not([data-theme="dark"]) .quick-actions button:last-child{background:#e3efd6;color:#22563b}
+html:not([data-theme="dark"]) nav[aria-label="Secciones de Ver en Mi"] button.active{background:#dceecf;color:#195c3a}
+html:not([data-theme="dark"]) nav[aria-label="Secciones de Ver en Mi"]{border-color:#d9e6d3;box-shadow:0 8px 28px #214c3420}
+html:not([data-theme="dark"]) #vemShopHome{background:linear-gradient(120deg,#f4f9e5,#fff0d6);border-color:#e4ead2}
+html:not([data-theme="dark"]) #vemShopHome .shop-home-all{background:#246440;color:#fff}
+html:not([data-theme="dark"]) #vemShopHome .shop-home-tile{background:#fff;border-color:#e1ead4}
+html:not([data-theme="dark"]) #productos .shop-section-intro{background:linear-gradient(120deg,#dcefc8,#ffe8c8)}
+html:not([data-theme="dark"]) #productos .shop-section-intro h2,html:not([data-theme="dark"]) #productos .shop-section-intro p{color:#254b32}
+html:not([data-theme="dark"]) #productos .shop-mini-label{background:#246440}
+html:not([data-theme="dark"]) #productos .shop-preview-tile{border-color:#dce9d7}
+html:not([data-theme="dark"]) #productos .shop-preview-image{background:#f3f6ec}
+html:not([data-theme="dark"]) #productos .shop-preview-action{color:#246440}
+#vemShopHome .shop-home-tile span{font-size:10px;line-height:1.2}
+#vemShopHome .shop-home-tile img{object-fit:cover}
+</style>
 </body>
 </html>
