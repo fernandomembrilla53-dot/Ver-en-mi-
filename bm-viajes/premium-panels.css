@@ -1,0 +1,17 @@
+/* BM Viajes · Legibilidad uniforme para registro y administración */
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body{font-size:16px}
+.card{border-radius:20px;box-shadow:0 12px 30px rgba(15,45,69,.07)}
+input,select,button,textarea{font-size:16px;min-height:48px}
+button{touch-action:manipulation}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #e1a13a;outline-offset:3px}
+label{font-size:15px;line-height:1.45}
+.muted,.helper,.notice,.status-note{font-size:15px;line-height:1.6}
+.step-label{font-size:13px}
+h1,h2,h3{line-height:1.2}
+.status-note{overflow-wrap:anywhere}
+.doc-row{font-size:15px}
+.doc-row span:last-child{font-size:14px}
+.steps p{font-size:14px}
+header a,.text-link{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:560px){.card{padding:20px 18px}.shell{width:calc(100% - 24px)}}

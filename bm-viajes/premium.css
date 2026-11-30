@@ -1,0 +1,95 @@
+/* BM Viajes · Premium UX | Aislado de la lógica de viajes y cobros */
+:root{--bm-ink:#122a3d;--bm-ink-soft:#425b6d;--bm-action:#f4b849;--bm-line:#dce7ee;--bm-paper:#f5f8fb;--bm-shadow:0 16px 36px rgba(14,42,64,.10);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body{background:var(--bm-paper);color:var(--bm-ink)}
+.app-shell{max-width:780px;padding:0 clamp(14px,4vw,30px) 124px}
+.uver-header{height:70px}
+.city{font-size:16px;color:var(--bm-ink)}
+.demo-badge{border-color:#e7c98b;background:#fff8e8;color:#754c06;font-size:12px;letter-spacing:.03em;white-space:nowrap}
+.wordmark{font-size:clamp(40px,9vw,56px);color:#132c43;margin:15px 0 24px}
+.wordmark span{color:#1c846c}
+.destination-search{min-height:88px;border:1px solid #b8d6d0;border-radius:24px;background:linear-gradient(115deg,#eff9f5,#fff);box-shadow:var(--bm-shadow);font-size:clamp(20px,5.4vw,25px);font-weight:800;padding:20px 24px;color:#153846}
+.destination-search:active,.city-card:active{transform:scale(.993)}
+.search-arrow{display:grid;place-items:center;border-radius:14px;background:#173f54;color:white;width:42px;height:42px;font-size:25px}
+.section-title{margin:26px 0 15px}
+.section-title h1{font-size:clamp(23px,5.5vw,30px);color:#122d40}
+.section-title>span{color:#526b7b;font-size:14px}
+.quick-options{gap:12px;margin-bottom:22px}
+.quick-options button{border:1px solid var(--bm-line);border-radius:18px;background:white;min-height:132px;padding:14px 7px;box-shadow:0 6px 20px #102e4210}
+.quick-options button b{font-size:14px;line-height:1.35;max-width:120px;margin:10px auto 0}
+.option-art{height:58px;width:58px;background:#eef7f2;border-radius:17px;margin:auto}
+.option-art svg{height:32px;width:32px}
+.city-card{background:linear-gradient(130deg,#e6f3ed,#d8e8e8);border:1px solid #d3e4dc;min-height:190px}
+.city-card h2{font-size:clamp(24px,5.5vw,30px)}
+.city-card p,.home-note p{font-size:14px}
+.eyeline{font-size:12px;letter-spacing:.08em}
+.home-note{background:#fff;border:1px solid var(--bm-line);border-radius:17px;padding:16px;margin:15px 0 25px;align-items:flex-start}
+.home-note strong{font-size:15px}
+.home-note p{line-height:1.55;margin:5px 0}
+.bm-entry-links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.bm-entry-links a{display:flex;flex-direction:column;justify-content:center;gap:5px;min-height:97px;border-radius:17px;background:white;border:1px solid #d8e5ed;padding:16px;text-decoration:none;color:#18374c;box-shadow:0 6px 19px #122d4309}
+.bm-entry-links a strong{font-size:15px;line-height:1.3}
+.bm-entry-links a span{font-size:13px;color:#4c6879;line-height:1.35}
+.bm-entry-links a:first-child{border-color:#d5e8df}
+.bm-entry-links a:focus-visible,.bm-entry-links a:hover{outline:3px solid #e6ac44;outline-offset:1px}
+.bm-entry-links .bm-pilot-access{background:#142e41;color:white;border-color:#142e41}
+.bm-entry-links .bm-pilot-access span{color:#e2e9ef}
+.bottom-nav{width:min(730px,calc(100% - 24px));box-shadow:0 9px 36px #0b304727;border:1px solid #dfe8ed;border-radius:22px;padding:6px;bottom:max(9px,env(safe-area-inset-bottom))}
+.bottom-nav button{font-size:13px;min-height:62px;color:#4a6578}
+.bottom-nav button[aria-current=page]{background:#e7f5ed;color:#153d32}
+.screen-heading h1{font-size:clamp(25px,5.5vw,33px)}
+#screen-trip .tabs{background:#fff;border:1px solid var(--bm-line);border-radius:16px;box-shadow:0 7px 20px #102e4209;max-width:100%;width:100%;display:flex}
+#screen-trip .tabs button{flex:1;min-height:47px;font-size:15px}
+#screen-trip .tabs button.active{background:#143248;color:#fff}
+#screen-trip .workspace{margin:15px 0 0;padding:0 0 26px;max-width:none}
+#screen-trip .main{display:flex;flex-direction:column;min-height:0;box-shadow:none;border-radius:0;background:transparent;gap:16px;overflow:visible}
+#screen-trip .bm-toolbox{order:0;border:1px solid #dce7ed;border-radius:21px;margin:0;box-shadow:0 8px 22px #102e4209;padding:20px;background:white}
+#screen-trip .formside{order:1;background:white;border:1px solid var(--bm-line);border-radius:21px;padding:clamp(17px,4vw,28px)}
+#screen-trip .map-panel{order:2;position:relative;height:min(52vw,350px);min-height:245px;border-radius:21px;border:1px solid var(--bm-line)}
+.bm-toolbox>h2{font-size:19px;margin:0 0 7px;line-height:1.25}
+.bm-toolbox>.bm-instruction{font-size:14px;color:#526a7b;line-height:1.5;margin:0 0 12px}
+.bm-main-location-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.bm-main-location-actions button{border-radius:13px;border:1px solid #b6d8d0;background:#ecf8f4;color:#154d3a;min-height:53px;padding:12px;font-size:14px;font-weight:800}
+.bm-main-location-actions button[aria-pressed=true]{background:#174f40;color:white;border-color:#174f40}
+.bm-map-more{margin:10px 0 14px;border:1px solid var(--bm-line);border-radius:13px;background:#f8fafc;padding:0 12px}
+.bm-map-more summary{cursor:pointer;padding:12px 0;font-size:14px;font-weight:750;color:#2b5269}
+.bm-map-more[open]{padding-bottom:12px}
+.bm-map-more .bm-controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0}
+.bm-map-more .bm-controls button{min-height:47px;font-size:13px;padding:10px 8px}
+#street-route{background:#173f54;color:#fff;box-shadow:none;min-height:50px;border-radius:13px}
+#street-route:hover{background:#0d354b;color:white}
+.bm-status{font-size:13px;line-height:1.5;min-height:0;margin:12px 0 0}
+#screen-trip .fine{font-size:12px;line-height:1.55;color:#526776}
+#screen-trip .section-head{margin-bottom:11px;gap:8px}
+#screen-trip .section-head h2{font-size:21px}
+#screen-trip .subhead{font-size:14px;line-height:1.6;margin:0 0 16px}
+.bm-journey-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin:0 0 19px;gap:8px;counter-reset:step}
+.bm-journey-steps li{display:flex;align-items:center;gap:7px;padding:10px 8px;border-radius:12px;background:#f3f6f8;color:#526a7b;font-size:12px;font-weight:700;min-height:52px;line-height:1.25}
+.bm-journey-steps li::before{counter-increment:step;content:counter(step);flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#d9e5eb;color:#315268;font-size:12px}
+.bm-journey-steps li[data-current=true]{background:#e4f4ec;color:#144b3a}
+.bm-journey-steps li[data-current=true]::before{background:#16634d;color:white}
+.bm-journey-steps li[data-complete=true]::before{content:"✓";background:#168161;color:#fff}
+.bm-field-hint{font-size:14px;color:#335a6e;line-height:1.5;border-radius:11px;padding:11px 13px;background:#edf5f8;margin-bottom:14px}
+#request-form label{font-size:14px;color:#273f51}
+#request-form .input-wrap{border-radius:14px;border:1px solid #b9cbd5;min-height:54px}
+#request-form input{font-size:16px}
+#request-form .swap{font-size:13px;min-height:44px;padding:10px 12px}
+#request-form .services{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#request-form .svc{padding:14px;min-height:99px}
+#request-form .svc b{font-size:15px;white-space:normal}
+#request-form .svc small{font-size:13px;line-height:1.3}
+#request-form .farebox{background:#f3f8f7;border-radius:16px;border:1px solid #d9e9e3}
+#request-form .farebox .split span,#request-form .farebox .split strong{font-size:14px}
+#request-form .farebox .split.total strong{font-size:27px}
+#request-form .method label{min-height:46px;font-size:14px}
+#order{border-radius:14px;min-height:55px;background:var(--bm-action);color:#192e40;font-size:16px;box-shadow:none}
+#order:hover{background:#eaa52c;color:#192e40}
+#screen-trip .driver-wrap{border:1px solid #e1eaf0}
+#screen-trip .driver-metrics .metric span{font-size:13px}
+#screen-trip .driver-metrics .metric strong{font-size:21px}
+#screen-trip .driver-note{font-size:14px}
+.info-card,.account-card{border-radius:18px;line-height:1.55}
+.lead{font-size:15px}
+.option-list p{font-size:14px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #a87211;outline-offset:3px}
+@media(max-width:520px){.app-shell{padding-bottom:125px}.bm-entry-links{grid-template-columns:1fr}.quick-options{gap:8px}.quick-options button{min-height:120px}.quick-options button b{font-size:12px}.option-art{width:53px;height:53px}.bm-journey-steps li{font-size:11px;gap:5px;padding:9px 6px}.bm-journey-steps li::before{height:21px;width:21px}#screen-trip .map-panel{min-height:270px;height:320px}.bottom-nav button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.destination-search,.city-card{transition:none!important}}
