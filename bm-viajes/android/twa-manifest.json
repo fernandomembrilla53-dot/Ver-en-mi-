@@ -23,6 +23,6 @@
   "webManifestUrl": "https://fernandomembrilla53-dot.github.io/Ver-en-mi-/bm-viajes/manifest.webmanifest",
   "fallbackType": "customtabs",
   "orientation": "portrait",
-  "minSdkVersion": 23,
+  "minSdkVersion": 24,
   "fingerprints": []
 }
