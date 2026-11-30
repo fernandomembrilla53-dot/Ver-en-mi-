@@ -44,6 +44,10 @@ function updateUser(u){
 }
 function renderDocs(){
  const holder=$("document-status");holder.replaceChildren();
+ const uploaded=Object.keys(kinds).filter(kind=>documents.some(d=>d.kind===kind&&d.expires_at>Date.now()&&d.review_status!=="rejected")).length;
+ const progress=document.createElement("p");progress.className="docs-progress";progress.setAttribute("role","status");
+ progress.textContent=uploaded+" de 5 documentos vigentes cargados"+(uploaded===5?". Ya podés solicitar la revisión si guardaste tus datos.":". Faltan "+(5-uploaded)+".");
+ holder.append(progress);
  for(const [kind,label] of Object.entries(kinds)){
   const doc=documents.find(d=>d.kind===kind),row=document.createElement("div"),title=document.createElement("strong"),detail=document.createElement("span");
   row.className="doc-row";title.textContent=label;
@@ -53,11 +57,12 @@ function renderDocs(){
  }
 }
 function renderReview(){
- const valid=profileExists&&Object.keys(kinds).every(kind=>documents.some(d=>d.kind===kind&&d.expires_at>Date.now()&&d.review_status!=="rejected"));
+ const uploaded=Object.keys(kinds).filter(kind=>documents.some(d=>d.kind===kind&&d.expires_at>Date.now()&&d.review_status!=="rejected")).length;
+ const valid=profileExists&&uploaded===Object.keys(kinds).length;
  const blocked=!ready||!user||["approved","suspended"].includes(user?.driver_status);
  $("request-review").disabled=blocked||!valid||!$("accept-review").checked;
  $("upload-document").disabled=!ready||!user||!profileExists||user?.driver_status==="suspended";
- $("review-hint").textContent=user?.driver_status==="approved"?"Cuenta aprobada. Si modificás documentación habrá una nueva revisión.":!profileExists?"Primero guardá los datos del conductor.":!valid?"Completá los cinco documentos vigentes antes de solicitar revisión.":"Documentación recibida. Podés solicitar revisión; un administrador debe aprobarte.";
+ $("review-hint").textContent=user?.driver_status==="approved"?"Cuenta aprobada. Si modificás documentación habrá una nueva revisión.":!profileExists?"Primero guardá los datos del conductor.":!valid?"Faltan "+(5-uploaded)+" documentos vigentes para solicitar revisión.":"Documentación recibida. Podés solicitar revisión; un administrador debe aprobarte.";
 }
 async function loadProfile(epoch=sessionGeneration){
  const r=await api("/api/driver/profile");if(epoch!==sessionGeneration||!user)return;
