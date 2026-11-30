@@ -11,6 +11,7 @@ label{font-size:15px;line-height:1.45}
 h1,h2,h3{line-height:1.2}
 .status-note{overflow-wrap:anywhere}
 .doc-row{font-size:15px}
+.docs-progress{margin:0;background:#e9f4ef;color:#17543e;border:1px solid #b6dec8;border-radius:12px;padding:13px 14px;font-size:15px;font-weight:750;line-height:1.5}
 .doc-row span:last-child{font-size:14px}
 .steps p{font-size:14px}
 header a,.text-link{min-height:44px;display:inline-flex;align-items:center}
