@@ -208,3 +208,16 @@ html[data-theme="dark"] input,html[data-theme="dark"] select{border-color:#40585
 .vem-meal-product details p{margin:6px 0;line-height:1.5}
 .meal-text{min-width:0;flex:1}
 .meal:has(.vem-meal-product){align-items:flex-start!important}
+
+/* Vidriera de productos en Inicio: conserva la identidad Aurora. */
+#vemShopHome{display:grid;gap:12px;overflow:hidden;background:var(--surface);border-color:var(--line)}
+#vemShopHome .shop-home-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#vemShopHome .shop-home-head h2{margin:0;font-size:clamp(17px,4.2vw,22px);line-height:1.2}
+#vemShopHome .shop-home-head small{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+#vemShopHome .shop-home-all{border:0;border-radius:15px;background:var(--brand-deep,#0e4c47);color:#fff;font-weight:800;padding:12px;min-height:44px;white-space:nowrap}
+#vemShopHome .shop-home-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;align-items:stretch}
+#vemShopHome .shop-home-tile{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;border:1px solid var(--line);border-radius:16px;background:var(--surface-soft);padding:4px;overflow:hidden;min-width:0;color:var(--ink);cursor:pointer}
+#vemShopHome .shop-home-tile img{display:block;width:100%;height:auto;aspect-ratio:1/1.8;object-fit:cover;border-radius:11px}
+#vemShopHome .shop-home-tile span{display:block;font-size:clamp(9px,2.7vw,13px);font-weight:750;line-height:1.25;padding:7px 1px 5px;overflow-wrap:anywhere}
+html[data-theme="dark"] #vemShopHome .shop-home-all{background:#295c4e;color:#e1fff0}
+@media(min-width:680px){#vemShopHome .shop-home-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#vemShopHome .shop-home-tile img{aspect-ratio:4/3}}
