@@ -462,5 +462,58 @@ if ("serviceWorker" in navigator) {
  document.querySelectorAll('#habitos input').forEach(x=>x.addEventListener('change',refresh));refresh();
 })();
 </script>
+<style>
+#almaCard{order:-4;position:relative;overflow:hidden;background:linear-gradient(135deg,#123e35,#246b54);color:#fff;border:0;padding:22px;grid-column:1/-1}
+#almaCard .alma-top{display:flex;align-items:center;gap:12px}
+#almaCard .alma-orb{width:54px;height:54px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#f4f7d0,#9bcfa8 55%,#398b70);box-shadow:0 0 0 6px #ffffff12}
+#almaCard .alma-orb svg{width:30px;height:30px;fill:none;stroke:#164b3b;stroke-width:1.8}
+#almaCard h2{color:white;margin:0;font-size:22px}#almaCard .alma-sub{font-size:11px;color:#d6eadc;letter-spacing:1px}
+#almaMessage{font-size:17px;line-height:1.55;margin:18px 0}
+#almaCard .alma-actions{display:flex;flex-wrap:wrap;gap:8px}
+#almaCard button{border:1px solid #ffffff55;border-radius:14px;background:#ffffff13;color:white;padding:10px 13px;min-height:44px;font-size:13px;font-weight:650}
+#almaCard button[aria-pressed=true]{background:#e4efcc;color:#183e31}
+#almaCard .alma-voice{margin-left:auto;flex:none}
+#almaCard .alma-note{font-size:11px;color:#d6eadc;margin-bottom:0}
+#almaCard .alma-links{margin-top:12px}
+#almaCard .alma-links button{background:#e5efcf;color:#183e31;border:0}
+#almaCard .alma-privacy{background:none;border:0;padding-left:0;text-decoration:underline;font-size:11px}
+@media(max-width:360px){#almaCard{padding:16px}#almaCard .alma-orb{width:42px;height:42px}}
+</style>
+<script>
+(function(){
+ const root=document.getElementById('inicio');
+ const card=document.createElement('article');card.id='almaCard';card.className='card';card.setAttribute('aria-label','Alma, guía de bienestar');
+ card.innerHTML='<div class="alma-top"><span class="alma-orb" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 27C4 20 5 8 16 5c11 3 12 15 0 22ZM16 27V12m0 8 6-6m-6 6-6-6"/></svg></span><div><h2>Alma</h2><div class="alma-sub">TU GUÍA DE BIENESTAR</div></div><button class="alma-voice" type="button" id="almaSpeak">Escuchar</button></div><p id="almaMessage" aria-live="polite"></p><div class="alma-actions" role="group" aria-label="Cómo te sentís hoy"><button type="button" data-mood="bien">Bien</button><button type="button" data-mood="cansancio">Con cansancio</button><button type="button" data-mood="estres">Con estrés</button><button type="button" data-mood="baja">Sin energía</button></div><div class="alma-actions alma-links"><button type="button" data-alma-go="comidas">Ideas de comidas</button><button type="button" data-alma-go="ejercicio">Moverme</button><button type="button" data-alma-go="progreso">Mis avances</button></div><p class="alma-note">Sugerencias automáticas según tus hábitos, no atención médica. La voz depende de tu dispositivo.</p><button type="button" class="alma-privacy" id="almaClear">Borrar mi respuesta de hoy</button>';
+ root.prepend(card);
+ const msg=card.querySelector('#almaMessage'),voice=card.querySelector('#almaSpeak');
+ let mood='';
+ const responses={bien:'Qué bueno. Aprovechá esa energía para elegir algo que disfrutes, sin exigirte de más.',cansancio:'Hoy podés priorizar el descanso y una comida sencilla. No hace falta completar todo.',estres:'Podés reservar unos minutos para una actividad tranquila o una pausa que disfrutes. Si el estrés persiste, buscá apoyo profesional.',baja:'Elegí un paso pequeño que te resulte posible. Si la falta de energía persiste o te preocupa, consultá a un profesional.'};
+ function render(){
+ const p=leer('vf_perfil',{}),h=new Date().getHours(),g=h<12?'Buen día':h<20?'Buenas tardes':'Buenas noches';
+ const name=typeof p.nombre==='string'&&p.nombre.trim()? ', '+p.nombre.trim().slice(0,60):'';
+ const n=document.querySelectorAll('#habitos input:checked').length;
+ msg.textContent=g+name+'. '+(mood?responses[mood]:'¿Cómo te sentís hoy? Estoy acá para ayudarte a organizar tu día.')+' '+(n===4?'Completaste tus cuatro hábitos de hoy.':n>0?'Ya registraste '+n+' de tus cuatro hábitos.':'Podés empezar cuando quieras.');
+ card.querySelectorAll('[data-mood]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mood===mood)));
+ }
+ card.querySelectorAll('[data-mood]').forEach(b=>b.addEventListener('click',()=>{mood=b.dataset.mood;render()}));
+ card.querySelector('#almaClear').addEventListener('click',()=>{mood='';render()});
+ card.querySelectorAll('[data-alma-go]').forEach(b=>b.addEventListener('click',()=>document.querySelector('nav button[data-tab="'+b.dataset.almaGo+'"]').click()));
+ const supported='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+ if(!supported){voice.disabled=true;voice.textContent='Voz no disponible'}else{
+ voice.addEventListener('click',()=>{
+ if(window.speechSynthesis.speaking){window.speechSynthesis.cancel();voice.textContent='Escuchar';return}
+ const u=new SpeechSynthesisUtterance(msg.textContent);u.lang='es-AR';u.rate=.94;
+ const voices=window.speechSynthesis.getVoices();const chosen=voices.find(v=>v.localService&&v.lang.toLowerCase()==='es-ar')||voices.find(v=>v.localService&&v.lang.toLowerCase().startsWith('es'));
+ if(!chosen){voice.textContent='Sin voz local';return}u.voice=chosen;
+ u.onend=u.onerror=()=>{voice.textContent='Escuchar'};voice.textContent='Detener';window.speechSynthesis.speak(u);
+ });
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){window.speechSynthesis.cancel();voice.textContent='Escuchar'}});
+ }
+ document.querySelectorAll('#habitos input').forEach(b=>b.addEventListener('change',render));
+ document.getElementById('guardar').addEventListener('click',render);
+ let date=hoy();window.addEventListener('focus',()=>{if(date!==hoy()){date=hoy();mood=''}render()});
+ render();
+})();
+</script>
 </body>
 </html>
