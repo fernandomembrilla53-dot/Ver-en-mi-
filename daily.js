@@ -109,9 +109,19 @@ const preferences=()=>{
  const budget=p?p.presupuesto==='ajustado':profile.alimentacion==='Económica';
  return {veg,budget,level:read('vem_nivel',p&&p.actividad||'inicial')};
 };
+// Sugerencias comerciales opcionales, con alternativas caseras.
+const productMeals=[["horno","Verduras para horno","Verduras para horno con pollo y arroz","Verduras para horno con garbanzos y arroz"],["mila-berenjena","Milanesas de berenjena","Milanesas de berenjena al horno con arroz, tomate y hummus","Milanesas de berenjena al horno con arroz, tomate y hummus"],["arrollado-zanahoria","Arrollado de zanahoria","Arrollado de zanahoria con ensalada de lentejas y hojas verdes","Arrollado de zanahoria con ensalada de lentejas y hojas verdes"],["tuco","Verduras para tuco","Fideos con tuco de verduras, carne magra y tomate","Fideos con tuco de verduras, lentejas y tomate"],["mix-brocoli","Mix de zapallo y brócoli","Mix de zapallo y brócoli salteado con arroz y huevo","Mix de zapallo y brócoli salteado con arroz y huevo"],["arrollado-acelga","Arrollado de acelga","Arrollado de acelga con paleta y queso, ensalada fresca y pan integral",null],["espinaca","Espinaca lavada y cortada","Tortilla de espinaca con ensalada de tomate y papa hervida","Tortilla de espinaca con ensalada de tomate y papa hervida"],["mila-zapallo","Milanesas de zapallo","Milanesas de zapallo al horno con huevo y ensalada de garbanzos","Milanesas de zapallo al horno con huevo y ensalada de garbanzos"],["mix-zucchini","Mix de zucchini y berenjena","Mix de zucchini y berenjena con pollo y cuscús","Mix de zucchini y berenjena con garbanzos y cuscús"],["arrollado-zapallitos","Arrollado de zapallitos","Arrollado de zapallitos con paleta y queso, ensalada mixta y arroz",null],["batata","Batata en cubos","Batata asada con pescado y ensalada de repollo","Batata asada con porotos y ensalada de repollo"],["ensalada-mixta","Ensalada mixta simple","Ensalada mixta con huevo, lentejas y tostadas integrales","Ensalada mixta con huevo, lentejas y tostadas integrales"],["mix-zanahoria","Mix de zapallitos y zanahoria","Salteado de zapallitos y zanahoria con pollo y arroz","Salteado de zapallitos y zanahoria con huevo y arroz"],["arrollado-papa","Arrollado de papa","Arrollado de papa con paleta y queso, ensalada de tomate y hojas verdes",null],["zapallo","Zapallo en cubos","Sopa de zapallo con lentejas y tostadas","Sopa de zapallo con lentejas y tostadas"],["mix-cebollas","Mix de cebollas","Tortilla de papa con mix de cebollas y ensalada de porotos","Tortilla de papa con mix de cebollas y ensalada de porotos"],["morron","Mix de morrones picados","Arroz con morrones, pollo y arvejas","Arroz con morrones, garbanzos y arvejas"],["mix-zapallitos","Mix de zapallitos","Revuelto de zapallitos, morrón, huevo y cebolla morada con pan integral","Revuelto de zapallitos, morrón, huevo y cebolla morada con pan integral"],["cebolla","Cebolla picada","Guiso de lentejas con cebolla picada, zanahoria y arroz","Guiso de lentejas con cebolla picada, zanahoria y arroz"],["frutas","Ensalada de frutas","Pollo al horno con papas y ensalada verde; ensalada de frutas como postre","Hamburguesas de lentejas con papas y ensalada verde; ensalada de frutas como postre"]];
+const productPair=(date,p)=>{
+ const pool=productMeals.filter(row=>!p.veg||row[3]);
+ const index=mod(dayNumber(date),pool.length);
+ const offset=Math.floor(pool.length/2);
+ const make=row=>({code:row[0],name:row[1],dish:row[p.veg?3:2]});
+ return {lunch:make(pool[index]),dinner:make(pool[mod(index+offset,pool.length)])};
+};
 const menuOf=(date,p)=>{
- const idx=dayIndex(date), second=idx>=14?3:0;
+ const idx=dayIndex(date), second=idx>=14?3:0, pair=productPair(date,p);
  return {
+  lunchProduct:pair.lunch,dinnerProduct:pair.dinner,
   breakfast:breakfasts[mod(idx,14)],
   lunch:lunches[mod(idx+second,14)][p.veg?1:0],
   snack:snacks[mod(idx*3+Math.floor(idx/14),14)],
@@ -137,14 +147,14 @@ const mealIcons={
  'Merienda':'<path d="M4 7h13v8a6.5 6.5 0 0 1-13 0V7Zm13 2h2a3 3 0 0 1 0 6h-2M4 21h16"/>',
  'Cena':'<path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/><path d="M17 3v4m-2-2h4"/>'
 };
-const mealCard=(label,value)=>'<div class="meal"><span class="meal-symbol" aria-hidden="true"><svg viewBox="0 0 24 24">'+(mealIcons[label]||mealIcons.Almuerzo)+'</svg></span><div class="meal-text"><span class="pill">'+safe(label)+'</span><h3>'+safe(value)+'</h3></div></div>';
+const mealCard=(label,value,product)=>'<div class="meal"><span class="meal-symbol" aria-hidden="true"><svg viewBox="0 0 24 24">'+(mealIcons[label]||mealIcons.Almuerzo)+'</svg></span><div class="meal-text"><span class="pill">'+safe(label)+'</span><h3>'+safe(product?product.dish:value)+'</h3>'+(product?'<div class="vem-meal-product"><small>Idea con productos de Ver en Mi</small><button type="button" data-meal-product="'+safe(product.code)+'">Ver '+safe(product.name)+'</button><details><summary>Otra opción casera</summary><p>'+safe(value)+'</p></details></div>':'')+'</div></div>';
 const dateFromKey=key=>{const [y,m,d]=key.split('-').map(Number);return new Date(y,m-1,d)};
 function renderMeals(){
  const root=document.querySelector('#comidas > .card');if(!root)return;
  const now=today(),p=preferences(),m=menuOf(now,p);
- root.innerHTML='<div class="menu-intro"><div><div class="eyebrow">TU INSPIRACIÓN DE HOY</div><h2>Comé rico, sentite bien</h2><p class="muted">'+safe(formatDate(now))+' · '+(p.veg?'Opción vegetariana':'Menú variado')+'</p></div><div class="menu-number"><strong>'+String(dayIndex(now)+1)+'</strong><span>de 28</span></div></div>'+
-  mealCard('Desayuno',m.breakfast)+mealCard('Almuerzo',m.lunch)+mealCard('Merienda',m.snack)+mealCard('Cena',m.dinner)+
-  '<p class="muted">Son ideas flexibles, no una dieta estricta. Ajustá cantidades según tu apetito y necesidades; podés intercambiar platos. Agua según tu sed y circunstancias.</p>';
+ root.innerHTML='<div class="menu-intro"><div><div class="eyebrow">TU INSPIRACIÓN DE HOY</div><h2>Comé rico, sentite bien</h2><p class="muted">'+safe(formatDate(now))+' · '+(p.veg?'Opción vegetariana (confirmá ingredientes)':'Menú variado')+'</p></div><div class="menu-number"><strong>'+String(dayIndex(now)+1)+'</strong><span>de 28</span></div></div>'+
+  mealCard('Desayuno',m.breakfast)+mealCard('Almuerzo',m.lunch,m.lunchProduct)+mealCard('Merienda',m.snack)+mealCard('Cena',m.dinner,m.dinnerProduct)+
+  '<p class="muted">Son ideas flexibles, no una dieta estricta. Comprar es opcional: podés usar tus propios ingredientes o elegir la alternativa casera. Consultá al comercio por ingredientes, alérgenos y disponibilidad. Ajustá cantidades según tu apetito y necesidades.</p>';
  const shopping=document.querySelector('#comidas > .card:nth-child(2) .muted');
  if(shopping)shopping.textContent='Lista orientativa y económica; revisá alergias y necesidades especiales con un profesional. No uses el menú como dieta médica.';
 }
@@ -194,7 +204,7 @@ function renderWeek(){
   const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);
   const m=menuOf(d,p),r=routineOf(d,p),isToday=dateKey(d)===dateKey(now);
   html+='<div class="card '+(isToday?'card-today':'')+'"><span class="pill">'+safe(formatDate(d))+(isToday?' · HOY':'')+'</span>'+
-  mealCard('Desayuno',m.breakfast)+mealCard('Almuerzo',m.lunch)+mealCard('Merienda',m.snack)+mealCard('Cena',m.dinner)+
+  mealCard('Desayuno',m.breakfast)+mealCard('Almuerzo',m.lunch,m.lunchProduct)+mealCard('Merienda',m.snack)+mealCard('Cena',m.dinner,m.dinnerProduct)+
   '<p class="muted"><strong>Movimiento:</strong> '+safe(r.title)+(r.kind==='descanso'?' (opcional)':'')+'</p></div>';
  }
  dynamic.innerHTML=html;
@@ -215,7 +225,7 @@ function renderHome(){
   '<div class="progress-ring" style="--percent:'+pct+'" role="img" aria-label="'+count+' de 4 hábitos completados"><span>'+count+'<small>de 4 hábitos</small></span></div></div>'+
   '<div class="daily-stats"><div><span class="stat-icon mint"><svg viewBox="0 0 24 24">'+movement+'</svg></span><span><strong>'+(r.stage+1)+'/5</strong><small>Etapa actual</small></span></div>'+
   '<div><span class="stat-icon peach"><svg viewBox="0 0 24 24">'+calendar+'</svg></span><span><strong>'+(dayIndex(now)+1)+'/28</strong><small>Menú del ciclo</small></span></div></div>'+
-  '<div class="day-preview-grid"><div class="day-preview"><div class="preview-top"><span class="preview-symbol"><svg viewBox="0 0 24 24">'+food+'</svg></span><small>PARA COMER RICO</small></div><strong>'+safe(m.lunch)+'</strong></div>'+
+  '<div class="day-preview-grid"><div class="day-preview"><div class="preview-top"><span class="preview-symbol"><svg viewBox="0 0 24 24">'+food+'</svg></span><small>PARA COMER RICO</small></div><strong>'+safe(m.lunchProduct.dish)+'</strong></div>'+
   '<div class="day-preview motion"><div class="preview-top"><span class="preview-symbol"><svg viewBox="0 0 24 24">'+run+'</svg></span><small>PARA MOVERTE</small></div><strong>'+safe(r.title)+'</strong></div></div>'+
   '<div class="quick-actions"><button type="button" data-go="comidas">Explorar comidas</button><button type="button" data-go="ejercicio">Ver mi rutina</button></div>'+
   '<p class="spot-note">Planes renovados cada día · Datos guardados en este celular.</p>';
@@ -226,7 +236,7 @@ function renderMyPlan(){
  const m=menuOf(today(),preferences()),r=routineOf(today(),preferences());
  out.innerHTML='<div class="eyebrow">TUS PREFERENCIAS GUARDADAS</div><h2>Tu propuesta para hoy</h2>'+
   '<p class="muted">'+safe(formatDate(today()))+' · Se renueva automáticamente cada día</p>'+
-  mealCard('Desayuno',m.breakfast)+mealCard('Almuerzo',m.lunch)+mealCard('Merienda',m.snack)+mealCard('Cena',m.dinner)+
+  mealCard('Desayuno',m.breakfast)+mealCard('Almuerzo',m.lunch,m.lunchProduct)+mealCard('Merienda',m.snack)+mealCard('Cena',m.dinner,m.dinnerProduct)+
   '<h3>Movimiento recomendado</h3><p>'+safe(r.title)+' · '+(r.kind==='descanso'?'Recuperación opcional':'Empezá suavemente y descansá si lo necesitás')+'</p>'+
   '<p class="muted">Son sugerencias generales, no indicaciones personalizadas de salud, calorías o tratamiento. Consultá si tenés alergias, enfermedades, embarazo o restricciones.</p>';
  out.classList.remove('hidden');
@@ -253,6 +263,11 @@ function enhanceProgress(){
 }
 function renderAll(){renderMeals();renderRoutine();renderWeek();renderHome();renderMyPlan()}
 function init(){
+ document.addEventListener('click',e=>{
+  const button=e.target.closest('[data-meal-product]');if(!button)return;
+  const nav=document.querySelector('nav button[data-tab="productos"]');if(nav)nav.click();
+  if(typeof window.vemOpenProduct==='function')window.vemOpenProduct(button.dataset.mealProduct);
+ });
  const toggle=el('tema');
  const moon='<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>';
  const sun='<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
