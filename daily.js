@@ -268,6 +268,16 @@ function storeMyPlan(){
  save('vem_nivel',data.actividad);
  renderAll();renderMyPlan();window.dispatchEvent(new Event('vem-preferences-changed'));
 }
+function renderProgressSummary(){
+ const sec=el('progreso');if(!sec)return;
+ let card=el('vemResumenSemanal');if(!card){card=document.createElement('div');card.id='vemResumenSemanal';card.className='card';sec.firstElementChild.after(card)}
+ const habits=read('vf_habitos',{}),routines=read('vf_rutina',{}),history=read('vf_historial',[]);
+ const now=today();let completed=0,active=0,minutes=0,logged=0;
+ const count=(v,max)=>Array.isArray(v)?Math.min(max,new Set(v).size):0;
+ for(let i=0;i<7;i++){const date=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i),key=dateKey(date);completed+=count(habits?.[key],4);if(count(routines?.[key],5)>=4)active++;const record=Array.isArray(history)?history.find(r=>r&&r.fecha===key):null;if(record){logged++;const n=Number(record.movimiento);if(Number.isFinite(n)&&n>=0&&n<=1440)minutes+=n}}
+ const pct=Math.round(completed/28*100);
+ card.innerHTML='<h2>Tus últimos 7 días</h2><p class="muted">Cada paso cuenta. No necesitás hacerlo perfecto.</p><div class="daily-stats"><div><span><strong>'+completed+'/28</strong><small>Hábitos completados</small></span></div><div><span><strong>'+active+'/7</strong><small>Días con rutina</small></span></div></div><p class="muted">'+minutes+' min de movimiento registrados · '+logged+' días con registro</p><div class="bar" style="background:var(--surface-soft);height:8px;border-radius:12px;overflow:hidden" role="progressbar" aria-label="Hábitos registrados en los últimos siete días" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div style="height:100%;background:var(--brand);width:'+pct+'%"></div></div>';
+}
 function enhanceProgress(){
  const history=el('historial');if(!history)return;
  const section=el('progreso'),card=section.querySelector('.card:nth-child(2)');
@@ -278,7 +288,11 @@ function enhanceProgress(){
    const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'});
    const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ver-en-mi-mis-datos-'+dateKey(today())+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
   });card.append(button);
+  const erase=document.createElement('button');erase.type='button';erase.className='secondary';erase.textContent='Eliminar todos mis datos de bienestar';
+  erase.onclick=()=>{if(!confirm('Esto elimina perfil, preferencias de alimentación, hábitos, rutinas e historial de bienestar en este dispositivo. No se puede deshacer. ¿Continuar?'))return;try{for(const key of ['vf_perfil','vf_habitos','vf_rutina','vf_historial','vf_plan_personalizado','vem_nivel'])localStorage.removeItem(key);location.reload()}catch{alert('No se pudo completar la eliminación. Revisá los datos del sitio en los ajustes del navegador.')}};
+  card.append(erase);
  }
+ renderProgressSummary();
 }
 function renderAll(){renderMeals();renderRoutine();renderWeek();renderHome();renderMyPlan()}
 function init(){
@@ -301,12 +315,12 @@ function init(){
  if(p&&p.edad)renderMyPlan();
  document.querySelectorAll('#habitos input').forEach(input=>input.addEventListener('change',renderHome));
  const guardar=el('guardar');if(guardar)guardar.addEventListener('click',()=>{renderAll();window.dispatchEvent(new Event('vem-preferences-changed'))});
- const registrar=el('registrar');if(registrar)registrar.addEventListener('click',()=>{renderHome();renderRoutine()});
- const borrar=el('borrar');if(borrar)borrar.addEventListener('click',renderHome);
+ const registrar=el('registrar');if(registrar)registrar.addEventListener('click',()=>{renderHome();renderRoutine();renderProgressSummary()});
+ const borrar=el('borrar');if(borrar)borrar.addEventListener('click',()=>{renderHome();renderProgressSummary()});
  document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
    document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-current',x===b?'page':'false'));
    window.scrollTo(0,0);
-   if(b.dataset.tab==='progreso'&&typeof window.mostrarHistorial==='function')window.mostrarHistorial();
+   if(b.dataset.tab==='progreso'){if(typeof window.mostrarHistorial==='function')window.mostrarHistorial();renderProgressSummary()}
    if(b.dataset.tab==='personalizado')renderMyPlan();
  }));
  enhanceProgress();renderAll();
