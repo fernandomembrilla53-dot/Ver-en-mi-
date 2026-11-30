@@ -246,3 +246,13 @@ html[data-theme="dark"] #progreso #borrar{color:#ffc0b3}
 @media(min-width:680px){nav[aria-label="Secciones de Ver en Mi"]{border-radius:20px}#inicio{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}#inicio>.card{margin:0}#inicio>#vemHoy{grid-column:1/-1}#inicio>.card:has(#nombre){grid-column:2;grid-row:2/span 2}#inicio>.card:has(#habitos){grid-column:1}#comidas>.card:first-child{display:grid;grid-template-columns:1fr 1fr;gap:12px}#comidas .menu-intro,#comidas>.card:first-child>.muted{grid-column:1/-1}#comidas .meal{margin:0}}
 @media(max-width:679px){.hero-header h1{font-size:36px}.hero-art{width:155px;height:155px;right:-12px;top:0}.hero-header .hero-desc{max-width:65%;font-size:13px}.card{padding:18px}nav[aria-label="Secciones de Ver en Mi"]{grid-template-columns:repeat(7,minmax(44px,1fr));overflow-x:auto;gap:0;padding-inline:4px}nav[aria-label="Secciones de Ver en Mi"] button{font-size:9px;min-height:58px}.spot-head h2{font-size:25px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Sugerencia de la tienda integrada al menú diario, sin obligar a comprar. */
+.vem-meal-product{display:grid;gap:8px;margin-top:12px;min-width:0}
+.vem-meal-product small{font-size:11px;color:var(--muted);font-weight:700}
+.vem-meal-product button{background:var(--surface);color:var(--brand);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;font-weight:750;text-align:left;white-space:normal;line-height:1.4}
+.vem-meal-product details{font-size:12px;color:var(--ink-2)}
+.vem-meal-product summary{cursor:pointer;padding:5px 0;min-height:32px}
+.vem-meal-product details p{margin:6px 0;line-height:1.5}
+.meal-text{min-width:0;flex:1}
+.meal:has(.vem-meal-product){align-items:flex-start!important}
