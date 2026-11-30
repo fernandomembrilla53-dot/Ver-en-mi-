@@ -14,8 +14,8 @@ test("BM Viajes: interfaz premium conectada sin reemplazar lógica de demo",()=>
  assert.match(html,/neo-map-stage/);
  assert.match(html,/neo-booking-sheet/);
  assert.match(html,/neo-service-action/);
- assert.match(script,/conductores\.html/);
- assert.match(script,/piloto\.html/);
+ assert.match(html,/conductores\.html/);
+ assert.match(html,/piloto\.html/);
  assert.doesNotMatch(script,/fetch\(/);
  assert.doesNotMatch(script,/localStorage\./);
  assert.doesNotMatch(script,/sessionStorage\./);
