@@ -1,0 +1,51 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml'};
+const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http://localhost').pathname;const file=path.resolve(root,'.'+(pathname==='/'?'/index.html':pathname));if(!file.startsWith(root+path.sep)){res.writeHead(403);return res.end()}fs.readFile(file,(err,data)=>{res.writeHead(err?404:200,{'content-type':types[path.extname(file)]||'application/octet-stream'});res.end(err?'Not found':data)})});
+(async()=>{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const browser=await chromium.launch({headless:true});
+ try{
+ const context=await browser.newContext({viewport:{width:393,height:852},isMobile:true,hasTouch:true,serviceWorkers:'block'});
+ await context.addInitScript(()=>{localStorage.setItem('vem_avisos_permiso_solicitado_v1','1')});
+ const page=await context.newPage(),errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ await page.route('https://ver-en-mi-tienda.fernandomembrilla53.workers.dev/**',r=>r.fulfill({json:{products:[]},headers:{'access-control-allow-origin':'*'}}));
+ await page.route('https://ver-en-mi-avisos.fernandomembrilla53.workers.dev/**',r=>r.abort());
+ let order='';
+ await page.route('https://wa.me/**',r=>{order=new URL(r.request().url()).searchParams.get('text')||'';return r.abort()});
+ page.on('dialog',d=>d.accept());
+ await page.goto('http://127.0.0.1:'+server.address().port);
+ await page.locator('#vemShopHome').waitFor();
+ assert.equal(await page.locator('#vemShopHome img').count(),4);
+ await page.locator('nav [data-tab="productos"]').click();
+ await page.locator('.shop-preview-tile').first().waitFor();
+ assert.equal(await page.locator('.shop-preview-tile').count(),22);
+ await page.locator('.shop-preview-tile').nth(0).click();
+ await page.locator('#vem-order-qty').fill('2');
+ await page.getByRole('button',{name:'Agregar al carrito',exact:true}).click();
+ await page.locator('.shop-preview-tile').nth(1).click();
+ await page.getByRole('button',{name:'Agregar al carrito',exact:true}).click();
+ assert.match(await page.locator('#vemCartButton').innerText(),/3/);
+ await page.reload();await page.locator('nav [data-tab="productos"]').click();
+ await page.locator('#vemCartButton').click();
+ assert.equal(await page.locator('#vemCartList .vem-cart-row').count(),2);
+ assert.match(await page.locator('#vemCartList').innerText(),/14[. ]?000/);
+ await page.locator('#vem-order-phone').fill('2494000000');
+ await page.getByRole('button',{name:'Enviar por WhatsApp',exact:true}).click({noWaitAfter:true});
+ await page.waitForTimeout(500);
+ assert.ok(order.includes('Ensalada mixta')&&order.includes('Ensalada de frutas'));
+ // No se envió ningún mensaje real. La navegación se intercepta localmente.
+ await page.goto('http://127.0.0.1:'+server.address().port);
+ await page.locator('nav [data-tab="semana"]').click();
+ const list=page.locator('#vemSemana .card').first();
+ assert.match(await list.innerText(),/Tu lista de compras semanal/);
+ const boxes=list.locator('input[type=checkbox]');assert.ok(await boxes.count()>0);await boxes.first().check();
+ await page.reload();await page.locator('nav [data-tab="semana"]').click();assert.ok(await page.locator('#vemSemana .card').first().locator('input[type=checkbox]').first().isChecked());
+ await page.locator('nav [data-tab="progreso"]').click();assert.match(await page.locator('#vemResumenSemanal').innerText(),/Tus últimos 7 días/);
+ await page.locator('#aguaDia').fill('51');await page.locator('#registrar').click();assert.equal(await page.evaluate(()=>localStorage.getItem('vf_historial')),null);
+ await page.locator('#aguaDia').fill('5');await page.locator('#movimientoDia').fill('20');await page.locator('#registrar').click();assert.match(await page.locator('#vemResumenSemanal').innerText(),/20 min/);
+ assert.deepEqual(errors,[]);console.log('Prueba móvil: catálogo, carrito, WhatsApp interceptado, lista persistente y progreso OK');
+ }finally{await browser.close();server.close()}
+})().catch(e=>{console.error(e);server.close();process.exitCode=1});
