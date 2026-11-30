@@ -11,9 +11,9 @@ preview.className = "shop-photo-preview";
 const heading = document.createElement("div");
 heading.className = "shop-photo-preview-head";
 const headingTitle = document.createElement("h3");
-headingTitle.textContent = "Elegí el producto que te gusta";
+headingTitle.textContent = "Elegí algo rico para hoy";
 const headingNote = document.createElement("p");
-headingNote.textContent = "Seleccioná una foto para escribir tu pedido. El precio y la disponibilidad se confirman por WhatsApp.";
+headingNote.textContent = "Precios publicados el 29 de noviembre de 2026, sujetos a confirmación. Consultá disponibilidad por WhatsApp."
 heading.append(headingTitle,headingNote);
 const grid = document.createElement("div");
 grid.className = "shop-preview-grid";
@@ -47,7 +47,7 @@ function openOrder(product) {
  errorBox.hidden = true;
  errorBox.textContent = "";
  dialog.querySelector("#vem-order-selected").textContent = product.name;
- dialog.querySelector("#vem-order-preview").src = product.photo;
+ const orderImg=dialog.querySelector("#vem-order-preview");orderImg.hidden=false;orderImg.onerror=()=>{orderImg.hidden=true};orderImg.src=product.photo;
  dialog.querySelector("#vem-order-price").textContent = product.price ? "Precio publicado: "+money(product.price) : "Consultá precio y disponibilidad";
  if (typeof dialog.showModal === "function") dialog.showModal();
  else dialog.setAttribute("open","");
@@ -62,6 +62,7 @@ function addTile(container,product) {
  const photo = document.createElement("img");
  photo.className = "shop-preview-image";
  photo.src = product.photo;
+ photo.onerror=()=>{photo.removeAttribute("src");photo.alt="Foto pendiente";photo.classList.add("shop-photo-missing")};
  photo.alt = "Fotografía de "+product.name;
  photo.loading = product.index && product.index<=4 ? "eager" : "lazy";
  photo.decoding = "async";
@@ -71,15 +72,23 @@ function addTile(container,product) {
  const hint = document.createElement("span");
  hint.className = "shop-preview-action";
  hint.textContent = "Consultar por WhatsApp";
- button.append(photo,caption,hint);
+ const detail=document.createElement("span");detail.className="shop-product-detail";detail.textContent=[product.unit,product.description].filter(Boolean).join(" · ");
+ const price=document.createElement("strong");price.className="shop-card-price";price.textContent=product.price?money(product.price):"Consultar precio";
+ button.append(photo,caption,detail,price,hint);
  button.addEventListener("click",() => openOrder(product));
  container.append(button);
 }
-for (let i=1;i<=16;i++) {
- const code = String(i).padStart(2,"0");
- const url = new URL("./assets/producto-"+code+".jpg",document.baseURI).href;
- addTile(grid,{index:i,code:"FOTO-"+code,name:"Producto "+code,photo:url,price:null});
-}
+// Catálogo basado en publicaciones del comercio; precios sujetos a confirmación.
+const catalog=[["ensalada-mixta","Ensalada mixta simple","Ensaladas y frutas","Unidad","Solo verduras crudas",5000,"producto-01.jpg"],["frutas","Ensalada de frutas","Ensaladas y frutas","Vaso","Frutas variadas",4000,"producto-03.jpg"],["arrollado-acelga","Arrollado de acelga","Arrollados","Unidad","Relleno de paleta y queso. No contiene harina, según la publicación.",7000,"producto-05.jpg"],["morron","Mix de morrones picados","Verduras cortadas","400 g","Morrón rojo y verde picado",4500,"producto-07.jpg"],["ensalada-completa","Ensalada completa","Ensaladas y frutas","Unidad","Variedades; consultá ingredientes y precio",null,"producto-02.jpg"],["espinaca","Espinaca lavada y cortada","Verduras cortadas","Atado","Lavada y cortada",2000,"historia-1985.jpg"],["horno","Verduras para horno","Mix de verduras","1,2 kg","Papa, batata, zapallitos, berenjena, zapallo, morrones, cebolla y zanahoria",6000,"historia-1984.jpg"],["arrollado-zanahoria","Arrollado de zanahoria","Arrollados","Unidad","Relleno de tomate, queso, huevo y choclo. No contiene harina, según la publicación.",7000,"historia-1983.jpg"],["arrollado-zapallitos","Arrollado de zapallitos","Arrollados","Unidad","Relleno de paleta y queso. No contiene harina, según la publicación.",7000,"historia-1980.jpg"],["arrollado-papa","Arrollado de papa","Arrollados","Unidad","Relleno de paleta y queso. No contiene harina, según la publicación.",7000,"historia-1979.jpg"],["tuco","Verduras para tuco","Mix de verduras","Bandeja","Cebolla, morrones, zanahoria y verdeo",4500,"historia-1978.jpg"],["cebolla","Cebolla picada","Verduras cortadas","400 g","Cebolla picada",2700,"historia-1977.jpg"],["batata","Batata en cubos","Verduras cortadas","1 kg","Batata cortada en cubos",5000,"producto-13.jpg"],["zapallo","Zapallo en cubos","Verduras cortadas","1 kg","Zapallo cortado en cubos",5000,"producto-13.jpg"],["mila-zapallo","Milanesas de zapallo","Milanesas vegetales","10 unidades","Bandeja de 10 milanesas",5500,"historia-1974.jpg"],["mila-berenjena","Milanesas de berenjena","Milanesas vegetales","10 unidades","Bandeja de 10 milanesas",4500,"producto-14.jpg"],["mix-zucchini","Mix de zucchini y berenjena","Mix de verduras","1 kg","Zucchini, berenjena, zapallitos, morrón rojo y cebolla morada",4500,"historia-1972.jpg"],["mix-zanahoria","Mix de zapallitos y zanahoria","Mix de verduras","1 kg","Cebolla, morrones, zanahoria y zapallitos",4300,"historia-1971.jpg"],["mix-brocoli","Mix de zapallo y brócoli","Mix de verduras","1 kg","Zapallo, brócoli, zanahoria y cebolla morada",5500,"historia-1970.jpg"],["mix-cebollas","Mix de cebollas","Mix de verduras","1 kg","Cebolla blanca, cebolla morada y verdeo",5000,"producto-16.jpg"],["mix-zapallitos","Mix de zapallitos","Mix de verduras","1 kg","Zapallitos, morrón rojo y cebolla morada",4300,"producto-15.jpg"],["torre","Torre de fiambre","Especialidades","Unidad","Torre de fiambre",14000,"historia-1968.jpg"]].map(([code,name,category,unit,description,price,photo],i)=>({code,name,category,unit,description,price,photo:new URL('./assets/'+photo,document.baseURI).href,index:i+1}));
+const filters=document.createElement('div');filters.className='shop-filters';
+const search=document.createElement('input');search.type='search';search.placeholder='Buscar productos…';search.setAttribute('aria-label','Buscar productos');
+const categories=document.createElement('div');categories.className='shop-categories';
+let category='Todos';
+const normalize=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function render(){grid.replaceChildren();const query=normalize(search.value.trim());const visible=catalog.filter(p=>(category==='Todos'||p.category===category)&&normalize(p.name+' '+p.description).includes(query));visible.forEach(p=>addTile(grid,p));if(!visible.length){const p=document.createElement('p');p.textContent='No encontramos productos con esa búsqueda.';grid.append(p)}}
+['Todos',...new Set(catalog.map(p=>p.category))].forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.setAttribute('aria-pressed',String(c===category));b.onclick=()=>{category=c;categories.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()};categories.append(b)});
+search.addEventListener('input',render);filters.append(search,categories);preview.insertBefore(filters,grid);render();
+window.vemOpenProduct=code=>{const p=catalog.find(x=>x.code===code);if(p)openOrder(p)};
 form.addEventListener("submit",e => {
  e.preventDefault();
  if(!chosen || !form.reportValidity()) return;
@@ -103,7 +112,7 @@ form.addEventListener("submit",e => {
  const lines = [
   "Hola, quiero hacer un pedido de Ver en Mi.",
   "",
-  "Producto: "+chosen.name,
+  "Producto: "+chosen.name+(chosen.unit?" ("+chosen.unit+")":""),
   "Cantidad: "+qty
  ];
  if(chosen.price)lines.push("Precio por unidad: "+money(chosen.price));
