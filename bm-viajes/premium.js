@@ -43,7 +43,7 @@
      const summary=document.createElement("summary");summary.textContent="Usar mi ubicación (GPS)";
      extra.append(summary,controls);
      const route=$("street-route");route.textContent="3. Calcular ruta por calles";
-     toolbox.insertBefore(h,extra);toolbox.insertBefore(desc,extra);toolbox.insertBefore(main,extra);toolbox.insertBefore(extra,route);
+     toolbox.insertBefore(h,route);toolbox.insertBefore(desc,route);toolbox.insertBefore(main,route);toolbox.insertBefore(extra,route);
    }
  }
  const tabs=$("tab-driver");if(tabs)tabs.textContent="Conductor (demo)";
