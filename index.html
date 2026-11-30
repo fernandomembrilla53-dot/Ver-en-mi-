@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#104946">
 <title>Ver en Mi | Bienestar diario</title>
 <meta name="mobile-web-app-capable" content="yes">
@@ -66,7 +66,7 @@ button.secondary{background:#fff;color:#176b4d;border:1px solid #176b4d;border-r
 @media(max-width:390px){main{padding:12px}.card{padding:15px}.daily-stats strong{font-size:19px}.daily-stats small{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="./premium.css">
+<link rel="stylesheet" href="./premium.css?v=20">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="./store.css">
 </head>
@@ -438,5 +438,29 @@ if ("serviceWorker" in navigator) {
     🌿 Política de privacidad
   </a>
 </footer>
+<script>
+(function(){
+ const section=document.getElementById('progreso');
+ const card=document.createElement('div');card.className='card';card.id='vemResumenSemanal';
+ const title=document.createElement('h2');title.textContent='Tu constancia semanal';card.append(title);
+ const chart=document.createElement('div');chart.style.cssText='display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end';card.append(chart);
+ const note=document.createElement('p');note.className='muted';card.append(note);
+ section.prepend(card);
+ function refresh(){
+  chart.replaceChildren();const data=leer('vf_habitos',{});let total=0;
+  for(let i=6;i>=0;i--){
+   const d=new Date();d.setDate(d.getDate()-i);const key=d.toLocaleDateString('sv-SE');const n=Math.min(4,Array.isArray(data[key])?data[key].length:0);total+=n;
+   const col=document.createElement('div');col.style.cssText='text-align:center;min-width:0';col.setAttribute('aria-label',key+': '+n+' de 4 hábitos');
+   const val=document.createElement('div');val.textContent=n+'/4';val.style.cssText='font-size:11px;font-weight:700';
+   const track=document.createElement('div');track.style.cssText='height:84px;background:var(--surface-soft);border-radius:12px;display:flex;align-items:flex-end;overflow:hidden;margin:6px 0';
+   const bar=document.createElement('div');bar.style.cssText='width:100%;background:#378b68;border-radius:10px;height:'+n*25+'%';track.append(bar);
+   const label=document.createElement('small');label.textContent=d.toLocaleDateString('es-AR',{weekday:'short'});col.append(val,track,label);chart.append(col);
+  }
+  note.textContent=total+' hábitos registrados en los últimos 7 días. Cada pequeño paso cuenta.';
+ }
+ document.querySelector('[data-tab="progreso"]').addEventListener('click',refresh);
+ document.querySelectorAll('#habitos input').forEach(x=>x.addEventListener('change',refresh));refresh();
+})();
+</script>
 </body>
 </html>
