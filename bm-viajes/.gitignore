@@ -1,0 +1,12 @@
+# BM Viajes: nunca versionar claves de firma ni binarios Android
+/android/*.jks
+/android/*.keystore
+/android/*.apk
+/android/*.aab
+/android/.gradle/
+/android/app/build/
+/android/build/
+/android/local.properties
+# Archivos locales de configuración con secretos
+*.env
+.env.*
