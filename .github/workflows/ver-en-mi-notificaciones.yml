@@ -1,0 +1,57 @@
+name: Ver en Mi - Notificaciones diarias
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'notificaciones/**'
+      - 'daily.js'
+      - '.github/workflows/ver-en-mi-notificaciones.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ver-en-mi-avisos
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: d41d328f1e8a9ba2131aba8b57923f2a
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Sincronizar sugerencias del menú
+        run: |
+          node <<'JS'
+          const fs=require('node:fs');
+          const source=fs.readFileSync('daily.js','utf8');
+          const m=source.match(/const productMeals=(\[[^\n]+\]);/);
+          if(!m)throw Error('Menú de productos no encontrado');
+          const rows=JSON.parse(m[1]);if(rows.length<2)throw Error('Menú insuficiente');
+          fs.writeFileSync('notificaciones/meals.json',JSON.stringify(rows));
+          JS
+      - name: Instalar y validar
+        working-directory: notificaciones
+        run: |
+          npm install --no-audit --no-fund
+          node --check worker.js
+          npx wrangler deploy --dry-run
+      - name: Publicar únicamente servicio de avisos
+        working-directory: notificaciones
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "Falta acceso de Cloudflare"; exit 1; }
+          npx wrangler deploy --keep-vars
+      - name: Verificar servicio publicado
+        run: |
+          node --input-type=module <<'JS'
+          const origin='https://fernandomembrilla53-dot.github.io';
+          const r=await fetch('https://ver-en-mi-avisos.fernandomembrilla53.workers.dev/key',{headers:{Origin:origin}});
+          if(!r.ok)throw Error('Servicio no disponible: '+r.status);
+          const d=await r.json();if(!/^[A-Za-z0-9_-]{87}$/.test(d.publicKey))throw Error('Clave pública inválida');
+          console.log('Servicio de suscripciones disponible');
+          JS
