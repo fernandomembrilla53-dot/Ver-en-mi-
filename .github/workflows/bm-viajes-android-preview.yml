@@ -43,6 +43,14 @@ jobs:
           fs.writeFileSync(path.join(os.homedir(),".bubblewrap","config.json"),JSON.stringify(config));
           console.log("Bubblewrap configurado con SDK/JDK del runner");
           JS
+      - name: Compatibilidad de rutas de Android SDK para Bubblewrap
+        run: |
+          if [ ! -e "$ANDROID_HOME/bin" ]; then
+            SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager -print -quit)
+            if [ -z "$SDKMANAGER" ]; then echo "sdkmanager ausente en el runner"; exit 1; fi
+            ln -s "$(dirname "$SDKMANAGER")" "$ANDROID_HOME/bin"
+          fi
+          test -x "$ANDROID_HOME/bin/sdkmanager"
       - name: Generar proyecto TWA con configuración existente
         working-directory: bm-viajes/android
         run: bubblewrap update --skipVersionUpgrade
