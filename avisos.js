@@ -5,7 +5,8 @@ const API='https://ver-en-mi-avisos.fernandomembrilla53.workers.dev';
 const pref='vem_avisos_desactivados',asked='vem_avisos_permiso_solicitado_v1';
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}};
 const set=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
-const request=async(path,sub)=>{const r=await fetch(API+path,sub?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(sub.toJSON()),cache:'no-store'}:{cache:'no-store'});if(!r.ok)throw Error('Servicio no disponible');return r.json()};
+const recipeMode=()=>{try{const p=JSON.parse(localStorage.getItem('vf_plan_personalizado')||'null'),profile=JSON.parse(localStorage.getItem('vf_perfil')||'{}');const veg=p?p.alimentacion==='vegetariana':profile.alimentacion==='Vegetariana';const budget=p?p.presupuesto==='ajustado':profile.alimentacion==='Económica';return veg?(budget?'vegetariano-economico':'vegetariano'):(budget?'economico':'variado')}catch{return 'variado'}};
+const request=async(path,sub)=>{const r=await fetch(API+path,sub?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...sub.toJSON(),menuMode:recipeMode()}),cache:'no-store'}:{cache:'no-store'});if(!r.ok)throw Error('Servicio no disponible');return r.json()};
 const decode=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(s.length/4)*4,'=')),c=>c.charCodeAt(0));
 const supported='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
 let busy=false,registered=false;
@@ -30,6 +31,7 @@ function askOnFirstUse(e){
  // La solicitud se invoca directamente en el gesto real del usuario.
  try{Promise.resolve(Notification.requestPermission()).then(permission=>{
    if(permission==='granted'){set(pref,'0');busy=false;return sync()}
+   if(permission==='default')set(asked,'0');
  }).catch(e=>{console.warn('Permiso de avisos no disponible',e.message)}).finally(()=>{busy=false})}
  catch{busy=false}
 }
@@ -41,7 +43,8 @@ function start(){
   document.addEventListener('click',askOnFirstUse,true);
   document.addEventListener('keydown',askOnFirstUse,true);
  }
- window.addEventListener('online',sync);
+ window.addEventListener('online',()=>{registered=false;sync()});
+ window.addEventListener('vem-preferences-changed',()=>{registered=false;sync()});
  window.addEventListener('focus',()=>{registered=false;sync()});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){registered=false;sync()}});
 }
