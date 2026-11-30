@@ -111,11 +111,12 @@ const preferences=()=>{
 };
 // Sugerencias comerciales opcionales, con alternativas caseras.
 const productMeals=[["horno","Verduras para horno","Verduras para horno con pollo y arroz","Verduras para horno con garbanzos y arroz"],["mila-berenjena","Milanesas de berenjena","Milanesas de berenjena al horno con arroz, tomate y hummus","Milanesas de berenjena al horno con arroz, tomate y hummus"],["arrollado-zanahoria","Arrollado de zanahoria","Arrollado de zanahoria con ensalada de lentejas y hojas verdes","Arrollado de zanahoria con ensalada de lentejas y hojas verdes"],["tuco","Verduras para tuco","Fideos con tuco de verduras, carne magra y tomate","Fideos con tuco de verduras, lentejas y tomate"],["mix-brocoli","Mix de zapallo y brócoli","Mix de zapallo y brócoli salteado con arroz y huevo","Mix de zapallo y brócoli salteado con arroz y huevo"],["arrollado-acelga","Arrollado de acelga","Arrollado de acelga con paleta y queso, ensalada fresca y pan integral",null],["espinaca","Espinaca lavada y cortada","Tortilla de espinaca con ensalada de tomate y papa hervida","Tortilla de espinaca con ensalada de tomate y papa hervida"],["mila-zapallo","Milanesas de zapallo","Milanesas de zapallo al horno con huevo y ensalada de garbanzos","Milanesas de zapallo al horno con huevo y ensalada de garbanzos"],["mix-zucchini","Mix de zucchini y berenjena","Mix de zucchini y berenjena con pollo y cuscús","Mix de zucchini y berenjena con garbanzos y cuscús"],["arrollado-zapallitos","Arrollado de zapallitos","Arrollado de zapallitos con paleta y queso, ensalada mixta y arroz",null],["batata","Batata en cubos","Batata asada con pescado y ensalada de repollo","Batata asada con porotos y ensalada de repollo"],["ensalada-mixta","Ensalada mixta simple","Ensalada mixta con huevo, lentejas y tostadas integrales","Ensalada mixta con huevo, lentejas y tostadas integrales"],["mix-zanahoria","Mix de zapallitos y zanahoria","Salteado de zapallitos y zanahoria con pollo y arroz","Salteado de zapallitos y zanahoria con huevo y arroz"],["arrollado-papa","Arrollado de papa","Arrollado de papa con paleta y queso, ensalada de tomate y hojas verdes",null],["zapallo","Zapallo en cubos","Sopa de zapallo con lentejas y tostadas","Sopa de zapallo con lentejas y tostadas"],["mix-cebollas","Mix de cebollas","Tortilla de papa con mix de cebollas y ensalada de porotos","Tortilla de papa con mix de cebollas y ensalada de porotos"],["morron","Mix de morrones picados","Arroz con morrones, pollo y arvejas","Arroz con morrones, garbanzos y arvejas"],["mix-zapallitos","Mix de zapallitos","Revuelto de zapallitos, morrón, huevo y cebolla morada con pan integral","Revuelto de zapallitos, morrón, huevo y cebolla morada con pan integral"],["cebolla","Cebolla picada","Guiso de lentejas con cebolla picada, zanahoria y arroz","Guiso de lentejas con cebolla picada, zanahoria y arroz"],["frutas","Ensalada de frutas","Pollo al horno con papas y ensalada verde; ensalada de frutas como postre","Hamburguesas de lentejas con papas y ensalada verde; ensalada de frutas como postre"]];
+const economicProducts=["horno","mila-berenjena","tuco","espinaca","mila-zapallo","ensalada-mixta","mix-zanahoria","zapallo","mix-cebollas","morron","mix-zapallitos","cebolla","mix-zucchini","mix-brocoli","batata","frutas"];
 const productPair=(date,p)=>{
- const pool=productMeals.filter(row=>!p.veg||row[3]);
+ const pool=productMeals.filter(row=>(!p.veg||row[3])&&(!p.budget||economicProducts.includes(row[0])));
  const index=mod(dayNumber(date),pool.length);
  const offset=Math.floor(pool.length/2);
- const make=row=>({code:row[0],name:row[1],dish:row[p.veg?3:2]});
+ const make=row=>({code:row[0],name:row[1],dish:row[p.veg||p.budget?3:2]||row[2]});
  return {lunch:make(pool[index]),dinner:make(pool[mod(index+offset,pool.length)])};
 };
 const menuOf=(date,p)=>{
@@ -152,7 +153,7 @@ const dateFromKey=key=>{const [y,m,d]=key.split('-').map(Number);return new Date
 function renderMeals(){
  const root=document.querySelector('#comidas > .card');if(!root)return;
  const now=today(),p=preferences(),m=menuOf(now,p);
- root.innerHTML='<div class="menu-intro"><div><div class="eyebrow">TU INSPIRACIÓN DE HOY</div><h2>Comé rico, sentite bien</h2><p class="muted">'+safe(formatDate(now))+' · '+(p.veg?'Opción vegetariana (confirmá ingredientes)':'Menú variado')+'</p></div><div class="menu-number"><strong>'+String(dayIndex(now)+1)+'</strong><span>de 28</span></div></div>'+
+ root.innerHTML='<div class="menu-intro"><div><div class="eyebrow">TU INSPIRACIÓN DE HOY</div><h2>Comé rico, sentite bien</h2><p class="muted">'+safe(formatDate(now))+' · '+(p.veg?'Opción vegetariana (confirmá ingredientes)':'Menú variado')+(p.budget?' · Enfoque económico':'')+'</p></div><div class="menu-number"><strong>'+String(dayIndex(now)+1)+'</strong><span>de 28</span></div></div>'+
   mealCard('Desayuno',m.breakfast)+mealCard('Almuerzo',m.lunch,m.lunchProduct)+mealCard('Merienda',m.snack)+mealCard('Cena',m.dinner,m.dinnerProduct)+
   '<p class="muted">Son ideas flexibles, no una dieta estricta. Comprar es opcional: podés usar tus propios ingredientes o elegir la alternativa casera. Consultá al comercio por ingredientes, alérgenos y disponibilidad. Ajustá cantidades según tu apetito y necesidades.</p>';
  const shopping=document.querySelector('#comidas > .card:nth-child(2) .muted');
@@ -247,7 +248,7 @@ function storeMyPlan(){
  const data={edad:String(age),objetivo:el('ppObjetivo').value,alimentacion:el('ppAlimentacion').value,presupuesto:el('ppPresupuesto').value,actividad:el('ppActividad').value};
  if(!save('vf_plan_personalizado',data))return;
  save('vem_nivel',data.actividad);
- renderAll();renderMyPlan();
+ renderAll();renderMyPlan();window.dispatchEvent(new Event('vem-preferences-changed'));
 }
 function enhanceProgress(){
  const history=el('historial');if(!history)return;
@@ -281,7 +282,7 @@ function init(){
  const p=read('vf_plan_personalizado',null);
  if(p&&p.edad)renderMyPlan();
  document.querySelectorAll('#habitos input').forEach(input=>input.addEventListener('change',renderHome));
- const guardar=el('guardar');if(guardar)guardar.addEventListener('click',()=>{renderAll()});
+ const guardar=el('guardar');if(guardar)guardar.addEventListener('click',()=>{renderAll();window.dispatchEvent(new Event('vem-preferences-changed'))});
  const registrar=el('registrar');if(registrar)registrar.addEventListener('click',()=>{renderHome();renderRoutine()});
  const borrar=el('borrar');if(borrar)borrar.addEventListener('click',renderHome);
  document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
