@@ -23,6 +23,25 @@ jobs:
           node --check bm-viajes/enhancements.js
           node --check bm-viajes/pilot.js
           node --check bm-viajes/sw.js
+          node --check bm-viajes/premium.js
           node --check bm-viajes/backend/worker.mjs
       - name: Verificar app y API
         run: node --test bm-viajes/tests/*.test.mjs
+  mobile-ux:
+    name: BM Viajes - interfaz móvil 360 / 390 / 768 px
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Instalar Playwright Chromium (solo pruebas de UI)
+        run: |
+          npm install --no-save --no-package-lock playwright@1.62.1
+          npx playwright install --with-deps chromium
+      - name: Probar navegación, formulario y simulación en tres pantallas
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/bm-viajes-http.log 2>&1 &
+          for i in $(seq 1 20); do curl --fail --silent http://127.0.0.1:8765/bm-viajes/ >/dev/null && break; sleep 1; done
+          node bm-viajes/tests/mobile-ux-smoke.mjs
