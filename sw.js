@@ -1,7 +1,7 @@
 /* Ver en Mi: offline con actualización resiliente y caché acotada. */
-const CACHE="ver-en-mi-v30";
+const CACHE="ver-en-mi-v31";
 const FILES=["./","./index.html","./daily.js","./premium.css","./manifest.json","./icon.svg","./icon-192.png","./icon-512.png","./privacidad.html","./store.css","./store-config.js","./store.js","./assets/producto-01.jpg","./assets/producto-02.jpg","./assets/producto-03.jpg","./assets/producto-04.jpg","./assets/producto-05.jpg","./assets/producto-06.jpg","./assets/producto-07.jpg","./assets/producto-08.jpg","./assets/producto-09.jpg","./assets/producto-10.jpg","./assets/producto-11.jpg","./assets/producto-12.jpg","./assets/producto-13.jpg","./assets/producto-14.jpg","./assets/producto-15.jpg","./assets/producto-16.jpg"];
-FILES.push("./assets/historia-1968.jpg","./assets/historia-1970.jpg","./assets/historia-1971.jpg","./assets/historia-1972.jpg","./assets/historia-1974.jpg","./assets/historia-1977.jpg","./assets/historia-1978.jpg","./assets/historia-1979.jpg","./assets/historia-1980.jpg","./assets/historia-1983.jpg","./assets/historia-1984.jpg","./assets/historia-1985.jpg");
+FILES.push("./avisos.js","./assets/historia-1968.jpg","./assets/historia-1970.jpg","./assets/historia-1971.jpg","./assets/historia-1972.jpg","./assets/historia-1974.jpg","./assets/historia-1977.jpg","./assets/historia-1978.jpg","./assets/historia-1979.jpg","./assets/historia-1980.jpg","./assets/historia-1983.jpg","./assets/historia-1984.jpg","./assets/historia-1985.jpg");
 const APP_SHELL=new URL("./index.html",self.registration.scope).href;
 // La instalación PWA no debe fallar si una imagen opcional falta o se agota
 // la cuota mientras se guardan fotografías. El núcleo offline es prioritario.
@@ -51,4 +51,18 @@ self.addEventListener("fetch",event=>{
    return Response.error();
   }
  })());
+});
+
+self.addEventListener('push',event=>{
+ event.waitUntil((async()=>{
+  let data={};try{data=event.data?.json()||{}}catch{}
+  const title=typeof data.title==='string'?data.title.slice(0,90):'Ver en Mi';
+  const body=typeof data.body==='string'?data.body.slice(0,420):'Descubrí las ideas de comidas de hoy.';
+  await self.registration.showNotification(title,{body,icon:new URL('./icon-192.png',self.registration.scope).href,tag:'vem-comidas-'+(typeof data.date==='string'?data.date.slice(0,10):'hoy'),renotify:false,data:{section:'comidas'}});
+ })());
+});
+self.addEventListener('notificationclick',event=>{
+ event.notification.close();
+ const url=new URL('./?seccion=comidas',self.registration.scope).href;
+ event.waitUntil(self.clients.openWindow(url));
 });
