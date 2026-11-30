@@ -463,10 +463,10 @@ if ("serviceWorker" in navigator) {
 })();
 </script>
 <style>
-#almaCard{order:-4;position:relative;overflow:hidden;background:linear-gradient(135deg,#123e35,#246b54);color:#fff;border:0;padding:22px;grid-column:1/-1}
+#almaCard{order:-4;position:relative;overflow:hidden;background:linear-gradient(135deg,#382653,#73569a);color:#fff;border:0;padding:22px;grid-column:1/-1}
 #almaCard .alma-top{display:flex;align-items:center;gap:12px}
-#almaCard .alma-orb{width:54px;height:54px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#f4f7d0,#9bcfa8 55%,#398b70);box-shadow:0 0 0 6px #ffffff12}
-#almaCard .alma-orb svg{width:30px;height:30px;fill:none;stroke:#164b3b;stroke-width:1.8}
+#almaCard .alma-orb{width:54px;height:54px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#faf0ff,#d1b4ef 55%,#9771c5);box-shadow:0 0 0 6px #ffffff12}
+#almaCard .alma-orb svg{width:30px;height:30px;fill:none;stroke:#50336f;stroke-width:1.8}
 #almaCard h2{color:white;margin:0;font-size:22px}#almaCard .alma-sub{font-size:11px;color:#d6eadc;letter-spacing:1px}
 #almaMessage{font-size:17px;line-height:1.55;margin:18px 0}
 #almaCard .alma-actions{display:flex;flex-wrap:wrap;gap:8px}
@@ -482,8 +482,8 @@ if ("serviceWorker" in navigator) {
 <script>
 (function(){
  const root=document.getElementById('inicio');
- const card=document.createElement('article');card.id='almaCard';card.className='card';card.setAttribute('aria-label','Alma, guía de bienestar');
- card.innerHTML='<div class="alma-top"><span class="alma-orb" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 27C4 20 5 8 16 5c11 3 12 15 0 22ZM16 27V12m0 8 6-6m-6 6-6-6"/></svg></span><div><h2>Alma</h2><div class="alma-sub">TU GUÍA DE BIENESTAR</div></div><button class="alma-voice" type="button" id="almaSpeak">Escuchar</button></div><p id="almaMessage" aria-live="polite"></p><div class="alma-actions" role="group" aria-label="Cómo te sentís hoy"><button type="button" data-mood="bien">Bien</button><button type="button" data-mood="cansancio">Con cansancio</button><button type="button" data-mood="estres">Con estrés</button><button type="button" data-mood="baja">Sin energía</button></div><div class="alma-actions alma-links"><button type="button" data-alma-go="comidas">Ideas de comidas</button><button type="button" data-alma-go="ejercicio">Moverme</button><button type="button" data-alma-go="progreso">Mis avances</button></div><p class="alma-note">Sugerencias automáticas según tus hábitos, no atención médica. La voz depende de tu dispositivo.</p><button type="button" class="alma-privacy" id="almaClear">Borrar mi respuesta de hoy</button>';
+ const card=document.createElement('article');card.id='almaCard';card.className='card';card.setAttribute('aria-label','Lila, guía de bienestar');
+ card.innerHTML='<div class="alma-top"><span class="alma-orb" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 27C4 20 5 8 16 5c11 3 12 15 0 22ZM16 27V12m0 8 6-6m-6 6-6-6"/></svg></span><div><h2>Lila</h2><div class="alma-sub">TU GUÍA DE BIENESTAR</div></div><button class="alma-voice" type="button" id="almaSpeak">Escuchar</button></div><p id="almaMessage" aria-live="polite"></p><div class="alma-actions" role="group" aria-label="Cómo te sentís hoy"><button type="button" data-mood="bien">Bien</button><button type="button" data-mood="cansancio">Con cansancio</button><button type="button" data-mood="estres">Con estrés</button><button type="button" data-mood="baja">Sin energía</button></div><div class="alma-actions alma-links"><button type="button" data-alma-go="comidas">Ideas de comidas</button><button type="button" data-alma-go="ejercicio">Moverme</button><button type="button" data-alma-go="progreso">Mis avances</button></div><p class="alma-note">Sugerencias automáticas según tus hábitos, no atención médica. La voz depende de tu dispositivo.</p><button type="button" class="alma-privacy" id="almaClear">Borrar mi respuesta de hoy</button>';
  root.prepend(card);
  const msg=card.querySelector('#almaMessage'),voice=card.querySelector('#almaSpeak');
  let mood='';
