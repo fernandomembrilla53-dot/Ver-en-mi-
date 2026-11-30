@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#104946">
 <title>Ver en Mi | Bienestar diario</title>
 <meta name="mobile-web-app-capable" content="yes">
@@ -66,59 +66,16 @@ button.secondary{background:#fff;color:#176b4d;border:1px solid #176b4d;border-r
 @media(max-width:390px){main{padding:12px}.card{padding:15px}.daily-stats strong{font-size:19px}.daily-stats small{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="./premium.css?v=27">
+<link rel="stylesheet" href="./premium.css?v=28">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="./store.css?v=27">
-<style>
-/* Colección Jade & Lavanda */
-:root{--bg:#f2f4ef;--surface:#fff;--surface-soft:#f2f5ef;--ink:#19352e;--muted:#53665d;--line:#e0e7df;--radius:28px}
-body{background:radial-gradient(ellipse at 0 0,#e5efdf,transparent 50%),var(--bg);background-attachment:fixed}
-.hero-header{background:radial-gradient(ellipse at 90% 15%,#70aa88 0,transparent 48%),linear-gradient(125deg,#123b32,#25684f);box-shadow:0 12px 36px #173d3022}
-.hero-header h1{font-size:clamp(38px,6vw,60px);line-height:1.04}
-.hero-art{filter:drop-shadow(0 12px 18px #143b3440)}
-.brand-mark{box-shadow:0 0 0 5px #ffffff20}
-.card{box-shadow:0 4px 24px #183e3009;border:1px solid var(--line)}
-
-
-
-
-
-
-
-
-
-#vemHoy .spot-headline{letter-spacing:1.5px}
-#vemHoy .day-preview{min-height:104px;position:relative;overflow:hidden}
-#vemHoy .day-preview:after{content:"";position:absolute;right:-25px;bottom:-40px;width:100px;height:100px;border-radius:50%;border:18px solid #ffffff45;pointer-events:none}
-#vemHoy .day-preview strong{position:relative;z-index:1}
-#vemHoy .daily-stats>div{border-radius:20px}
-#vemHoy .progress-ring{outline:5px solid var(--surface-soft);outline-offset:3px}
-#habitos .item,#rutina .item{margin:6px 0;padding:13px 12px;background:var(--surface-soft);border:1px solid var(--line);border-radius:16px}
-#habitos .item:has(input:checked),#rutina .item:has(input:checked){border-color:#91c5a6;background:#e8f5e9}
-#comidas .meal{min-height:105px;align-items:center}
-#comidas .meal-symbol{width:55px;height:55px}
-#comidas .meal:nth-of-type(4n+2){background:#edf4e8}
-#comidas .meal:nth-of-type(4n+3){background:#f6effa}
-#comidas .meal:nth-of-type(4n+4){background:#edf3fa}
-#comidas .meal:nth-of-type(4n+1){background:#fbf2e3}
-button.primary,.quick-actions button{transition:transform .18s ease,filter .18s ease}
-button:active{transform:scale(.98)}
-nav[aria-label="Secciones de Ver en Mi"] button.active{background:#e4efdf}
-nav[aria-label="Secciones de Ver en Mi"] button.active .nav-icon{background:#d2e5ca}
-#inicio>.card:has(#nombre){grid-row:auto}
-
-#inicio>.card:has(#nombre) summary{cursor:pointer;font-weight:750;padding:8px 0;color:var(--brand)}
-#inicio>.card:has(#nombre) summary::marker{color:var(--brand)}
-html[data-theme="dark"] body{background:var(--bg)}
-html[data-theme="dark"] #habitos .item:has(input:checked),html[data-theme="dark"] #rutina .item:has(input:checked){background:#284b3a;border-color:#50765d}
-html[data-theme="dark"] #comidas .meal:nth-of-type(n){background:var(--surface-soft)}
-html[data-theme="dark"] nav[aria-label="Secciones de Ver en Mi"] button.active .nav-icon{background:#355b48}
-@media(max-width:679px){.hero-header{padding:17px 19px 20px}.hero-body{min-height:132px}.hero-header h1{font-size:36px}.hero-art{width:145px;height:145px}.hero-bottom{margin-top:6px}main{padding:14px 13px 115px}.card{padding:18px}nav[aria-label="Secciones de Ver en Mi"]{left:7px;right:7px;bottom:calc(7px + env(safe-area-inset-bottom));border:1px solid var(--line);border-radius:23px;padding:6px 3px;box-shadow:0 6px 28px #173d3029}nav[aria-label="Secciones de Ver en Mi"] button{min-height:52px;font-size:9px}}
-@media(prefers-reduced-motion:reduce){button{transition:none!important}}
-</style>
+<link rel="stylesheet" href="./store.css?v=28">
 </head>
 <body>
-<header class="hero-header"><div class="hero-top"><div class="brand-lockup"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="32" height="32"><path d="M37 9C22 9 11 17 11 29c0 8 6 12 12 12C36 41 40 24 37 9Z" fill="#c6ed9f"/><path d="M10 40C16 29 25 21 33 16" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M23 29C20 21 14 17 6 17c0 10 6 17 13 17" fill="none" stroke="#c6ed9f" stroke-width="2.5" stroke-linecap="round"/></svg></span><div><div class="brand-name">Ver<span> en </span>Mi</div><div class="brand-caption" id="heroFecha">Tu espacio personal</div></div></div><button id="tema" type="button" class="theme-toggle" aria-label="Cambiar apariencia"><svg viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg></button></div></header>
+<header class="hero-header">
+<div class="hero-top"><div class="brand-lockup"><span class="brand-mark"><img src="./icon.svg" alt="" width="35" height="35"></span><div><div class="brand-name">Ver en Mi</div><div class="brand-caption">BIENESTAR COTIDIANO</div></div></div><button id="tema" type="button" class="theme-toggle" aria-label="Activar modo oscuro" title="Cambiar apariencia"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg></button></div>
+<div class="hero-body"><div class="hero-copy"><div class="hero-kicker">UN DÍA A LA VEZ</div><h1>Cuidarte<br><em>se siente bien.</em></h1><p class="hero-desc">Comé rico, movete a tu ritmo y disfrutá de tus pequeños logros.</p></div>
+<div class="hero-art" aria-hidden="true"><svg viewBox="0 0 260 250" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="leafA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d5ffd1"/><stop offset="1" stop-color="#81d9a6"/></linearGradient><linearGradient id="leafB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8f0bd"/><stop offset="1" stop-color="#f2ae79"/></linearGradient></defs><circle cx="155" cy="122" r="89" fill="#ecfff5" opacity=".12"/><circle cx="155" cy="122" r="69" fill="#f4fff6" opacity=".10"/><circle cx="194" cy="68" r="24" fill="url(#leafB)"/><circle cx="218" cy="118" r="3" fill="#f4e2b9"/><circle cx="90" cy="46" r="4" fill="#f4e2b9"/><path d="M116 202c-13-49-21-100-7-146 35 21 54 58 46 88-3 23-18 38-39 58Z" fill="url(#leafA)"/><path d="M116 202c-8-66 21-111 74-126 4 61-20 110-74 126Z" fill="#cbf9cb"/><path d="M116 202C81 167 45 159 31 107c55-3 89 24 103 66" fill="#97dbb4"/><path d="M116 202C90 134 104 88 110 62M116 202c23-70 49-99 72-122M116 202c-28-37-51-64-80-91" fill="none" stroke="#327e66" stroke-width="3.8" stroke-linecap="round" opacity=".62"/><path d="M78 206c37 12 84 14 130 0" fill="none" stroke="#ddfff0" stroke-width="4" stroke-linecap="round" opacity=".52"/></svg></div></div>
+<div class="hero-bottom"><span class="hero-day" id="heroFecha">Un día para vos</span><span class="hero-bottom-note">A tu manera, sin extremos</span></div></header>
 <main>
 <nav aria-label="Secciones de Ver en Mi">
 <button type="button" class="active" data-tab="inicio" aria-label="Inicio" aria-current="page"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/></svg></span><span>Inicio</span></button>
@@ -132,7 +89,7 @@ html[data-theme="dark"] nav[aria-label="Secciones de Ver en Mi"] button.active .
 
 <section id="inicio">
 <div class="card">
-<div class="section-heading"><h2>Tu perfil</h2><span class="heading-tag">PERSONALIZÁ</span></div><details><summary>Editar mis preferencias</summary>
+<div class="section-heading"><h2>Tu perfil</h2><span class="heading-tag">PERSONALIZÁ</span></div>
 <label for="nombre">Tu nombre</label><input id="nombre" placeholder="¿Cómo te llamás?">
 <label for="edad">Edad</label><input id="edad" type="number" min="16" max="100" placeholder="Edad">
 <label for="objetivo">Tu objetivo</label>
@@ -140,7 +97,7 @@ html[data-theme="dark"] nav[aria-label="Secciones de Ver en Mi"] button.active .
 <label for="alimentacion">Alimentación</label>
 <select id="alimentacion"><option>Variada</option><option>Vegetariana</option><option>Económica</option></select>
 <button class="primary" id="guardar">Guardar perfil</button>
-<p id="saludo" class="muted"></p></details>
+<p id="saludo" class="muted"></p>
 </div>
 <div class="card">
 <div class="section-heading"><h2>Tus hábitos de hoy</h2><span class="heading-tag">04 PASOS</span></div>
@@ -468,17 +425,12 @@ $('avisoPlan').textContent='Objetivo: '+(perfilPlan.objetivo||'mejorar hábitos'
 }
 cargarPerfil();cargarHabitos();cargarRutina();mostrarHistorial();
 </script>
-<script src="./daily.js?v=27"></script>
+<script src="./daily.js?v=28"></script>
 <script src="./store-config.js"></script>
-<script defer src="./store.js?v=27"></script>
+<script defer src="./store.js?v=28"></script>
 <script>
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", async () => {
-  try {
-    const registration=await navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"});
-    await registration.update();
-  } catch(error) { console.warn("No se pudo comprobar la actualización",error); }
- });
+  window.addEventListener("load", async () => { try { const registration=await navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}); await registration.update(); } catch(error) { console.warn("No se pudo comprobar la actualización",error); } });
 }
 </script>
   <footer style="text-align:center;padding:20px;font-size:13px;">
@@ -486,205 +438,5 @@ if ("serviceWorker" in navigator) {
     🌿 Política de privacidad
   </a>
 </footer>
-<script>
-(function(){
- const section=document.getElementById('progreso');
- const card=document.createElement('div');card.className='card';card.id='vemResumenSemanal';
- const title=document.createElement('h2');title.textContent='Tu constancia semanal';card.append(title);
- const chart=document.createElement('div');chart.style.cssText='display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end';card.append(chart);
- const note=document.createElement('p');note.className='muted';card.append(note);
- section.append(card);
- function refresh(){
-  chart.replaceChildren();const data=leer('vf_habitos',{});let total=0;
-  for(let i=6;i>=0;i--){
-   const d=new Date();d.setDate(d.getDate()-i);const key=d.toLocaleDateString('sv-SE');const n=Math.min(4,Array.isArray(data[key])?data[key].length:0);total+=n;
-   const col=document.createElement('div');col.style.cssText='text-align:center;min-width:0';col.setAttribute('aria-label',key+': '+n+' de 4 hábitos');
-   const val=document.createElement('div');val.textContent=n+'/4';val.style.cssText='font-size:11px;font-weight:700';
-   const track=document.createElement('div');track.style.cssText='height:84px;background:var(--surface-soft);border-radius:12px;display:flex;align-items:flex-end;overflow:hidden;margin:6px 0';
-   const bar=document.createElement('div');bar.style.cssText='width:100%;background:#378b68;border-radius:10px;height:'+n*25+'%';track.append(bar);
-   const label=document.createElement('small');label.textContent=d.toLocaleDateString('es-AR',{weekday:'short'});col.append(val,track,label);chart.append(col);
-  }
-  note.textContent=total+' hábitos registrados en los últimos 7 días. Cada pequeño paso cuenta.';
- }
- document.querySelector('[data-tab="progreso"]').addEventListener('click',refresh);
- document.querySelectorAll('#habitos input').forEach(x=>x.addEventListener('change',refresh));refresh();
-})();
-</script>
-
-<style>
-/* VEM Studio — nueva arquitectura de producto */
-:root{--bg:#f6f6f9;--surface:#fff;--surface-soft:#f3f3f7;--ink:#181a28;--ink-2:#38394b;--muted:#626477;--line:#e6e6ee;--brand:#5944a6;--radius:24px;--shadow:none}
-body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.hero-header{background:var(--bg);color:var(--ink);border-radius:0;box-shadow:none;padding:20px max(20px,calc((100vw - 1000px)/2)) 12px}
-.brand-mark{width:43px;height:43px;border-radius:14px;background:#29263f;color:#d9c8ff;box-shadow:none}
-.brand-name{font-size:26px;letter-spacing:-1.8px;color:var(--ink);font-weight:850}.brand-name span{font-weight:400;color:var(--brand)}
-.brand-caption{color:var(--muted);letter-spacing:0;font-size:11px;font-weight:600}
-.theme-toggle{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px}.theme-toggle svg{fill:none;stroke-width:1.8}
-main{max-width:1040px;padding-top:10px}
-.card{border:1px solid var(--line);box-shadow:none;padding:20px;border-radius:24px}
-#inicio{gap:12px}#inicio>.card{margin:0}
-
-
-
-
-
-
-
-#vemHoy{background:var(--surface);border:1px solid var(--line);padding:20px}
-#vemHoy:after{display:none}
-.spot-head h2{font-family:inherit;font-size:27px;font-weight:780;letter-spacing:-1.2px}
-.spot-headline{color:var(--brand)}
-.progress-ring{background:conic-gradient(#7760c8 calc(var(--percent,0)*1%),#ece8f6 0);outline:none!important}
-.progress-ring span{color:var(--brand)}
-.daily-stats>div{background:var(--surface-soft);border-radius:16px}
-#vemHoy .day-preview{background:#e7f0e8;min-height:90px}
-#vemHoy .day-preview.motion{background:#eae5fa}
-#vemHoy .day-preview:after{display:none}
-.quick-actions button,button.primary{background:#29263f;color:white;border-radius:14px}
-.quick-actions button:last-child{background:var(--surface-soft);color:var(--ink);border:0}
-#habitos .item,#rutina .item{background:var(--surface);border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;padding:14px 0}
-#habitos .item:has(input:checked),#rutina .item:has(input:checked){background:var(--surface-soft);border-radius:12px;padding-inline:8px}
-.item input[type=checkbox]{accent-color:#6d56bc}
-#inicio>.card:not(.spotlight):last-child{background:var(--surface);border-color:var(--line)}
-#inicio>.card:not(.spotlight):last-child h2{color:var(--ink)}
-nav[aria-label="Secciones de Ver en Mi"]{background:var(--surface);border-color:var(--line);box-shadow:0 5px 28px #24213c12}
-nav[aria-label="Secciones de Ver en Mi"] button.active{background:#ede8fa;color:#5944a6}
-nav[aria-label="Secciones de Ver en Mi"] button.active .nav-icon{background:transparent;color:inherit}
-.pill{background:#eeeafa;color:#5944a6;border:0}
-#comidas .meal{min-height:95px;border-radius:20px}
-#comidas .meal-symbol{border-radius:18px}
-html[data-theme="dark"]{--bg:#15151e;--surface:#20212d;--surface-soft:#292a39;--ink:#f3f1fa;--ink-2:#d8d4e7;--muted:#b7b4c8;--line:#383849;--brand:#c2afff}
-html[data-theme="dark"] .hero-header{background:var(--bg)}
-html[data-theme="dark"] .brand-name{color:var(--ink)}
-html[data-theme="dark"] #vemHoy .day-preview{background:#253b32}
-html[data-theme="dark"] #vemHoy .day-preview.motion{background:#39304f}
-html[data-theme="dark"] #inicio>.card:not(.spotlight):last-child{background:var(--surface);border-color:var(--line)}
-html[data-theme="dark"] nav[aria-label="Secciones de Ver en Mi"] button.active{background:#39304f;color:#d8c9ff}
-@media(min-width:680px){#inicio{grid-template-columns:1fr 1fr;gap:14px}#inicio>#vemHoy{grid-column:2;grid-row:1}#inicio>.card:has(#nombre){grid-column:2;grid-row:2}#inicio>.card:has(#habitos){grid-column:1;grid-row:2/span 2}}
-@media(max-width:679px){main{padding:10px 14px 115px}.hero-header{padding:16px 17px 8px}.card{padding:17px}.spot-head h2{font-size:24px}nav[aria-label="Secciones de Ver en Mi"]{left:8px;right:8px;border-radius:22px}}
-</style>
-<script>
-(function(){
- const nav=document.querySelector('nav[aria-label="Secciones de Ver en Mi"]');
- const buttons=[...nav.querySelectorAll('button[data-tab]')];
- const primary=['inicio','comidas','productos','ejercicio','progreso'];
- const more=document.createElement('button');more.type='button';more.setAttribute('aria-expanded','false');more.innerHTML='<span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></span><span>Más</span>';
- const menu=document.createElement('div');menu.hidden=true;menu.setAttribute('aria-label','Más secciones');menu.style.cssText='position:fixed;z-index:101;bottom:calc(88px + env(safe-area-inset-bottom));right:14px;left:14px;max-width:360px;margin-left:auto;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:12px;box-shadow:0 12px 40px #17142633';
- function close(){menu.hidden=true;more.setAttribute('aria-expanded','false')}
- buttons.filter(b=>!primary.includes(b.dataset.tab)).forEach(b=>{b.style.display='none';const item=document.createElement('button');item.type='button';item.textContent=b.textContent.trim();item.style.cssText='display:block;width:100%;padding:14px;text-align:left;border:0;border-radius:12px;background:var(--surface-soft);color:var(--ink);margin:5px 0;font-weight:650';item.onclick=()=>{b.click();close()};menu.append(item)});
- nav.append(more);nav.style.gridTemplateColumns='repeat(6,minmax(0,1fr))';document.body.append(menu);
- more.onclick=()=>{menu.hidden=!menu.hidden;more.setAttribute('aria-expanded',String(!menu.hidden))};
- buttons.forEach(b=>b.addEventListener('click',()=>{close();more.classList.toggle('active',!primary.includes(b.dataset.tab))}));
- document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
- document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!more.contains(e.target))close()});
-})();
-</script>
-<style>
-/* Studio Day — una identidad luminosa, no una versión desaturada de la noche. */
-html:not([data-theme="dark"]){--bg:#f8f4ff;--surface:#fff;--surface-soft:#f0eafa;--ink:#27213d;--ink-2:#44385e;--muted:#665b7a;--line:#e9dff6;--brand:#6536b2;--shadow:0 10px 30px #58388e10}
-html:not([data-theme="dark"]) body{background:radial-gradient(ellipse at 4% 3%,#f0ddff 0,transparent 45%),radial-gradient(ellipse at 95% 34%,#e0f7ed 0,transparent 38%),#faf7ff;background-attachment:fixed}
-html:not([data-theme="dark"]) .hero-header{background:transparent}
-html:not([data-theme="dark"]) .brand-mark{background:linear-gradient(145deg,#7548cf,#452d8a);color:#fff;box-shadow:0 5px 14px #7548cf40}
-html:not([data-theme="dark"]) .brand-name span{color:#7951c6}
-html:not([data-theme="dark"]) .theme-toggle{background:#eee2ff;color:#5933a3;border:0}
-html:not([data-theme="dark"]) .card{box-shadow:var(--shadow);border-color:var(--line)}
-
-
-
-html:not([data-theme="dark"]) #vemHoy{background:linear-gradient(150deg,#fff,#f2e9ff);border-color:#e2d2f7}
-html:not([data-theme="dark"]) #vemHoy .progress-ring{background:conic-gradient(#8650d4 calc(var(--percent,0)*1%),#e7daf7 0)}
-html:not([data-theme="dark"]) #vemHoy .progress-ring:before{background:#fff}
-html:not([data-theme="dark"]) #vemHoy .daily-stats>div{background:#fff;border:1px solid #e8dff5}
-html:not([data-theme="dark"]) #vemHoy .day-preview{background:linear-gradient(135deg,#ccefe1,#e6faee);color:#204c40}
-html:not([data-theme="dark"]) #vemHoy .day-preview.motion{background:linear-gradient(135deg,#f7cfda,#ffe8dd);color:#6d354c}
-html:not([data-theme="dark"]) #vemHoy .day-preview.motion strong{color:#6d354c}
-html:not([data-theme="dark"]) button.primary,html:not([data-theme="dark"]) .quick-actions button:first-child{background:linear-gradient(120deg,#6339af,#8355d1);color:#fff}
-html:not([data-theme="dark"]) .quick-actions button:last-child{background:#e8dcfa;color:#4d2c88}
-html:not([data-theme="dark"]) #habitos .item:has(input:checked),html:not([data-theme="dark"]) #rutina .item:has(input:checked){background:#ddf4e9;color:#244e40}
-html:not([data-theme="dark"]) #comidas .meal:nth-of-type(4n+1){background:#ffe9d5}
-html:not([data-theme="dark"]) #comidas .meal:nth-of-type(4n+2){background:#dbf4e6}
-html:not([data-theme="dark"]) #comidas .meal:nth-of-type(4n+3){background:#efe1ff}
-html:not([data-theme="dark"]) #comidas .meal:nth-of-type(4n+4){background:#dfeaff}
-html:not([data-theme="dark"]) nav[aria-label="Secciones de Ver en Mi"]{background:#fff;border-color:#e7dbf6;box-shadow:0 8px 28px #53309e20}
-html:not([data-theme="dark"]) nav[aria-label="Secciones de Ver en Mi"] button.active{background:#e8d9ff;color:#512794}
-nav[aria-label="Secciones de Ver en Mi"] button[data-tab="productos"]:not(.active){color:var(--brand)}
-nav[aria-label="Secciones de Ver en Mi"] button[data-tab="productos"] .nav-icon{background:var(--surface-soft);border-radius:12px}
-#vemShopHome{order:-5;grid-column:1/-1;display:grid;gap:10px;background:var(--surface);overflow:hidden}
-#vemShopHome .shop-home-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-#vemShopHome .shop-home-head h2{margin:0;font-size:21px;letter-spacing:-.6px}
-#vemShopHome .shop-home-head small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
-#vemShopHome .shop-home-all{border:0;border-radius:12px;background:var(--surface-soft);color:var(--brand);font-weight:800;padding:10px 12px;min-height:44px;white-space:nowrap}
-#vemShopHome .shop-home-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-#vemShopHome .shop-home-tile{border:1px solid var(--line);border-radius:15px;background:var(--surface-soft);padding:4px;overflow:hidden;min-width:0;color:var(--ink);cursor:pointer}
-#vemShopHome .shop-home-tile img{display:block;aspect-ratio:1;width:100%;object-fit:contain;border-radius:11px}
-#vemShopHome .shop-home-tile span{display:block;font-size:11px;font-weight:700;padding:5px 0}
-html:not([data-theme="dark"]) #vemShopHome{background:linear-gradient(125deg,#ffecdf,#fff7ee 55%,#f9e7ff);border-color:#f0dbdd}
-html:not([data-theme="dark"]) #vemShopHome .shop-home-all{background:#693baf;color:#fff}
-html:not([data-theme="dark"]) #vemShopHome .shop-home-tile{background:#fff;border-color:#f1dfed}
-html:not([data-theme="dark"]) #productos .shop-section-intro{background:linear-gradient(120deg,#e9d6ff,#ffe5d6);border:0}
-html:not([data-theme="dark"]) #productos .shop-section-intro h2,html:not([data-theme="dark"]) #productos .shop-section-intro p{color:#452c64}
-html:not([data-theme="dark"]) #productos .shop-mini-label{background:#693baf}
-html:not([data-theme="dark"]) #productos .shop-preview-tile{background:#fff;border-color:#e9dff6;box-shadow:0 5px 16px #58388e12}
-html:not([data-theme="dark"]) #productos .shop-preview-image{background:#f9f3ff}
-html:not([data-theme="dark"]) #productos .shop-preview-action{color:#6536b2}
-@media(min-width:680px){#inicio>#vemShopHome{grid-row:1;grid-column:1/-1}#inicio>.card:has(#nombre),#inicio>.card:has(#habitos){grid-row:3}#vemShopHome .shop-home-grid{max-width:620px}}
-@media(max-width:679px){nav[aria-label="Secciones de Ver en Mi"] button{min-width:0;font-size:9px;padding-inline:0}nav[aria-label="Secciones de Ver en Mi"] button .nav-icon{width:32px}#vemShopHome{padding:14px}#vemShopHome .shop-home-head h2{font-size:19px}}
-</style>
-<script>
-(function(){
- const home=document.getElementById('inicio'),nav=document.querySelector('nav button[data-tab="productos"]');
- if(!home||!nav||document.getElementById('vemShopHome'))return;
- const card=document.createElement('article');card.id='vemShopHome';card.className='card';
- card.innerHTML='<div class="shop-home-head"><div><h2>Descubrí nuestros productos</h2><small>Consultas y pedidos por WhatsApp</small></div><button class="shop-home-all" type="button">Ver todos</button></div><div class="shop-home-grid"></div>';
- card.querySelector('.shop-home-all').onclick=()=>nav.click();
- const grid=card.querySelector('.shop-home-grid');
- const featured=[['ensalada-mixta','01','Ensalada mixta'],['frutas','03','Ensalada de frutas'],['arrollado-acelga','05','Arrollado de acelga'],['morron','07','Mix de morrones']];
- for(const [id,code,name] of featured){const button=document.createElement('button');button.type='button';button.className='shop-home-tile';button.setAttribute('aria-label','Consultar '+name);
-  const img=document.createElement('img');img.src='./assets/producto-'+code+'.jpg';img.alt=name;img.width=160;img.height=160;img.decoding='async';
-  const label=document.createElement('span');label.textContent=name;button.append(img,label);button.onclick=()=>{nav.click();if(window.vemOpenProduct)window.vemOpenProduct(id)};grid.append(button);
- }
- home.prepend(card);
-})();
-</script>
-<style>
-/* Esmeralda — paleta histórica, estructura actual. */
-html:not([data-theme="dark"]){--bg:#f5f4ee;--surface:#fffefa;--surface-soft:#f6f7f1;--ink:#193a31;--ink-2:#34564a;--muted:#536b60;--line:#e2e7dc;--brand:#14644e;--shadow:0 8px 30px #183e3010}
-html:not([data-theme="dark"]) body{background:var(--bg)}
-html:not([data-theme="dark"]) .hero-header{background:radial-gradient(ellipse at 90% 15%,#438b70 0,transparent 54%),linear-gradient(125deg,#102f2b,#185b48);border-radius:0 0 25px 25px;box-shadow:none}
-html:not([data-theme="dark"]) .brand-mark{background:#f0f5d9;color:#14644e;box-shadow:none;border-radius:50%}
-html:not([data-theme="dark"]) .brand-mark svg path:first-child{fill:#277c53}
-html:not([data-theme="dark"]) .brand-mark svg path:last-child{stroke:#277c53}
-html:not([data-theme="dark"]) .brand-name{color:#fffefa}
-html:not([data-theme="dark"]) .brand-name span{color:#d6edb8}
-html:not([data-theme="dark"]) .brand-caption{color:#e4efdf}
-html:not([data-theme="dark"]) .theme-toggle{background:#ffffff1a;color:#fffefa;border:1px solid #ffffff40}
-html:not([data-theme="dark"]) #vemHoy{background:var(--surface);border-color:var(--line)}
-html:not([data-theme="dark"]) #vemHoy .progress-ring{background:conic-gradient(#247c58 calc(var(--percent,0)*1%),#e5eadf 0)}
-html:not([data-theme="dark"]) #vemHoy .progress-ring:before{background:var(--surface)}
-html:not([data-theme="dark"]) #vemHoy .daily-stats>div{background:var(--surface-soft);border:0}
-html:not([data-theme="dark"]) #vemHoy .day-preview{background:#f8eedb;color:var(--ink)}
-html:not([data-theme="dark"]) #vemHoy .day-preview.motion{background:#e6eee4;color:var(--ink)}
-html:not([data-theme="dark"]) #vemHoy .day-preview.motion strong{color:var(--ink)}
-html:not([data-theme="dark"]) button.primary,html:not([data-theme="dark"]) .quick-actions button:first-child{background:#165d47;color:#fff}
-html:not([data-theme="dark"]) .quick-actions button:last-child{background:var(--surface);color:var(--brand);border:1px solid var(--line)}
-html:not([data-theme="dark"]) .pill{background:#e7efdf;color:#165d47}
-html:not([data-theme="dark"]) .item input[type=checkbox]{accent-color:#247c58}
-html:not([data-theme="dark"]) #comidas .meal:nth-of-type(n){background:var(--surface-soft)}
-html:not([data-theme="dark"]) #comidas .meal:has(.vem-meal-product){background:#e6eee4}
-html:not([data-theme="dark"]) nav[aria-label="Secciones de Ver en Mi"]{background:var(--surface);border-color:var(--line);box-shadow:0 8px 28px #183e3014}
-html:not([data-theme="dark"]) nav[aria-label="Secciones de Ver en Mi"] button.active{background:#e7efdf;color:#165d47}
-html:not([data-theme="dark"]) #vemShopHome{background:linear-gradient(135deg,#e6eee4,#fffefa);border-color:var(--line)}
-html:not([data-theme="dark"]) #vemShopHome .shop-home-all{background:#165d47;color:#fff}
-html:not([data-theme="dark"]) #vemShopHome .shop-home-tile{background:var(--surface);border-color:var(--line)}
-html:not([data-theme="dark"]) #productos .shop-section-intro{background:linear-gradient(135deg,#e6eee4,#f8eedb)}
-html:not([data-theme="dark"]) #productos .shop-section-intro h2,html:not([data-theme="dark"]) #productos .shop-section-intro p{color:#193a31}
-html:not([data-theme="dark"]) #productos .shop-mini-label{background:#165d47}
-html:not([data-theme="dark"]) #productos .shop-preview-tile{border-color:var(--line)}
-html:not([data-theme="dark"]) #productos .shop-preview-image{background:var(--surface-soft)}
-html:not([data-theme="dark"]) #productos .shop-preview-action{color:#165d47}
-#vemShopHome .shop-home-tile span{font-size:10px;line-height:1.2}
-#vemShopHome .shop-home-tile img{object-fit:cover}
-@media(min-width:680px){#inicio>#vemShopHome{grid-column:1/-1;grid-row:1}#inicio>#vemHoy{grid-column:1/-1;grid-row:2}#inicio>.card:has(#habitos){grid-column:1;grid-row:3}#inicio>.card:has(#nombre){grid-column:2;grid-row:3}}
-</style>
 </body>
 </html>
