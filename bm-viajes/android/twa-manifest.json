@@ -1,0 +1,28 @@
+{
+  "packageId": "com.bmapps.viajes",
+  "host": "fernandomembrilla53-dot.github.io",
+  "name": "BM Viajes - Ayacucho",
+  "launcherName": "BM Viajes",
+  "display": "standalone",
+  "themeColor": "#102438",
+  "themeColorDark": "#102438",
+  "navigationColor": "#ffffff",
+  "backgroundColor": "#ffffff",
+  "enableNotifications": false,
+  "startUrl": "/Ver-en-mi-/bm-viajes/",
+  "iconUrl": "https://fernandomembrilla53-dot.github.io/Ver-en-mi-/bm-viajes/icon-512.png",
+  "maskableIconUrl": "https://fernandomembrilla53-dot.github.io/Ver-en-mi-/bm-viajes/icon-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "release-key.jks",
+    "alias": "bmviajes"
+  },
+  "appVersionCode": 1,
+  "appVersion": "0.1.0",
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://fernandomembrilla53-dot.github.io/Ver-en-mi-/bm-viajes/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "orientation": "portrait",
+  "minSdkVersion": 23,
+  "fingerprints": []
+}
