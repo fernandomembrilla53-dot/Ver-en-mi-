@@ -620,16 +620,83 @@ html[data-theme="dark"] nav[aria-label="Secciones de Ver en Mi"] button.active{b
 (function(){
  const nav=document.querySelector('nav[aria-label="Secciones de Ver en Mi"]');
  const buttons=[...nav.querySelectorAll('button[data-tab]')];
- const primary=['inicio','comidas','ejercicio','progreso'];
+ const primary=['inicio','comidas','productos','ejercicio','progreso'];
  const more=document.createElement('button');more.type='button';more.setAttribute('aria-expanded','false');more.innerHTML='<span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></span><span>Más</span>';
  const menu=document.createElement('div');menu.hidden=true;menu.setAttribute('aria-label','Más secciones');menu.style.cssText='position:fixed;z-index:101;bottom:calc(88px + env(safe-area-inset-bottom));right:14px;left:14px;max-width:360px;margin-left:auto;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:12px;box-shadow:0 12px 40px #17142633';
  function close(){menu.hidden=true;more.setAttribute('aria-expanded','false')}
  buttons.filter(b=>!primary.includes(b.dataset.tab)).forEach(b=>{b.style.display='none';const item=document.createElement('button');item.type='button';item.textContent=b.textContent.trim();item.style.cssText='display:block;width:100%;padding:14px;text-align:left;border:0;border-radius:12px;background:var(--surface-soft);color:var(--ink);margin:5px 0;font-weight:650';item.onclick=()=>{b.click();close()};menu.append(item)});
- nav.append(more);nav.style.gridTemplateColumns='repeat(5,minmax(0,1fr))';document.body.append(menu);
+ nav.append(more);nav.style.gridTemplateColumns='repeat(6,minmax(0,1fr))';document.body.append(menu);
  more.onclick=()=>{menu.hidden=!menu.hidden;more.setAttribute('aria-expanded',String(!menu.hidden))};
  buttons.forEach(b=>b.addEventListener('click',()=>{close();more.classList.toggle('active',!primary.includes(b.dataset.tab))}));
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
  document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!more.contains(e.target))close()});
+})();
+</script>
+<style>
+/* Studio Day — una identidad luminosa, no una versión desaturada de la noche. */
+html:not([data-theme="dark"]){--bg:#f8f4ff;--surface:#fff;--surface-soft:#f0eafa;--ink:#27213d;--ink-2:#44385e;--muted:#665b7a;--line:#e9dff6;--brand:#6536b2;--shadow:0 10px 30px #58388e10}
+html:not([data-theme="dark"]) body{background:radial-gradient(ellipse at 4% 3%,#f0ddff 0,transparent 45%),radial-gradient(ellipse at 95% 34%,#e0f7ed 0,transparent 38%),#faf7ff;background-attachment:fixed}
+html:not([data-theme="dark"]) .hero-header{background:transparent}
+html:not([data-theme="dark"]) .brand-mark{background:linear-gradient(145deg,#7548cf,#452d8a);color:#fff;box-shadow:0 5px 14px #7548cf40}
+html:not([data-theme="dark"]) .brand-name span{color:#7951c6}
+html:not([data-theme="dark"]) .theme-toggle{background:#eee2ff;color:#5933a3;border:0}
+html:not([data-theme="dark"]) .card{box-shadow:var(--shadow);border-color:var(--line)}
+html:not([data-theme="dark"]) #almaCard{background:radial-gradient(ellipse at 96% 0,#b58aef 0,transparent 55%),linear-gradient(120deg,#53309e,#8350cb);border:0;box-shadow:0 12px 24px #7548cf30}
+html:not([data-theme="dark"]) #almaCard .alma-orb{background:radial-gradient(circle at 32% 20%,#fff,#edcbff 45%,#b88bef);box-shadow:0 0 0 6px #ffffff20}
+html:not([data-theme="dark"]) #almaCard .alma-links button{background:#f5eaff;color:#4b257f}
+html:not([data-theme="dark"]) #vemHoy{background:linear-gradient(150deg,#fff,#f2e9ff);border-color:#e2d2f7}
+html:not([data-theme="dark"]) #vemHoy .progress-ring{background:conic-gradient(#8650d4 calc(var(--percent,0)*1%),#e7daf7 0)}
+html:not([data-theme="dark"]) #vemHoy .progress-ring:before{background:#fff}
+html:not([data-theme="dark"]) #vemHoy .daily-stats>div{background:#fff;border:1px solid #e8dff5}
+html:not([data-theme="dark"]) #vemHoy .day-preview{background:linear-gradient(135deg,#ccefe1,#e6faee);color:#204c40}
+html:not([data-theme="dark"]) #vemHoy .day-preview.motion{background:linear-gradient(135deg,#f7cfda,#ffe8dd);color:#6d354c}
+html:not([data-theme="dark"]) #vemHoy .day-preview.motion strong{color:#6d354c}
+html:not([data-theme="dark"]) button.primary,html:not([data-theme="dark"]) .quick-actions button:first-child{background:linear-gradient(120deg,#6339af,#8355d1);color:#fff}
+html:not([data-theme="dark"]) .quick-actions button:last-child{background:#e8dcfa;color:#4d2c88}
+html:not([data-theme="dark"]) #habitos .item:has(input:checked),html:not([data-theme="dark"]) #rutina .item:has(input:checked){background:#ddf4e9;color:#244e40}
+html:not([data-theme="dark"]) #comidas .meal:nth-of-type(4n+1){background:#ffe9d5}
+html:not([data-theme="dark"]) #comidas .meal:nth-of-type(4n+2){background:#dbf4e6}
+html:not([data-theme="dark"]) #comidas .meal:nth-of-type(4n+3){background:#efe1ff}
+html:not([data-theme="dark"]) #comidas .meal:nth-of-type(4n+4){background:#dfeaff}
+html:not([data-theme="dark"]) nav[aria-label="Secciones de Ver en Mi"]{background:#fff;border-color:#e7dbf6;box-shadow:0 8px 28px #53309e20}
+html:not([data-theme="dark"]) nav[aria-label="Secciones de Ver en Mi"] button.active{background:#e8d9ff;color:#512794}
+nav[aria-label="Secciones de Ver en Mi"] button[data-tab="productos"]:not(.active){color:var(--brand)}
+nav[aria-label="Secciones de Ver en Mi"] button[data-tab="productos"] .nav-icon{background:var(--surface-soft);border-radius:12px}
+#vemShopHome{order:-5;grid-column:1/-1;display:grid;gap:10px;background:var(--surface);overflow:hidden}
+#vemShopHome .shop-home-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#vemShopHome .shop-home-head h2{margin:0;font-size:21px;letter-spacing:-.6px}
+#vemShopHome .shop-home-head small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+#vemShopHome .shop-home-all{border:0;border-radius:12px;background:var(--surface-soft);color:var(--brand);font-weight:800;padding:10px 12px;min-height:44px;white-space:nowrap}
+#vemShopHome .shop-home-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#vemShopHome .shop-home-tile{border:1px solid var(--line);border-radius:15px;background:var(--surface-soft);padding:4px;overflow:hidden;min-width:0;color:var(--ink);cursor:pointer}
+#vemShopHome .shop-home-tile img{display:block;aspect-ratio:1;width:100%;object-fit:contain;border-radius:11px}
+#vemShopHome .shop-home-tile span{display:block;font-size:11px;font-weight:700;padding:5px 0}
+html:not([data-theme="dark"]) #vemShopHome{background:linear-gradient(125deg,#ffecdf,#fff7ee 55%,#f9e7ff);border-color:#f0dbdd}
+html:not([data-theme="dark"]) #vemShopHome .shop-home-all{background:#693baf;color:#fff}
+html:not([data-theme="dark"]) #vemShopHome .shop-home-tile{background:#fff;border-color:#f1dfed}
+html:not([data-theme="dark"]) #productos .shop-section-intro{background:linear-gradient(120deg,#e9d6ff,#ffe5d6);border:0}
+html:not([data-theme="dark"]) #productos .shop-section-intro h2,html:not([data-theme="dark"]) #productos .shop-section-intro p{color:#452c64}
+html:not([data-theme="dark"]) #productos .shop-mini-label{background:#693baf}
+html:not([data-theme="dark"]) #productos .shop-preview-tile{background:#fff;border-color:#e9dff6;box-shadow:0 5px 16px #58388e12}
+html:not([data-theme="dark"]) #productos .shop-preview-image{background:#f9f3ff}
+html:not([data-theme="dark"]) #productos .shop-preview-action{color:#6536b2}
+@media(min-width:680px){#inicio>#vemShopHome{grid-row:1;grid-column:1/-1}#inicio>#almaCard,#inicio>#vemHoy{grid-row:2}#inicio>.card:has(#nombre),#inicio>.card:has(#habitos){grid-row:3}#vemShopHome .shop-home-grid{max-width:620px}}
+@media(max-width:679px){nav[aria-label="Secciones de Ver en Mi"] button{min-width:0;font-size:9px;padding-inline:0}nav[aria-label="Secciones de Ver en Mi"] button .nav-icon{width:32px}#vemShopHome{padding:14px}#vemShopHome .shop-home-head h2{font-size:19px}}
+</style>
+<script>
+(function(){
+ const home=document.getElementById('inicio'),nav=document.querySelector('nav button[data-tab="productos"]');
+ if(!home||!nav||document.getElementById('vemShopHome'))return;
+ const card=document.createElement('article');card.id='vemShopHome';card.className='card';
+ card.innerHTML='<div class="shop-home-head"><div><h2>Descubrí nuestros productos</h2><small>Consultas y pedidos por WhatsApp</small></div><button class="shop-home-all" type="button">Ver todos</button></div><div class="shop-home-grid"></div>';
+ card.querySelector('.shop-home-all').onclick=()=>nav.click();
+ const grid=card.querySelector('.shop-home-grid');
+ for(let i=1;i<=4;i++){
+  const code=String(i).padStart(2,'0');const button=document.createElement('button');button.type='button';button.className='shop-home-tile';button.setAttribute('aria-label','Consultar producto '+code);
+  const img=document.createElement('img');img.src='./assets/producto-'+code+'.jpg';img.alt='Producto '+code;img.width=160;img.height=160;img.decoding='async';
+  const label=document.createElement('span');label.textContent='Consultar';button.append(img,label);button.onclick=()=>{nav.click();const tile=document.querySelectorAll('#vemProductosMount .shop-preview-tile')[i-1];if(tile)tile.click()};grid.append(button);
+ }
+ home.prepend(card);
 })();
 </script>
 </body>
