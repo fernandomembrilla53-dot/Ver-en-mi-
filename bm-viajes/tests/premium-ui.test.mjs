@@ -6,7 +6,7 @@ const read=path=>readFileSync(new URL("../"+path,import.meta.url),"utf8");
 test("BM Viajes: interfaz premium conectada sin reemplazar lógica de demo",()=>{
  const html=read("index.html"),style=read("premium.css"),script=read("premium.js");
  assert.match(html,/premium\.css\?v=bm-20261130-2/);
- assert.match(html,/premium\.js\?v=bm-20261130-2/);
+ assert.match(html,/premium\.js\?v=bm-20261130-3/);
  for(const key of ['id="origin"','id="destination"','id="map-pick-origin"','id="map-pick-dest"','id="get-gps"','id="use-gps-origin"','id="street-route"','id="order"','id="tab-driver"'])assert.ok(html.includes(key),key);
  assert.match(script,/bm-journey-steps/);
  assert.match(html,/class="bm-entry-links"/);
