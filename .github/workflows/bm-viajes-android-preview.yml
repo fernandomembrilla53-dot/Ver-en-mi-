@@ -1,0 +1,53 @@
+name: BM Viajes - Android preliminar sin firma
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'bm-viajes/android/**'
+      - '.github/workflows/bm-viajes-android-preview.yml'
+permissions:
+  contents: read
+jobs:
+  android:
+    name: Generar paquete Android no publicable
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Validar configuración TWA
+        run: |
+          node - <<'JS'
+          const fs=require('fs');
+          const m=JSON.parse(fs.readFileSync('bm-viajes/android/twa-manifest.json','utf8'));
+          if(m.packageId!=='com.bmapps.viajes'||m.enableNotifications!==false)throw Error('TWA no segura');
+          if(!m.startUrl.startsWith('/Ver-en-mi-/bm-viajes/'))throw Error('La app apuntaría a otro sitio');
+          if(m.host!=='fernandomembrilla53-dot.github.io')throw Error('Dominio no válido');
+          console.log('Configuración TWA validada. Sin credenciales ni firmas.');
+          JS
+      - name: Instalar Bubblewrap
+        run: npm install -g @bubblewrap/cli
+      - name: Preparar Android SDK/JDK
+        run: |
+          bubblewrap updateConfig --jdkPath="$JAVA_HOME" --androidSdkPath="$ANDROID_HOME"
+      - name: Generar proyecto TWA con configuración existente
+        working-directory: bm-viajes/android
+        run: bubblewrap update --skipVersionUpgrade
+      - name: Compilar SOLO bundle sin firma para revisión
+        working-directory: bm-viajes/android
+        run: bubblewrap build --skipSigning
+      - name: Archivar paquete no publicable
+        uses: actions/upload-artifact@v4
+        with:
+          name: bm-viajes-android-sin-firma
+          path: |
+            bm-viajes/android/*.aab
+            bm-viajes/android/*.apk
+          if-no-files-found: error
+          retention-days: 7
