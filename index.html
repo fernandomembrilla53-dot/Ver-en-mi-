@@ -69,6 +69,53 @@ button.secondary{background:#fff;color:#176b4d;border:1px solid #176b4d;border-r
 <link rel="stylesheet" href="./premium.css?v=20">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="./store.css">
+<style>
+/* Colección Jade & Lavanda */
+:root{--bg:#f2f4ef;--surface:#fff;--surface-soft:#f2f5ef;--ink:#19352e;--muted:#53665d;--line:#e0e7df;--radius:28px}
+body{background:radial-gradient(ellipse at 0 0,#e5efdf,transparent 50%),var(--bg);background-attachment:fixed}
+.hero-header{background:radial-gradient(ellipse at 90% 15%,#70aa88 0,transparent 48%),linear-gradient(125deg,#123b32,#25684f);box-shadow:0 12px 36px #173d3022}
+.hero-header h1{font-size:clamp(38px,6vw,60px);line-height:1.04}
+.hero-art{filter:drop-shadow(0 12px 18px #143b3440)}
+.brand-mark{box-shadow:0 0 0 5px #ffffff20}
+.card{box-shadow:0 4px 24px #183e3009;border:1px solid var(--line)}
+#almaCard{background:radial-gradient(ellipse at 95% 0,#9975b7 0,transparent 65%),linear-gradient(135deg,#382653,#634b85);border-radius:28px;box-shadow:0 12px 28px #50336f25}
+#almaCard .alma-orb{box-shadow:0 0 0 6px #ffffff15,0 0 24px #d1b4ef55}
+#almaCard .alma-sub{color:#f1dfff;letter-spacing:1.5px}
+#almaCard .alma-note{color:#f0e5ff}
+#almaCard .alma-links button{background:#f3e9ff;color:#493363}
+#almaCard button[aria-pressed=true]{background:#f5eaff;color:#493363}
+#almaCard .alma-actions{gap:7px}
+#almaCard .alma-actions button{flex:1 1 auto}
+#almaMessage{font-size:18px;letter-spacing:-.25px}
+#vemHoy .spot-headline{letter-spacing:1.5px}
+#vemHoy .day-preview{min-height:104px;position:relative;overflow:hidden}
+#vemHoy .day-preview:after{content:"";position:absolute;right:-25px;bottom:-40px;width:100px;height:100px;border-radius:50%;border:18px solid #ffffff45;pointer-events:none}
+#vemHoy .day-preview strong{position:relative;z-index:1}
+#vemHoy .daily-stats>div{border-radius:20px}
+#vemHoy .progress-ring{outline:5px solid var(--surface-soft);outline-offset:3px}
+#habitos .item,#rutina .item{margin:6px 0;padding:13px 12px;background:var(--surface-soft);border:1px solid var(--line);border-radius:16px}
+#habitos .item:has(input:checked),#rutina .item:has(input:checked){border-color:#91c5a6;background:#e8f5e9}
+#comidas .meal{min-height:105px;align-items:center}
+#comidas .meal-symbol{width:55px;height:55px}
+#comidas .meal:nth-of-type(4n+2){background:#edf4e8}
+#comidas .meal:nth-of-type(4n+3){background:#f6effa}
+#comidas .meal:nth-of-type(4n+4){background:#edf3fa}
+#comidas .meal:nth-of-type(4n+1){background:#fbf2e3}
+button.primary,.quick-actions button{transition:transform .18s ease,filter .18s ease}
+button:active{transform:scale(.98)}
+nav[aria-label="Secciones de Ver en Mi"] button.active{background:#e4efdf}
+nav[aria-label="Secciones de Ver en Mi"] button.active .nav-icon{background:#d2e5ca}
+#inicio>.card:has(#nombre){grid-row:auto}
+#inicio>#almaCard{grid-column:1/-1}
+#inicio>.card:has(#nombre) summary{cursor:pointer;font-weight:750;padding:8px 0;color:var(--brand)}
+#inicio>.card:has(#nombre) summary::marker{color:var(--brand)}
+html[data-theme="dark"] body{background:var(--bg)}
+html[data-theme="dark"] #habitos .item:has(input:checked),html[data-theme="dark"] #rutina .item:has(input:checked){background:#284b3a;border-color:#50765d}
+html[data-theme="dark"] #comidas .meal:nth-of-type(n){background:var(--surface-soft)}
+html[data-theme="dark"] nav[aria-label="Secciones de Ver en Mi"] button.active .nav-icon{background:#355b48}
+@media(max-width:679px){.hero-header{padding:17px 19px 20px}.hero-body{min-height:132px}.hero-header h1{font-size:36px}.hero-art{width:145px;height:145px}.hero-bottom{margin-top:6px}main{padding:14px 13px 115px}.card{padding:18px}#almaCard{padding:18px}#almaMessage{font-size:16px}nav[aria-label="Secciones de Ver en Mi"]{left:7px;right:7px;bottom:calc(7px + env(safe-area-inset-bottom));border:1px solid var(--line);border-radius:23px;padding:6px 3px;box-shadow:0 6px 28px #173d3029}nav[aria-label="Secciones de Ver en Mi"] button{min-height:52px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){button{transition:none!important}}
+</style>
 </head>
 <body>
 <header class="hero-header">
@@ -89,7 +136,7 @@ button.secondary{background:#fff;color:#176b4d;border:1px solid #176b4d;border-r
 
 <section id="inicio">
 <div class="card">
-<div class="section-heading"><h2>Tu perfil</h2><span class="heading-tag">PERSONALIZÁ</span></div>
+<div class="section-heading"><h2>Tu perfil</h2><span class="heading-tag">PERSONALIZÁ</span></div><details><summary>Editar mis preferencias</summary>
 <label for="nombre">Tu nombre</label><input id="nombre" placeholder="¿Cómo te llamás?">
 <label for="edad">Edad</label><input id="edad" type="number" min="16" max="100" placeholder="Edad">
 <label for="objetivo">Tu objetivo</label>
@@ -97,7 +144,7 @@ button.secondary{background:#fff;color:#176b4d;border:1px solid #176b4d;border-r
 <label for="alimentacion">Alimentación</label>
 <select id="alimentacion"><option>Variada</option><option>Vegetariana</option><option>Económica</option></select>
 <button class="primary" id="guardar">Guardar perfil</button>
-<p id="saludo" class="muted"></p>
+<p id="saludo" class="muted"></p></details>
 </div>
 <div class="card">
 <div class="section-heading"><h2>Tus hábitos de hoy</h2><span class="heading-tag">04 PASOS</span></div>
@@ -483,7 +530,7 @@ if ("serviceWorker" in navigator) {
 (function(){
  const root=document.getElementById('inicio');
  const card=document.createElement('article');card.id='almaCard';card.className='card';card.setAttribute('aria-label','Lila, guía de bienestar');
- card.innerHTML='<div class="alma-top"><span class="alma-orb" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 27C4 20 5 8 16 5c11 3 12 15 0 22ZM16 27V12m0 8 6-6m-6 6-6-6"/></svg></span><div><h2>Lila</h2><div class="alma-sub">TU GUÍA DE BIENESTAR</div></div><button class="alma-voice" type="button" id="almaSpeak">Escuchar</button></div><p id="almaMessage" aria-live="polite"></p><div class="alma-actions" role="group" aria-label="Cómo te sentís hoy"><button type="button" data-mood="bien">Bien</button><button type="button" data-mood="cansancio">Con cansancio</button><button type="button" data-mood="estres">Con estrés</button><button type="button" data-mood="baja">Sin energía</button></div><div class="alma-actions alma-links"><button type="button" data-alma-go="comidas">Ideas de comidas</button><button type="button" data-alma-go="ejercicio">Moverme</button><button type="button" data-alma-go="progreso">Mis avances</button></div><p class="alma-note">Sugerencias automáticas según tus hábitos, no atención médica. La voz depende de tu dispositivo.</p><button type="button" class="alma-privacy" id="almaClear">Borrar mi respuesta de hoy</button>';
+ card.innerHTML='<div class="alma-top"><span class="alma-orb" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 27C4 20 5 8 16 5c11 3 12 15 0 22ZM16 27V12m0 8 6-6m-6 6-6-6"/></svg></span><div><h2>Lila</h2><div class="alma-sub">TU COMPAÑERA DE BIENESTAR</div></div><button class="alma-voice" type="button" id="almaSpeak">Escuchar</button></div><p id="almaMessage" aria-live="polite"></p><div class="alma-actions" role="group" aria-label="Cómo te sentís hoy"><button type="button" data-mood="bien">Bien</button><button type="button" data-mood="cansancio">Con cansancio</button><button type="button" data-mood="estres">Con estrés</button><button type="button" data-mood="baja">Sin energía</button></div><div class="alma-actions alma-links"><button type="button" data-alma-go="comidas">Ideas de comidas</button><button type="button" data-alma-go="ejercicio">Moverme</button><button type="button" data-alma-go="progreso">Mis avances</button></div><p class="alma-note">Sugerencias automáticas según tus hábitos, no atención médica. La voz depende de tu dispositivo.</p><button type="button" class="alma-privacy" id="almaClear">Borrar mi respuesta de hoy</button>';
  root.prepend(card);
  const msg=card.querySelector('#almaMessage'),voice=card.querySelector('#almaSpeak');
  let mood='';
