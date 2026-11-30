@@ -208,7 +208,25 @@ function renderWeek(){
   mealCard('Desayuno',m.breakfast)+mealCard('Almuerzo',m.lunch,m.lunchProduct)+mealCard('Merienda',m.snack)+mealCard('Cena',m.dinner,m.dinnerProduct)+
   '<p class="muted"><strong>Movimiento:</strong> '+safe(r.title)+(r.kind==='descanso'?' (opcional)':'')+'</p></div>';
  }
- dynamic.innerHTML=html;
+ const selected=new Map();
+ for(let i=0;i<7;i++){const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);const m=menuOf(d,p);for(const product of [m.lunchProduct,m.dinnerProduct]){const old=selected.get(product.code);if(old)old.days++;else selected.set(product.code,{...product,days:1})}}
+ const shopping=document.createElement('div');shopping.className='card';
+ shopping.innerHTML='<h2>Tu lista de compras semanal</h2><p class="muted">Productos sugeridos para los almuerzos y cenas de esta semana. Revisá lo que ya tenés en casa. Las cantidades dependen de las personas y porciones.</p>';
+ const list=document.createElement('div');
+ const weekKey='vem_lista_'+dateKey(start);const saved=read(weekKey,[]);const checked=new Set(Array.isArray(saved)?saved:[]);
+ for(const item of selected.values()){
+  const row=document.createElement('div');row.className='item';
+  const label=document.createElement('label');label.style.display='flex';label.style.alignItems='center';label.style.gap='8px';label.style.flex='1';
+  const box=document.createElement('input');box.type='checkbox';box.checked=checked.has(item.code);
+  const text=document.createElement('span');text.textContent=item.name+' · '+item.days+(item.days===1?' comida':' comidas');
+  box.onchange=()=>{if(box.checked)checked.add(item.code);else checked.delete(item.code);try{localStorage.setItem(weekKey,JSON.stringify([...checked]))}catch{}};label.append(box,text);
+  const button=document.createElement('button');button.type='button';button.className='secondary';button.textContent='Ver';button.dataset.mealProduct=item.code;
+  row.append(label,button);list.append(row);
+ }
+ shopping.append(list);
+ const share=document.createElement('button');share.type='button';share.className='secondary';share.textContent='Compartir lista';
+ share.onclick=async()=>{const text='Ver en Mi · Compras de la semana del '+formatDate(start)+'\n'+[...selected.values()].filter(x=>!checked.has(x.code)).map(x=>'• '+x.name).join('\n');try{if(navigator.share){await navigator.share({title:'Mi lista de compras',text});return}if(navigator.clipboard){await navigator.clipboard.writeText(text);share.textContent='Lista copiada';return}}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.href=url;a.download='ver-en-mi-compras-'+dateKey(start)+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)};
+ shopping.append(share);dynamic.innerHTML=html;dynamic.prepend(shopping);
  const a=el('avisoPlan');if(a)a.textContent=(p.veg?'Menú vegetariano':'Menú variado')+' · Rotación automática de 28 días';
 }
 function renderHome(){
