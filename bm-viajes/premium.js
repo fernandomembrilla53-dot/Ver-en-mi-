@@ -23,6 +23,12 @@
    desc.textContent="Primero marcá la partida y después el destino en el mapa.";
    const main=document.createElement("div");main.className="bm-main-location-actions";
    start.textContent="1. Marcar partida";end.textContent="2. Marcar destino";main.append(start,end);
+   const scrollToMap=()=>{
+    const map=document.querySelector("#screen-trip .map-panel");
+    if(map)map.scrollIntoView({behavior:window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches?"auto":"smooth",block:"center"});
+   };
+   start.addEventListener("click",scrollToMap);
+   end.addEventListener("click",scrollToMap);
    const extra=document.createElement("details");extra.className="bm-map-more";
    const summary=document.createElement("summary");summary.textContent="Usar mi ubicación (GPS)";
    extra.append(summary,controls);
