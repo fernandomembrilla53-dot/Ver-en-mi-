@@ -33,9 +33,16 @@ jobs:
           JS
       - name: Instalar Bubblewrap
         run: npm install -g @bubblewrap/cli
-      - name: Preparar Android SDK/JDK
+      - name: Preparar Android SDK/JDK sin preguntas interactivas
         run: |
-          bubblewrap updateConfig --jdkPath="$JAVA_HOME" --androidSdkPath="$ANDROID_HOME"
+          mkdir -p "$HOME/.bubblewrap"
+          node - <<'JS'
+          const fs=require("node:fs"),os=require("node:os"),path=require("node:path");
+          const config={jdkPath:process.env.JAVA_HOME,androidSdkPath:process.env.ANDROID_HOME};
+          if(!config.jdkPath||!config.androidSdkPath)throw Error("JDK/Android SDK ausente");
+          fs.writeFileSync(path.join(os.homedir(),".bubblewrap","config.json"),JSON.stringify(config));
+          console.log("Bubblewrap configurado con SDK/JDK del runner");
+          JS
       - name: Generar proyecto TWA con configuración existente
         working-directory: bm-viajes/android
         run: bubblewrap update --skipVersionUpgrade
