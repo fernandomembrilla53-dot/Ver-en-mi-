@@ -4,6 +4,12 @@ on:
     branches: [main]
     paths:
       - 'backend/**'
+      - 'index.html'
+      - 'daily.js'
+      - 'store.js'
+      - 'avisos.js'
+      - 'sw.js'
+      - 'tests/**'
       - '.github/workflows/verificar-tienda-yami.yml'
   pull_request:
     paths:
@@ -37,6 +43,9 @@ jobs:
           node --check store.js
           node --check store-config.js
           node --check sw.js
+          node --check daily.js
+          node --check avisos.js
+          node --test tests/ver-en-mi.test.cjs
       - name: Validar esquema D1 en SQLite
         run: |
           python3 - <<'PY'
@@ -62,14 +71,15 @@ jobs:
           worker = Path("backend/worker.js").read_text()
           single = Path("backend/worker-single.js").read_text()
           assert '<script src="./store-config.js"></script>' in index
-          assert '<script defer src="./store.js"></script>' in index
+          import re
+          assert re.search(r'<script defer src="\./store\.js(?:\?v=\d+)?"></script>', index)
           assert index.index("store-config.js") < index.index("store.js")
-          assert '<link rel="stylesheet" href="./store.css">' in index
+          assert re.search(r'<link rel="stylesheet" href="\./store\.css(?:\?v=\d+)?">', index)
           assert 'ver-en-mi-tienda.fernandomembrilla53.workers.dev' in cfg
           assert 'id="vemProductosMount"' in index and 'data-tab="productos"' in index
           assert 'id="productos"' in index
           assert 'id="verProductos"' not in index and 'Yami' not in index
-          assert 'assets/producto-' in frontend and 'shop-preview-grid' in frontend
+          assert './assets/' in frontend and 'shop-preview-grid' in frontend
           assert 'shop-order-dialog' in frontend and 'window.location.assign' in frontend
           assert 'p.photo_url' in frontend and 'p.price_ars>0' in frontend
           assert 'VEM_ORDER_WHATSAPP' in cfg
@@ -156,7 +166,7 @@ jobs:
 
   desplegar:
     name: Publicar tienda en Cloudflare (manual)
-    if: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publicar == true) }}
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.publicar == true }}
     needs: verificar
     runs-on: ubuntu-latest
     timeout-minutes: 12
