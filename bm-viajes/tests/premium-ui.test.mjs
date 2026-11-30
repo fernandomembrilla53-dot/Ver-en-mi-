@@ -5,11 +5,15 @@ const read=path=>readFileSync(new URL("../"+path,import.meta.url),"utf8");
 
 test("BM Viajes: interfaz premium conectada sin reemplazar lógica de demo",()=>{
  const html=read("index.html"),style=read("premium.css"),script=read("premium.js");
- assert.match(html,/premium\.css\?v=bm-20261130-1/);
- assert.match(html,/premium\.js\?v=bm-20261130-1/);
+ assert.match(html,/premium\.css\?v=bm-20261130-2/);
+ assert.match(html,/premium\.js\?v=bm-20261130-2/);
  for(const key of ['id="origin"','id="destination"','id="map-pick-origin"','id="map-pick-dest"','id="get-gps"','id="use-gps-origin"','id="street-route"','id="order"','id="tab-driver"'])assert.ok(html.includes(key),key);
  assert.match(script,/bm-journey-steps/);
- assert.match(script,/bm-entry-links/);
+ assert.match(html,/class="bm-entry-links"/);
+ assert.match(html,/id="home-map"/);
+ assert.match(html,/neo-map-stage/);
+ assert.match(html,/neo-booking-sheet/);
+ assert.match(html,/neo-service-action/);
  assert.match(script,/conductores\.html/);
  assert.match(script,/piloto\.html/);
  assert.doesNotMatch(script,/fetch\(/);
@@ -17,14 +21,18 @@ test("BM Viajes: interfaz premium conectada sin reemplazar lógica de demo",()=>
  assert.doesNotMatch(script,/sessionStorage\./);
  assert.doesNotMatch(script,/\.innerHTML\s*=/);
  assert.match(style,/prefers-reduced-motion/);
+ assert.match(style,/--neo-red:#f1304f/);
+ assert.match(script,/tile\\.openstreetmap\\.org/);
+ assert.doesNotMatch(script,/navigator\\.geolocation/);
  new Function(script);
 });
 
 test("Todos los paneles muestran texto legible y conservan controles sensibles",()=>{
  const style=read("premium-panels.css");
  for(const page of ["conductores.html","finanzas.html","piloto.html","operaciones.html"])
-  assert.match(read(page),/premium-panels\.css\?v=bm-20261130-1/);
+  assert.match(read(page),/premium-panels\.css\?v=bm-20261130-2/);
  assert.match(style,/min-height:48px/);
+ assert.match(style,/color-scheme:dark/);
  assert.match(read("conductores.html"),/id="accept-privacy"/);
  assert.match(read("finanzas.html"),/id="auth-panel"/);
 });
@@ -35,5 +43,6 @@ test("La PWA actualiza recursos premium sin cachear datos ni viajes",()=>{
  assert.match(sw,/url\.origin!==self\.location\.origin/);
  assert.doesNotMatch(sw,/tile\.openstreetmap\.org/);
  assert.match(read("backend/wrangler.json"),/"ENABLE_LIVE_RIDES": "false"/);
+ assert.match(read("manifest.webmanifest"),/"theme_color": "#0a0b10"/);
  assert.match(read("backend/wrangler.json"),/"MP_SANDBOX_ENABLED": "false"/);
 });
