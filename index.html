@@ -488,15 +488,21 @@ if ("serviceWorker" in navigator) {
  const msg=card.querySelector('#almaMessage'),voice=card.querySelector('#almaSpeak');
  let mood='';
  const responses={bien:'Qué bueno. Aprovechá esa energía para elegir algo que disfrutes, sin exigirte de más.',cansancio:'Hoy podés priorizar el descanso y una comida sencilla. No hace falta completar todo.',estres:'Podés reservar unos minutos para una actividad tranquila o una pausa que disfrutes. Si el estrés persiste, buscá apoyo profesional.',baja:'Elegí un paso pequeño que te resulte posible. Si la falta de energía persiste o te preocupa, consultá a un profesional.'};
- function render(){
- const p=leer('vf_perfil',{}),h=new Date().getHours(),g=h<12?'Buen día':h<20?'Buenas tardes':'Buenas noches';
+ let previousCount=null;
+ function render(reason='update'){
+ const p=leer('vf_perfil',{});
  const name=typeof p.nombre==='string'&&p.nombre.trim()? ', '+p.nombre.trim().slice(0,60):'';
  const n=document.querySelectorAll('#habitos input:checked').length;
- msg.textContent=g+name+'. '+(mood?responses[mood]:'¿Cómo te sentís hoy? Estoy acá para ayudarte a organizar tu día.')+' '+(n===4?'Completaste tus cuatro hábitos de hoy.':n>0?'Ya registraste '+n+' de tus cuatro hábitos.':'Podés empezar cuando quieras.');
+ if(reason==='initial')msg.textContent='¡Hola'+name+'! ¿Cómo te sentís hoy?';
+ else if(reason==='mood')msg.textContent=responses[mood];
+ else if(reason==='clear')msg.textContent='¿Cómo te sentís ahora?';
+ else if(reason==='day')msg.textContent='Tenemos un nuevo día por delante. ¿Cómo te sentís?';
+ else if(reason==='habit'&&previousCount!==null&&n>previousCount)msg.textContent=n===4?'¡Completaste tus cuatro hábitos de hoy! Disfrutá de ese logro.':'Un paso más. Cada pequeño avance cuenta.';
+ previousCount=n;
  card.querySelectorAll('[data-mood]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mood===mood)));
  }
- card.querySelectorAll('[data-mood]').forEach(b=>b.addEventListener('click',()=>{mood=b.dataset.mood;render()}));
- card.querySelector('#almaClear').addEventListener('click',()=>{mood='';render()});
+ card.querySelectorAll('[data-mood]').forEach(b=>b.addEventListener('click',()=>{mood=b.dataset.mood;render('mood')}));
+ card.querySelector('#almaClear').addEventListener('click',()=>{mood='';render('clear')});
  card.querySelectorAll('[data-alma-go]').forEach(b=>b.addEventListener('click',()=>document.querySelector('nav button[data-tab="'+b.dataset.almaGo+'"]').click()));
  const supported='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
  if(!supported){voice.disabled=true;voice.textContent='Voz no disponible'}else{
@@ -509,10 +515,10 @@ if ("serviceWorker" in navigator) {
  });
  document.addEventListener('visibilitychange',()=>{if(document.hidden){window.speechSynthesis.cancel();voice.textContent='Escuchar'}});
  }
- document.querySelectorAll('#habitos input').forEach(b=>b.addEventListener('change',render));
- document.getElementById('guardar').addEventListener('click',render);
- let date=hoy();window.addEventListener('focus',()=>{if(date!==hoy()){date=hoy();mood=''}render()});
- render();
+ document.querySelectorAll('#habitos input').forEach(b=>b.addEventListener('change',()=>render('habit')));
+ document.getElementById('guardar').addEventListener('click',()=>render());
+ let date=hoy();window.addEventListener('focus',()=>{if(date!==hoy()){date=hoy();mood='';render('day')}});
+ render('initial');
 })();
 </script>
 </body>
