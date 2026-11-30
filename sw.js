@@ -1,6 +1,7 @@
 /* Ver en Mi: offline con actualización resiliente y caché acotada. */
-const CACHE="ver-en-mi-v25";
+const CACHE="ver-en-mi-v26";
 const FILES=["./","./index.html","./daily.js","./premium.css","./manifest.json","./icon.svg","./icon-192.png","./icon-512.png","./privacidad.html","./store.css","./store-config.js","./store.js","./assets/producto-01.jpg","./assets/producto-02.jpg","./assets/producto-03.jpg","./assets/producto-04.jpg","./assets/producto-05.jpg","./assets/producto-06.jpg","./assets/producto-07.jpg","./assets/producto-08.jpg","./assets/producto-09.jpg","./assets/producto-10.jpg","./assets/producto-11.jpg","./assets/producto-12.jpg","./assets/producto-13.jpg","./assets/producto-14.jpg","./assets/producto-15.jpg","./assets/producto-16.jpg"];
+FILES.push("./assets/historia-1968.jpg","./assets/historia-1970.jpg","./assets/historia-1971.jpg","./assets/historia-1972.jpg","./assets/historia-1974.jpg","./assets/historia-1977.jpg","./assets/historia-1978.jpg","./assets/historia-1979.jpg","./assets/historia-1980.jpg","./assets/historia-1983.jpg","./assets/historia-1984.jpg","./assets/historia-1985.jpg");
 const APP_SHELL=new URL("./index.html",self.registration.scope).href;
 // La instalación PWA no debe fallar si una imagen opcional falta o se agota
 // la cuota mientras se guardan fotografías. El núcleo offline es prioritario.
