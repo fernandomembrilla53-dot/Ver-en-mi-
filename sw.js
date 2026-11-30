@@ -1,5 +1,5 @@
 /* Ver en Mi: offline con actualización resiliente y caché acotada. */
-const CACHE="ver-en-mi-v24";
+const CACHE="ver-en-mi-v25";
 const FILES=["./","./index.html","./daily.js","./premium.css","./manifest.json","./icon.svg","./icon-192.png","./icon-512.png","./privacidad.html","./store.css","./store-config.js","./store.js","./assets/producto-01.jpg","./assets/producto-02.jpg","./assets/producto-03.jpg","./assets/producto-04.jpg","./assets/producto-05.jpg","./assets/producto-06.jpg","./assets/producto-07.jpg","./assets/producto-08.jpg","./assets/producto-09.jpg","./assets/producto-10.jpg","./assets/producto-11.jpg","./assets/producto-12.jpg","./assets/producto-13.jpg","./assets/producto-14.jpg","./assets/producto-15.jpg","./assets/producto-16.jpg"];
 const APP_SHELL=new URL("./index.html",self.registration.scope).href;
 // La instalación PWA no debe fallar si una imagen opcional falta o se agota
@@ -10,7 +10,7 @@ self.addEventListener("install",event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
   // Si el núcleo no puede almacenarse, no activar una versión offline incompleta.
-  await cache.addAll(CORE_FILES);
+  await cache.addAll(CORE_FILES.map(path=>new Request(new URL(path,self.registration.scope),{cache:"reload"})));
   // Recursos secundarios: los errores individuales no invalidan la instalación.
   await Promise.all(OPTIONAL_FILES.map(path=>cache.add(path).catch(()=>{})));
   await self.skipWaiting();
@@ -32,7 +32,7 @@ self.addEventListener("fetch",event=>{
   const relative=inScope?url.pathname.slice(new URL(self.registration.scope).pathname.length):null;
   const isAppPage=isNavigation&&(relative===""||relative==="index.html");
   try{
-   const response=await fetch(req);
+   const response=await fetch(req,{cache:"no-cache"});
    if(response.ok&&inScope){
     // Una cuota de almacenamiento agotada no debe convertir una respuesta
     // online válida en un error ni forzar la versión anterior.
