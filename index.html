@@ -106,7 +106,7 @@ button:active{transform:scale(.98)}
 nav[aria-label="Secciones de Ver en Mi"] button.active{background:#e4efdf}
 nav[aria-label="Secciones de Ver en Mi"] button.active .nav-icon{background:#d2e5ca}
 #inicio>.card:has(#nombre){grid-row:auto}
-#inicio>
+
 #inicio>.card:has(#nombre) summary{cursor:pointer;font-weight:750;padding:8px 0;color:var(--brand)}
 #inicio>.card:has(#nombre) summary::marker{color:var(--brand)}
 html[data-theme="dark"] body{background:var(--bg)}
@@ -560,7 +560,7 @@ html[data-theme="dark"] #vemHoy .day-preview{background:#253b32}
 html[data-theme="dark"] #vemHoy .day-preview.motion{background:#39304f}
 html[data-theme="dark"] #inicio>.card:not(.spotlight):last-child{background:var(--surface);border-color:var(--line)}
 html[data-theme="dark"] nav[aria-label="Secciones de Ver en Mi"] button.active{background:#39304f;color:#d8c9ff}
-@media(min-width:680px){#inicio{grid-template-columns:1fr 1fr;gap:14px}#inicio>#inicio>#vemHoy{grid-column:2;grid-row:1}#inicio>.card:has(#nombre){grid-column:2;grid-row:2}#inicio>.card:has(#habitos){grid-column:1;grid-row:2/span 2}}
+@media(min-width:680px){#inicio{grid-template-columns:1fr 1fr;gap:14px}#inicio>#vemHoy{grid-column:2;grid-row:1}#inicio>.card:has(#nombre){grid-column:2;grid-row:2}#inicio>.card:has(#habitos){grid-column:1;grid-row:2/span 2}}
 @media(max-width:679px){main{padding:10px 14px 115px}.hero-header{padding:16px 17px 8px}.card{padding:17px}.spot-head h2{font-size:24px}nav[aria-label="Secciones de Ver en Mi"]{left:8px;right:8px;border-radius:22px}}
 </style>
 <script>
@@ -627,7 +627,7 @@ html:not([data-theme="dark"]) #productos .shop-mini-label{background:#693baf}
 html:not([data-theme="dark"]) #productos .shop-preview-tile{background:#fff;border-color:#e9dff6;box-shadow:0 5px 16px #58388e12}
 html:not([data-theme="dark"]) #productos .shop-preview-image{background:#f9f3ff}
 html:not([data-theme="dark"]) #productos .shop-preview-action{color:#6536b2}
-@media(min-width:680px){#inicio>#vemShopHome{grid-row:1;grid-column:1/-1}#inicio>#inicio>.card:has(#nombre),#inicio>.card:has(#habitos){grid-row:3}#vemShopHome .shop-home-grid{max-width:620px}}
+@media(min-width:680px){#inicio>#vemShopHome{grid-row:1;grid-column:1/-1}#inicio>.card:has(#nombre),#inicio>.card:has(#habitos){grid-row:3}#vemShopHome .shop-home-grid{max-width:620px}}
 @media(max-width:679px){nav[aria-label="Secciones de Ver en Mi"] button{min-width:0;font-size:9px;padding-inline:0}nav[aria-label="Secciones de Ver en Mi"] button .nav-icon{width:32px}#vemShopHome{padding:14px}#vemShopHome .shop-home-head h2{font-size:19px}}
 </style>
 <script>
