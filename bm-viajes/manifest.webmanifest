@@ -1,7 +1,7 @@
 {
   "name": "BM Viajes · Ayacucho",
   "short_name": "BM Viajes",
-  "description": "Demo de movilidad en Ayacucho. Sin viajes ni cobros reales.",
+  "description": "BM Viajes: experiencia de movilidad local en Ayacucho. Demostración sin traslados ni cobros reales.",
   "lang": "es-AR",
   "start_url": "./",
   "scope": "./",
@@ -11,8 +11,8 @@
     "minimal-ui"
   ],
   "orientation": "any",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#090a0e",
+  "theme_color": "#0a0b10",
   "icons": [
     {
       "src": "./icon-192.png",
