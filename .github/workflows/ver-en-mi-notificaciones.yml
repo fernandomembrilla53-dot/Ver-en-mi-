@@ -42,6 +42,28 @@ jobs:
           node --check worker.js
           node --test ../tests/ver-en-mi.test.cjs
           npx wrangler deploy --dry-run
+      - name: Normalizar credencial y comprobar autenticación
+        run: |
+          python3 - <<'PY'
+          import os,re,urllib.request,urllib.error
+          value=os.environ.get("CLOUDFLARE_API_TOKEN","").strip().strip('"').strip("'").strip()
+          value=re.sub(r"^(?:Authorization:\s*)?Bearer\s+","",value,flags=re.I).strip().strip('"').strip("'").strip()
+          if not re.fullmatch(r"[A-Za-z0-9_-]{30,200}",value):
+              raise SystemExit("La credencial de Cloudflare no tiene formato de API Token. Revisar el secreto CLOUDFLARE_API_TOKEN.")
+          print("::add-mask::"+value)
+          req=urllib.request.Request("https://api.cloudflare.com/client/v4/user/tokens/verify",headers={"Authorization":"Bearer "+value})
+          try:
+              with urllib.request.urlopen(req,timeout=15) as response:
+                  import json
+                  info=json.load(response)
+                  if not info.get("success") or info.get("result",{}).get("status")!="active":
+                      raise SystemExit("El token no está activo.")
+          except urllib.error.HTTPError as e:
+              raise SystemExit("Cloudflare rechazó la autenticación: HTTP "+str(e.code))
+          with open(os.environ["GITHUB_ENV"],"a") as f:
+              f.write("CLOUDFLARE_API_TOKEN="+value+"\n")
+          print("Credencial activa, formato verificado.")
+          PY
       - name: Publicar únicamente servicio de avisos
         working-directory: notificaciones
         run: |
