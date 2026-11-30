@@ -198,3 +198,51 @@ html[data-theme="dark"] .quick-actions button:last-child{background:#1e3937;bord
 html[data-theme="dark"] #inicio > .card:not(.spotlight):last-child{background:linear-gradient(140deg,#3c342a,#2d3030);border-color:#62523b}
 html[data-theme="dark"] #inicio > .card:not(.spotlight):last-child h2{color:#f8c091}
 html[data-theme="dark"] input,html[data-theme="dark"] select{border-color:#405859}
+
+
+/* Edición Esmeralda — diseño responsive, sin dependencias externas. */
+:root{--bg:#f5f4ee;--surface:#fffefa;--surface-soft:#f6f7f1;--ink:#193a31;--ink-2:#34564a;--muted:#536b60;--line:#e2e7dc;--brand:#14644e;--radius:26px;--shadow:0 8px 30px #183e3010}
+body{background:var(--bg);font-size:15px}
+.hero-header{background:radial-gradient(ellipse at 90% 15%,#438b70 0,transparent 54%),linear-gradient(125deg,#102f2b,#185b48);border-radius:0 0 34px 34px;padding-bottom:22px}
+.hero-header h1{font-family:Georgia,serif;font-weight:500;letter-spacing:-1.8px;font-size:clamp(34px,6vw,58px)}
+.hero-header h1 em{font-style:italic;color:#d6edb8}
+.hero-kicker{color:#e9d3a5}.hero-art{opacity:.75}
+.hero-body{min-height:145px;margin-top:16px}.hero-bottom{margin-top:10px}
+.brand-mark{border-radius:50%;background:#f0f5d9}.brand-caption{letter-spacing:1.6px}
+main{max-width:1040px;padding-bottom:120px}
+.card{padding:22px;border-radius:var(--radius);box-shadow:var(--shadow)}
+.spotlight{background:var(--surface);border-color:var(--line)}
+.spot-head h2{font-family:Georgia,serif;font-weight:500;font-size:30px;letter-spacing:-.8px}
+.progress-ring{background:conic-gradient(#247c58 calc(var(--percent,0)*1%),#e5eadf 0);box-shadow:none}
+.progress-ring:before{background:var(--surface)}
+.daily-stats>div{background:var(--surface-soft);border:0;padding:15px 10px}
+.day-preview{background:#f8eedb;border:0;padding:17px}.day-preview.motion{background:#e6eee4;border:0}
+.quick-actions button,button.primary{background:#165d47;border-radius:16px;box-shadow:none;min-height:50px}
+.quick-actions button:last-child{background:var(--surface);color:var(--brand);border:1px solid var(--line)}
+.meal{background:var(--surface-soft);border:0;padding:17px;border-radius:18px}
+.meal h3{font-size:16px;line-height:1.5}
+.meal-symbol{border-radius:50%}
+input,select{border-radius:15px;border-color:var(--line);background:var(--surface-soft)}
+.item{border-color:var(--line)}.item:has(input:checked){background:var(--surface-soft);border-radius:12px}
+#inicio{display:flex;flex-direction:column}
+#inicio>#vemHoy{order:-3}
+#inicio>.card:has(#habitos){order:-2}
+#inicio>.card:has(#nombre){order:1}
+#inicio>.card:has(#nombre) .section-heading{margin-bottom:8px}
+#inicio>.card:has(#nombre) .heading-tag{color:var(--muted)}
+#inicio > .card:not(.spotlight):last-child{background:#f5ead6;border-color:#eee0c8}
+nav[aria-label="Secciones de Ver en Mi"]{background:var(--surface);border-color:var(--line);border-radius:24px 24px 0 0}
+nav[aria-label="Secciones de Ver en Mi"] button.active{background:#e7efdf;color:#165d47}
+nav[aria-label="Secciones de Ver en Mi"] button.active .nav-icon{background:transparent;color:inherit}
+nav[aria-label="Secciones de Ver en Mi"] button{color:var(--muted)}
+#progreso #borrar{background:transparent!important;color:#a04d42;border:1px solid #d9b4ae;box-shadow:none}
+#historial .item{overflow-wrap:anywhere}
+html[data-theme="dark"]{--bg:#101e1b;--surface:#1c302a;--surface-soft:#243b33;--ink:#edf4e8;--ink-2:#d0e0d3;--muted:#b9ccbd;--line:#3a5147;--brand:#a7dfb3;--shadow:0 8px 30px #0002}
+html[data-theme="dark"] .spotlight{background:var(--surface)}
+html[data-theme="dark"] .progress-ring:before{background:var(--surface)}
+html[data-theme="dark"] .quick-actions button:first-child,html[data-theme="dark"] button.primary{background:#286b50;color:#fff}
+html[data-theme="dark"] #inicio > .card:not(.spotlight):last-child{background:#392f24;border-color:#5b4a38}
+html[data-theme="dark"] #progreso #borrar{color:#ffc0b3}
+@media(min-width:680px){nav[aria-label="Secciones de Ver en Mi"]{border-radius:20px}#inicio{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}#inicio>.card{margin:0}#inicio>#vemHoy{grid-column:1/-1}#inicio>.card:has(#nombre){grid-column:2;grid-row:2/span 2}#inicio>.card:has(#habitos){grid-column:1}#comidas>.card:first-child{display:grid;grid-template-columns:1fr 1fr;gap:12px}#comidas .menu-intro,#comidas>.card:first-child>.muted{grid-column:1/-1}#comidas .meal{margin:0}}
+@media(max-width:679px){.hero-header h1{font-size:36px}.hero-art{width:155px;height:155px;right:-12px;top:0}.hero-header .hero-desc{max-width:65%;font-size:13px}.card{padding:18px}nav[aria-label="Secciones de Ver en Mi"]{grid-template-columns:repeat(7,minmax(44px,1fr));overflow-x:auto;gap:0;padding-inline:4px}nav[aria-label="Secciones de Ver en Mi"] button{font-size:9px;min-height:58px}.spot-head h2{font-size:25px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
