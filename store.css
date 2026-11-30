@@ -63,3 +63,20 @@ button.shop-order-close{font-size:26px;width:42px;height:42px;padding:0;border:0
 html[data-theme="dark"] .shop-section-intro{background:linear-gradient(135deg,#183e33,#2a392c)}
 html[data-theme="dark"] .shop-section-intro h2,html[data-theme="dark"] .shop-section-intro p{color:#d8efdc}
 html[data-theme="dark"] .shop-preview-action{color:#8de5bd}
+
+/* Catálogo editorial: fotos, información y acciones claras. */
+.shop-filters{display:grid;gap:12px;margin:12px 0 20px}
+.shop-filters input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;padding:12px 15px;background:var(--surface-soft);color:var(--ink);font:inherit}
+.shop-categories{display:flex;flex-wrap:wrap;gap:7px}
+.shop-categories button{min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:30px;background:var(--surface);color:var(--ink);font-weight:650;font-size:12px;cursor:pointer}
+.shop-categories button[aria-pressed=true]{background:var(--brand);color:var(--surface);border-color:transparent}
+#productos button.shop-preview-tile{align-items:stretch;text-align:left;padding:0;overflow:hidden;gap:6px;border-radius:20px;box-shadow:none;min-height:100%}
+#productos .shop-preview-image{border-radius:0;aspect-ratio:4/3;object-fit:cover;background:var(--surface-soft)}
+#productos .shop-preview-image.shop-photo-missing{object-fit:contain;padding:20px;font-size:12px;color:var(--muted)}
+#productos .shop-preview-caption{font-size:15px;line-height:1.25;padding:4px 12px 0}
+.shop-product-detail{font-size:12px;color:var(--muted);padding:0 12px;line-height:1.45;flex:1}
+.shop-card-price{font-size:19px;color:var(--brand);padding:3px 12px;font-weight:850}
+#productos .shop-preview-action{margin:0 10px 10px;border-radius:12px;padding:10px 6px;text-align:center;background:var(--surface-soft);font-size:12px;color:var(--brand)}
+#productos .shop-preview-grid{gap:10px;align-items:stretch}
+#productos .shop-photo-preview{padding:15px;border-radius:24px;box-shadow:none}
+@media(max-width:360px){#productos .shop-photo-preview{padding:10px}#productos .shop-preview-caption{font-size:13px;padding-inline:8px}.shop-product-detail,.shop-card-price{padding-inline:8px}}
