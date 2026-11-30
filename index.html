@@ -66,9 +66,9 @@ button.secondary{background:#fff;color:#176b4d;border:1px solid #176b4d;border-r
 @media(max-width:390px){main{padding:12px}.card{padding:15px}.daily-stats strong{font-size:19px}.daily-stats small{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="./premium.css?v=25">
+<link rel="stylesheet" href="./premium.css?v=27">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="./store.css?v=25">
+<link rel="stylesheet" href="./store.css?v=27">
 <style>
 /* Colección Jade & Lavanda */
 :root{--bg:#f2f4ef;--surface:#fff;--surface-soft:#f2f5ef;--ink:#19352e;--muted:#53665d;--line:#e0e7df;--radius:28px}
@@ -78,15 +78,15 @@ body{background:radial-gradient(ellipse at 0 0,#e5efdf,transparent 50%),var(--bg
 .hero-art{filter:drop-shadow(0 12px 18px #143b3440)}
 .brand-mark{box-shadow:0 0 0 5px #ffffff20}
 .card{box-shadow:0 4px 24px #183e3009;border:1px solid var(--line)}
-#almaCard{background:radial-gradient(ellipse at 95% 0,#9975b7 0,transparent 65%),linear-gradient(135deg,#382653,#634b85);border-radius:28px;box-shadow:0 12px 28px #50336f25}
-#almaCard .alma-orb{box-shadow:0 0 0 6px #ffffff15,0 0 24px #d1b4ef55}
-#almaCard .alma-sub{color:#f1dfff;letter-spacing:1.5px}
-#almaCard .alma-note{color:#f0e5ff}
-#almaCard .alma-links button{background:#f3e9ff;color:#493363}
-#almaCard button[aria-pressed=true]{background:#f5eaff;color:#493363}
-#almaCard .alma-actions{gap:7px}
-#almaCard .alma-actions button{flex:1 1 auto}
-#almaMessage{font-size:18px;letter-spacing:-.25px}
+
+
+
+
+
+
+
+
+
 #vemHoy .spot-headline{letter-spacing:1.5px}
 #vemHoy .day-preview{min-height:104px;position:relative;overflow:hidden}
 #vemHoy .day-preview:after{content:"";position:absolute;right:-25px;bottom:-40px;width:100px;height:100px;border-radius:50%;border:18px solid #ffffff45;pointer-events:none}
@@ -106,14 +106,14 @@ button:active{transform:scale(.98)}
 nav[aria-label="Secciones de Ver en Mi"] button.active{background:#e4efdf}
 nav[aria-label="Secciones de Ver en Mi"] button.active .nav-icon{background:#d2e5ca}
 #inicio>.card:has(#nombre){grid-row:auto}
-#inicio>#almaCard{grid-column:1/-1}
+#inicio>
 #inicio>.card:has(#nombre) summary{cursor:pointer;font-weight:750;padding:8px 0;color:var(--brand)}
 #inicio>.card:has(#nombre) summary::marker{color:var(--brand)}
 html[data-theme="dark"] body{background:var(--bg)}
 html[data-theme="dark"] #habitos .item:has(input:checked),html[data-theme="dark"] #rutina .item:has(input:checked){background:#284b3a;border-color:#50765d}
 html[data-theme="dark"] #comidas .meal:nth-of-type(n){background:var(--surface-soft)}
 html[data-theme="dark"] nav[aria-label="Secciones de Ver en Mi"] button.active .nav-icon{background:#355b48}
-@media(max-width:679px){.hero-header{padding:17px 19px 20px}.hero-body{min-height:132px}.hero-header h1{font-size:36px}.hero-art{width:145px;height:145px}.hero-bottom{margin-top:6px}main{padding:14px 13px 115px}.card{padding:18px}#almaCard{padding:18px}#almaMessage{font-size:16px}nav[aria-label="Secciones de Ver en Mi"]{left:7px;right:7px;bottom:calc(7px + env(safe-area-inset-bottom));border:1px solid var(--line);border-radius:23px;padding:6px 3px;box-shadow:0 6px 28px #173d3029}nav[aria-label="Secciones de Ver en Mi"] button{min-height:52px;font-size:9px}}
+@media(max-width:679px){.hero-header{padding:17px 19px 20px}.hero-body{min-height:132px}.hero-header h1{font-size:36px}.hero-art{width:145px;height:145px}.hero-bottom{margin-top:6px}main{padding:14px 13px 115px}.card{padding:18px}nav[aria-label="Secciones de Ver en Mi"]{left:7px;right:7px;bottom:calc(7px + env(safe-area-inset-bottom));border:1px solid var(--line);border-radius:23px;padding:6px 3px;box-shadow:0 6px 28px #173d3029}nav[aria-label="Secciones de Ver en Mi"] button{min-height:52px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){button{transition:none!important}}
 </style>
 </head>
@@ -468,9 +468,9 @@ $('avisoPlan').textContent='Objetivo: '+(perfilPlan.objetivo||'mejorar hábitos'
 }
 cargarPerfil();cargarHabitos();cargarRutina();mostrarHistorial();
 </script>
-<script src="./daily.js?v=25"></script>
+<script src="./daily.js?v=27"></script>
 <script src="./store-config.js"></script>
-<script defer src="./store.js?v=25"></script>
+<script defer src="./store.js?v=27"></script>
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", async () => {
@@ -510,65 +510,7 @@ if ("serviceWorker" in navigator) {
  document.querySelectorAll('#habitos input').forEach(x=>x.addEventListener('change',refresh));refresh();
 })();
 </script>
-<style>
-#almaCard{order:-4;position:relative;overflow:hidden;background:linear-gradient(135deg,#382653,#73569a);color:#fff;border:0;padding:22px;grid-column:1/-1}
-#almaCard .alma-top{display:flex;align-items:center;gap:12px}
-#almaCard .alma-orb{width:54px;height:54px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#faf0ff,#d1b4ef 55%,#9771c5);box-shadow:0 0 0 6px #ffffff12}
-#almaCard .alma-orb svg{width:30px;height:30px;fill:none;stroke:#50336f;stroke-width:1.8}
-#almaCard h2{color:white;margin:0;font-size:22px}#almaCard .alma-sub{font-size:11px;color:#d6eadc;letter-spacing:1px}
-#almaMessage{font-size:17px;line-height:1.55;margin:18px 0}
-#almaCard .alma-actions{display:flex;flex-wrap:wrap;gap:8px}
-#almaCard button{border:1px solid #ffffff55;border-radius:14px;background:#ffffff13;color:white;padding:10px 13px;min-height:44px;font-size:13px;font-weight:650}
-#almaCard button[aria-pressed=true]{background:#e4efcc;color:#183e31}
-#almaCard .alma-voice{margin-left:auto;flex:none}
-#almaCard .alma-note{font-size:11px;color:#d6eadc;margin-bottom:0}
-#almaCard .alma-links{margin-top:12px}
-#almaCard .alma-links button{background:#e5efcf;color:#183e31;border:0}
-#almaCard .alma-privacy{background:none;border:0;padding-left:0;text-decoration:underline;font-size:11px}
-@media(max-width:360px){#almaCard{padding:16px}#almaCard .alma-orb{width:42px;height:42px}}
-</style>
-<script>
-(function(){
- const root=document.getElementById('inicio');
- const card=document.createElement('article');card.id='almaCard';card.className='card';card.setAttribute('aria-label','Lila, guía de bienestar');
- card.innerHTML='<div class="alma-top"><span class="alma-orb" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 27C4 20 5 8 16 5c11 3 12 15 0 22ZM16 27V12m0 8 6-6m-6 6-6-6"/></svg></span><div><h2>Lila</h2><div class="alma-sub">TU COMPAÑERA DE BIENESTAR</div></div><button class="alma-voice" type="button" id="almaSpeak">Escuchar</button></div><p id="almaMessage" aria-live="polite"></p><div class="alma-actions" role="group" aria-label="Cómo te sentís hoy"><button type="button" data-mood="bien">Bien</button><button type="button" data-mood="cansancio">Con cansancio</button><button type="button" data-mood="estres">Con estrés</button><button type="button" data-mood="baja">Sin energía</button></div><div class="alma-actions alma-links"><button type="button" data-alma-go="comidas">Ideas de comidas</button><button type="button" data-alma-go="ejercicio">Moverme</button><button type="button" data-alma-go="progreso">Mis avances</button></div><p class="alma-note">Sugerencias automáticas según tus hábitos, no atención médica. La voz depende de tu dispositivo.</p><button type="button" class="alma-privacy" id="almaClear">Borrar mi respuesta de hoy</button>';
- root.prepend(card);
- const msg=card.querySelector('#almaMessage'),voice=card.querySelector('#almaSpeak');
- let mood='';
- const responses={bien:'Qué bueno. Aprovechá esa energía para elegir algo que disfrutes, sin exigirte de más.',cansancio:'Hoy podés priorizar el descanso y una comida sencilla. No hace falta completar todo.',estres:'Podés reservar unos minutos para una actividad tranquila o una pausa que disfrutes. Si el estrés persiste, buscá apoyo profesional.',baja:'Elegí un paso pequeño que te resulte posible. Si la falta de energía persiste o te preocupa, consultá a un profesional.'};
- let previousCount=null;
- function render(reason='update'){
- const p=leer('vf_perfil',{});
- const name=typeof p.nombre==='string'&&p.nombre.trim()? ', '+p.nombre.trim().slice(0,60):'';
- const n=document.querySelectorAll('#habitos input:checked').length;
- if(reason==='initial')msg.textContent='¡Hola'+name+'! ¿Cómo te sentís hoy?';
- else if(reason==='mood')msg.textContent=responses[mood];
- else if(reason==='clear')msg.textContent='¿Cómo te sentís ahora?';
- else if(reason==='day')msg.textContent='Tenemos un nuevo día por delante. ¿Cómo te sentís?';
- else if(reason==='habit'&&previousCount!==null&&n>previousCount)msg.textContent=n===4?'¡Completaste tus cuatro hábitos de hoy! Disfrutá de ese logro.':'Un paso más. Cada pequeño avance cuenta.';
- previousCount=n;
- card.querySelectorAll('[data-mood]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mood===mood)));
- }
- card.querySelectorAll('[data-mood]').forEach(b=>b.addEventListener('click',()=>{mood=b.dataset.mood;render('mood')}));
- card.querySelector('#almaClear').addEventListener('click',()=>{mood='';render('clear')});
- card.querySelectorAll('[data-alma-go]').forEach(b=>b.addEventListener('click',()=>document.querySelector('nav button[data-tab="'+b.dataset.almaGo+'"]').click()));
- const supported='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
- if(!supported){voice.disabled=true;voice.textContent='Voz no disponible'}else{
- voice.addEventListener('click',()=>{
- if(window.speechSynthesis.speaking){window.speechSynthesis.cancel();voice.textContent='Escuchar';return}
- const u=new SpeechSynthesisUtterance(msg.textContent);u.lang='es-AR';u.rate=.94;
- const voices=window.speechSynthesis.getVoices();const chosen=voices.find(v=>v.localService&&v.lang.toLowerCase()==='es-ar')||voices.find(v=>v.localService&&v.lang.toLowerCase().startsWith('es'));
- if(!chosen){voice.textContent='Sin voz local';return}u.voice=chosen;
- u.onend=u.onerror=()=>{voice.textContent='Escuchar'};voice.textContent='Detener';window.speechSynthesis.speak(u);
- });
- document.addEventListener('visibilitychange',()=>{if(document.hidden){window.speechSynthesis.cancel();voice.textContent='Escuchar'}});
- }
- document.querySelectorAll('#habitos input').forEach(b=>b.addEventListener('change',()=>render('habit')));
- document.getElementById('guardar').addEventListener('click',()=>render());
- let date=hoy();window.addEventListener('focus',()=>{if(date!==hoy()){date=hoy();mood='';render('day')}});
- render('initial');
-})();
-</script>
+
 <style>
 /* VEM Studio — nueva arquitectura de producto */
 :root{--bg:#f6f6f9;--surface:#fff;--surface-soft:#f3f3f7;--ink:#181a28;--ink-2:#38394b;--muted:#626477;--line:#e6e6ee;--brand:#5944a6;--radius:24px;--shadow:none}
@@ -581,13 +523,13 @@ body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,B
 main{max-width:1040px;padding-top:10px}
 .card{border:1px solid var(--line);box-shadow:none;padding:20px;border-radius:24px}
 #inicio{gap:12px}#inicio>.card{margin:0}
-#almaCard{background:linear-gradient(120deg,#28213f,#49376b);border:0;box-shadow:none;border-radius:26px;padding:20px}
-#almaCard .alma-orb{background:radial-gradient(circle at 35% 25%,#fff,#c4a5ff 45%,#7655c9);box-shadow:0 0 25px #c4a5ff55}
-#almaCard .alma-orb svg{stroke:#50336f}
-#almaCard .alma-actions button{border-radius:12px;min-height:44px}
-#almaCard .alma-links button{background:#dcd0ff;color:#30244d}
-#almaCard .alma-sub{font-size:10px;letter-spacing:1px}
-#almaMessage{font-size:18px;line-height:1.4}
+
+
+
+
+
+
+
 #vemHoy{background:var(--surface);border:1px solid var(--line);padding:20px}
 #vemHoy:after{display:none}
 .spot-head h2{font-family:inherit;font-size:27px;font-weight:780;letter-spacing:-1.2px}
@@ -618,8 +560,8 @@ html[data-theme="dark"] #vemHoy .day-preview{background:#253b32}
 html[data-theme="dark"] #vemHoy .day-preview.motion{background:#39304f}
 html[data-theme="dark"] #inicio>.card:not(.spotlight):last-child{background:var(--surface);border-color:var(--line)}
 html[data-theme="dark"] nav[aria-label="Secciones de Ver en Mi"] button.active{background:#39304f;color:#d8c9ff}
-@media(min-width:680px){#inicio{grid-template-columns:1fr 1fr;gap:14px}#inicio>#almaCard{grid-column:1;grid-row:1}#inicio>#vemHoy{grid-column:2;grid-row:1}#inicio>.card:has(#nombre){grid-column:2;grid-row:2}#inicio>.card:has(#habitos){grid-column:1;grid-row:2/span 2}}
-@media(max-width:679px){main{padding:10px 14px 115px}.hero-header{padding:16px 17px 8px}.card{padding:17px}.spot-head h2{font-size:24px}#almaCard{padding:18px}#almaMessage{font-size:17px}nav[aria-label="Secciones de Ver en Mi"]{left:8px;right:8px;border-radius:22px}}
+@media(min-width:680px){#inicio{grid-template-columns:1fr 1fr;gap:14px}#inicio>#inicio>#vemHoy{grid-column:2;grid-row:1}#inicio>.card:has(#nombre){grid-column:2;grid-row:2}#inicio>.card:has(#habitos){grid-column:1;grid-row:2/span 2}}
+@media(max-width:679px){main{padding:10px 14px 115px}.hero-header{padding:16px 17px 8px}.card{padding:17px}.spot-head h2{font-size:24px}nav[aria-label="Secciones de Ver en Mi"]{left:8px;right:8px;border-radius:22px}}
 </style>
 <script>
 (function(){
@@ -646,9 +588,9 @@ html:not([data-theme="dark"]) .brand-mark{background:linear-gradient(145deg,#754
 html:not([data-theme="dark"]) .brand-name span{color:#7951c6}
 html:not([data-theme="dark"]) .theme-toggle{background:#eee2ff;color:#5933a3;border:0}
 html:not([data-theme="dark"]) .card{box-shadow:var(--shadow);border-color:var(--line)}
-html:not([data-theme="dark"]) #almaCard{background:radial-gradient(ellipse at 96% 0,#b58aef 0,transparent 55%),linear-gradient(120deg,#53309e,#8350cb);border:0;box-shadow:0 12px 24px #7548cf30}
-html:not([data-theme="dark"]) #almaCard .alma-orb{background:radial-gradient(circle at 32% 20%,#fff,#edcbff 45%,#b88bef);box-shadow:0 0 0 6px #ffffff20}
-html:not([data-theme="dark"]) #almaCard .alma-links button{background:#f5eaff;color:#4b257f}
+
+
+
 html:not([data-theme="dark"]) #vemHoy{background:linear-gradient(150deg,#fff,#f2e9ff);border-color:#e2d2f7}
 html:not([data-theme="dark"]) #vemHoy .progress-ring{background:conic-gradient(#8650d4 calc(var(--percent,0)*1%),#e7daf7 0)}
 html:not([data-theme="dark"]) #vemHoy .progress-ring:before{background:#fff}
@@ -685,7 +627,7 @@ html:not([data-theme="dark"]) #productos .shop-mini-label{background:#693baf}
 html:not([data-theme="dark"]) #productos .shop-preview-tile{background:#fff;border-color:#e9dff6;box-shadow:0 5px 16px #58388e12}
 html:not([data-theme="dark"]) #productos .shop-preview-image{background:#f9f3ff}
 html:not([data-theme="dark"]) #productos .shop-preview-action{color:#6536b2}
-@media(min-width:680px){#inicio>#vemShopHome{grid-row:1;grid-column:1/-1}#inicio>#almaCard,#inicio>#vemHoy{grid-row:2}#inicio>.card:has(#nombre),#inicio>.card:has(#habitos){grid-row:3}#vemShopHome .shop-home-grid{max-width:620px}}
+@media(min-width:680px){#inicio>#vemShopHome{grid-row:1;grid-column:1/-1}#inicio>#inicio>.card:has(#nombre),#inicio>.card:has(#habitos){grid-row:3}#vemShopHome .shop-home-grid{max-width:620px}}
 @media(max-width:679px){nav[aria-label="Secciones de Ver en Mi"] button{min-width:0;font-size:9px;padding-inline:0}nav[aria-label="Secciones de Ver en Mi"] button .nav-icon{width:32px}#vemShopHome{padding:14px}#vemShopHome .shop-home-head h2{font-size:19px}}
 </style>
 <script>
@@ -705,30 +647,44 @@ html:not([data-theme="dark"]) #productos .shop-preview-action{color:#6536b2}
 })();
 </script>
 <style>
-/* Identidad de marca: huerta, frescura y elaboración artesanal. */
-html:not([data-theme="dark"]){--bg:#f6f7ed;--surface:#fffefa;--surface-soft:#edf4e4;--ink:#193b2d;--ink-2:#325744;--muted:#4f685a;--line:#dce9d7;--brand:#19613e;--shadow:0 8px 28px #284d2b12}
-html:not([data-theme="dark"]) body{background:radial-gradient(ellipse at 5% 4%,#e1f1ca,transparent 45%),radial-gradient(ellipse at 95% 60%,#ffe6ca,transparent 38%),#faf8ee;background-attachment:fixed}
-html:not([data-theme="dark"]) .brand-mark{background:linear-gradient(150deg,#287748,#174c35);box-shadow:0 5px 14px #28774835}
-html:not([data-theme="dark"]) .brand-name span{color:#36794c}
-html:not([data-theme="dark"]) .theme-toggle{background:#e1edcf;color:#245c3a}
-html:not([data-theme="dark"]) #vemHoy{background:linear-gradient(145deg,#fffefa,#e8f5db);border-color:#dce9d7}
-html:not([data-theme="dark"]) #vemHoy .progress-ring{background:conic-gradient(#2d8552 calc(var(--percent,0)*1%),#d9e7cd 0)}
-html:not([data-theme="dark"]) #vemHoy .daily-stats>div{border-color:#e0ead7}
-html:not([data-theme="dark"]) button.primary,html:not([data-theme="dark"]) .quick-actions button:first-child{background:linear-gradient(120deg,#205c3e,#39824a)}
-html:not([data-theme="dark"]) .quick-actions button:last-child{background:#e3efd6;color:#22563b}
-html:not([data-theme="dark"]) nav[aria-label="Secciones de Ver en Mi"] button.active{background:#dceecf;color:#195c3a}
-html:not([data-theme="dark"]) nav[aria-label="Secciones de Ver en Mi"]{border-color:#d9e6d3;box-shadow:0 8px 28px #214c3420}
-html:not([data-theme="dark"]) #vemShopHome{background:linear-gradient(120deg,#f4f9e5,#fff0d6);border-color:#e4ead2}
-html:not([data-theme="dark"]) #vemShopHome .shop-home-all{background:#246440;color:#fff}
-html:not([data-theme="dark"]) #vemShopHome .shop-home-tile{background:#fff;border-color:#e1ead4}
-html:not([data-theme="dark"]) #productos .shop-section-intro{background:linear-gradient(120deg,#dcefc8,#ffe8c8)}
-html:not([data-theme="dark"]) #productos .shop-section-intro h2,html:not([data-theme="dark"]) #productos .shop-section-intro p{color:#254b32}
-html:not([data-theme="dark"]) #productos .shop-mini-label{background:#246440}
-html:not([data-theme="dark"]) #productos .shop-preview-tile{border-color:#dce9d7}
-html:not([data-theme="dark"]) #productos .shop-preview-image{background:#f3f6ec}
-html:not([data-theme="dark"]) #productos .shop-preview-action{color:#246440}
+/* Esmeralda — paleta histórica, estructura actual. */
+html:not([data-theme="dark"]){--bg:#f5f4ee;--surface:#fffefa;--surface-soft:#f6f7f1;--ink:#193a31;--ink-2:#34564a;--muted:#536b60;--line:#e2e7dc;--brand:#14644e;--shadow:0 8px 30px #183e3010}
+html:not([data-theme="dark"]) body{background:var(--bg)}
+html:not([data-theme="dark"]) .hero-header{background:radial-gradient(ellipse at 90% 15%,#438b70 0,transparent 54%),linear-gradient(125deg,#102f2b,#185b48);border-radius:0 0 25px 25px;box-shadow:none}
+html:not([data-theme="dark"]) .brand-mark{background:#f0f5d9;color:#14644e;box-shadow:none;border-radius:50%}
+html:not([data-theme="dark"]) .brand-mark svg path:first-child{fill:#277c53}
+html:not([data-theme="dark"]) .brand-mark svg path:last-child{stroke:#277c53}
+html:not([data-theme="dark"]) .brand-name{color:#fffefa}
+html:not([data-theme="dark"]) .brand-name span{color:#d6edb8}
+html:not([data-theme="dark"]) .brand-caption{color:#e4efdf}
+html:not([data-theme="dark"]) .theme-toggle{background:#ffffff1a;color:#fffefa;border:1px solid #ffffff40}
+html:not([data-theme="dark"]) #vemHoy{background:var(--surface);border-color:var(--line)}
+html:not([data-theme="dark"]) #vemHoy .progress-ring{background:conic-gradient(#247c58 calc(var(--percent,0)*1%),#e5eadf 0)}
+html:not([data-theme="dark"]) #vemHoy .progress-ring:before{background:var(--surface)}
+html:not([data-theme="dark"]) #vemHoy .daily-stats>div{background:var(--surface-soft);border:0}
+html:not([data-theme="dark"]) #vemHoy .day-preview{background:#f8eedb;color:var(--ink)}
+html:not([data-theme="dark"]) #vemHoy .day-preview.motion{background:#e6eee4;color:var(--ink)}
+html:not([data-theme="dark"]) #vemHoy .day-preview.motion strong{color:var(--ink)}
+html:not([data-theme="dark"]) button.primary,html:not([data-theme="dark"]) .quick-actions button:first-child{background:#165d47;color:#fff}
+html:not([data-theme="dark"]) .quick-actions button:last-child{background:var(--surface);color:var(--brand);border:1px solid var(--line)}
+html:not([data-theme="dark"]) .pill{background:#e7efdf;color:#165d47}
+html:not([data-theme="dark"]) .item input[type=checkbox]{accent-color:#247c58}
+html:not([data-theme="dark"]) #comidas .meal:nth-of-type(n){background:var(--surface-soft)}
+html:not([data-theme="dark"]) #comidas .meal:has(.vem-meal-product){background:#e6eee4}
+html:not([data-theme="dark"]) nav[aria-label="Secciones de Ver en Mi"]{background:var(--surface);border-color:var(--line);box-shadow:0 8px 28px #183e3014}
+html:not([data-theme="dark"]) nav[aria-label="Secciones de Ver en Mi"] button.active{background:#e7efdf;color:#165d47}
+html:not([data-theme="dark"]) #vemShopHome{background:linear-gradient(135deg,#e6eee4,#fffefa);border-color:var(--line)}
+html:not([data-theme="dark"]) #vemShopHome .shop-home-all{background:#165d47;color:#fff}
+html:not([data-theme="dark"]) #vemShopHome .shop-home-tile{background:var(--surface);border-color:var(--line)}
+html:not([data-theme="dark"]) #productos .shop-section-intro{background:linear-gradient(135deg,#e6eee4,#f8eedb)}
+html:not([data-theme="dark"]) #productos .shop-section-intro h2,html:not([data-theme="dark"]) #productos .shop-section-intro p{color:#193a31}
+html:not([data-theme="dark"]) #productos .shop-mini-label{background:#165d47}
+html:not([data-theme="dark"]) #productos .shop-preview-tile{border-color:var(--line)}
+html:not([data-theme="dark"]) #productos .shop-preview-image{background:var(--surface-soft)}
+html:not([data-theme="dark"]) #productos .shop-preview-action{color:#165d47}
 #vemShopHome .shop-home-tile span{font-size:10px;line-height:1.2}
 #vemShopHome .shop-home-tile img{object-fit:cover}
+@media(min-width:680px){#inicio>#vemShopHome{grid-column:1/-1;grid-row:1}#inicio>#vemHoy{grid-column:1/-1;grid-row:2}#inicio>.card:has(#habitos){grid-column:1;grid-row:3}#inicio>.card:has(#nombre){grid-column:2;grid-row:3}}
 </style>
 </body>
 </html>
