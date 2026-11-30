@@ -66,9 +66,9 @@ button.secondary{background:#fff;color:#176b4d;border:1px solid #176b4d;border-r
 @media(max-width:390px){main{padding:12px}.card{padding:15px}.daily-stats strong{font-size:19px}.daily-stats small{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="./premium.css?v=30">
+<link rel="stylesheet" href="./premium.css?v=34">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="./store.css?v=30">
+<link rel="stylesheet" href="./store.css?v=34">
 </head>
 <body>
 <header class="hero-header">
@@ -429,9 +429,9 @@ $('avisoPlan').textContent='Objetivo: '+(perfilPlan.objetivo||'mejorar hábitos'
 }
 cargarPerfil();cargarHabitos();cargarRutina();mostrarHistorial();
 </script>
-<script src="./daily.js?v=30"></script>
+<script src="./daily.js?v=34"></script>
 <script src="./store-config.js"></script>
-<script defer src="./store.js?v=30"></script>
+<script defer src="./store.js?v=34"></script>
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", async () => { try { const registration=await navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}); await registration.update(); } catch(error) { console.warn("No se pudo comprobar la actualización",error); } });
@@ -461,6 +461,6 @@ if ("serviceWorker" in navigator) {
 
  });
 </script>
-<script defer src="./avisos.js?v=33"></script>
+<script defer src="./avisos.js?v=34"></script>
 </body>
 </html>
