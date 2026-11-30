@@ -66,9 +66,9 @@ button.secondary{background:#fff;color:#176b4d;border:1px solid #176b4d;border-r
 @media(max-width:390px){main{padding:12px}.card{padding:15px}.daily-stats strong{font-size:19px}.daily-stats small{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="./premium.css?v=20">
+<link rel="stylesheet" href="./premium.css?v=25">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="./store.css">
+<link rel="stylesheet" href="./store.css?v=25">
 <style>
 /* Colección Jade & Lavanda */
 :root{--bg:#f2f4ef;--surface:#fff;--surface-soft:#f2f5ef;--ink:#19352e;--muted:#53665d;--line:#e0e7df;--radius:28px}
@@ -468,12 +468,17 @@ $('avisoPlan').textContent='Objetivo: '+(perfilPlan.objetivo||'mejorar hábitos'
 }
 cargarPerfil();cargarHabitos();cargarRutina();mostrarHistorial();
 </script>
-<script src="./daily.js"></script>
+<script src="./daily.js?v=25"></script>
 <script src="./store-config.js"></script>
-<script defer src="./store.js"></script>
+<script defer src="./store.js?v=25"></script>
 <script>
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js"));
+  window.addEventListener("load", async () => {
+  try {
+    const registration=await navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"});
+    await registration.update();
+  } catch(error) { console.warn("No se pudo comprobar la actualización",error); }
+ });
 }
 </script>
   <footer style="text-align:center;padding:20px;font-size:13px;">
