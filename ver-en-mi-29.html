@@ -66,9 +66,9 @@ button.secondary{background:#fff;color:#176b4d;border:1px solid #176b4d;border-r
 @media(max-width:390px){main{padding:12px}.card{padding:15px}.daily-stats strong{font-size:19px}.daily-stats small{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="./diseno-29-noviembre.css">
+<link rel="stylesheet" href="./premium.css?v=29">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="./store.css?v=28">
+<link rel="stylesheet" href="./store.css?v=29">
 </head>
 <body>
 <header class="hero-header">
@@ -425,14 +425,33 @@ $('avisoPlan').textContent='Objetivo: '+(perfilPlan.objetivo||'mejorar hábitos'
 }
 cargarPerfil();cargarHabitos();cargarRutina();mostrarHistorial();
 </script>
-<script src="./daily.js?v=28"></script>
+<script src="./daily.js?v=29"></script>
 <script src="./store-config.js"></script>
-<script defer src="./store.js?v=28"></script>
+<script defer src="./store.js?v=29"></script>
 
   <footer style="text-align:center;padding:20px;font-size:13px;">
   <a href="./privacidad.html" style="color:#348653;">
     🌿 Política de privacidad
   </a>
 </footer>
+<script>
+ document.addEventListener('DOMContentLoaded',()=>{
+ (function(){
+ const home=document.getElementById('inicio'),nav=document.querySelector('nav button[data-tab="productos"]');
+ if(!home||!nav||document.getElementById('vemShopHome'))return;
+ const card=document.createElement('article');card.id='vemShopHome';card.className='card';
+ card.innerHTML='<div class="shop-home-head"><div><h2>Descubrí nuestros productos</h2><small>Consultas y pedidos por WhatsApp</small></div><button class="shop-home-all" type="button">Ver todos</button></div><div class="shop-home-grid"></div>';
+ card.querySelector('.shop-home-all').onclick=()=>nav.click();
+ const grid=card.querySelector('.shop-home-grid');
+ const featured=[['ensalada-mixta','01','Ensalada mixta'],['frutas','03','Ensalada de frutas'],['arrollado-acelga','05','Arrollado de acelga'],['morron','07','Mix de morrones']];
+ for(const [id,code,name] of featured){const button=document.createElement('button');button.type='button';button.className='shop-home-tile';button.setAttribute('aria-label','Consultar '+name);
+  const img=document.createElement('img');img.src='./assets/producto-'+code+'.jpg';img.alt=name;img.width=160;img.height=260;img.decoding='async';
+  const label=document.createElement('span');label.textContent=name;button.append(img,label);button.onclick=()=>{nav.click();if(window.vemOpenProduct)window.vemOpenProduct(id)};grid.append(button);
+ }
+ home.prepend(card);
+})();
+
+ });
+</script>
 </body>
 </html>
