@@ -445,7 +445,7 @@ if ("serviceWorker" in navigator) {
  const title=document.createElement('h2');title.textContent='Tu constancia semanal';card.append(title);
  const chart=document.createElement('div');chart.style.cssText='display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end';card.append(chart);
  const note=document.createElement('p');note.className='muted';card.append(note);
- section.prepend(card);
+ section.append(card);
  function refresh(){
   chart.replaceChildren();const data=leer('vf_habitos',{});let total=0;
   for(let i=6;i>=0;i--){
