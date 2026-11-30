@@ -221,3 +221,8 @@ html[data-theme="dark"] input,html[data-theme="dark"] select{border-color:#40585
 #vemShopHome .shop-home-tile span{display:block;font-size:clamp(9px,2.7vw,13px);font-weight:750;line-height:1.25;padding:7px 1px 5px;overflow-wrap:anywhere}
 html[data-theme="dark"] #vemShopHome .shop-home-all{background:#295c4e;color:#e1fff0}
 @media(min-width:680px){#vemShopHome .shop-home-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#vemShopHome .shop-home-tile img{aspect-ratio:4/3}}
+
+/* Acciones del plato recomendado en Inicio */
+#vemHoy .day-preview .vem-meal-product{position:relative;z-index:1;display:grid;gap:8px;margin-top:12px}
+#vemHoy .day-preview .vem-meal-product button{width:100%;text-align:left;line-height:1.35}
+#vemHoy .day-preview .vem-meal-product details p{font-size:13px;color:var(--ink);margin:6px 0 10px}
