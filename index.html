@@ -66,9 +66,9 @@ button.secondary{background:#fff;color:#176b4d;border:1px solid #176b4d;border-r
 @media(max-width:390px){main{padding:12px}.card{padding:15px}.daily-stats strong{font-size:19px}.daily-stats small{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="./premium.css?v=34">
+<link rel="stylesheet" href="./premium.css?v=35">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="./store.css?v=34">
+<link rel="stylesheet" href="./store.css?v=35">
 </head>
 <body>
 <header class="hero-header">
@@ -326,7 +326,9 @@ if(!guardar('vf_rutina',r)){
 $('registrar').onclick=()=>{
 const peso=$('peso').value,nota=$('nota').value.trim();
 const comidas=$('comidaDia').value.trim(),agua=$('aguaDia').value,movimiento=$('movimientoDia').value;
-if(peso&&(+peso<=0||+peso>500)){alert('Revisá el peso ingresado.');return}
+if(peso&&(!Number.isFinite(+peso)||+peso<=0||+peso>500)){alert('Revisá el peso ingresado.');return}
+if(agua!==''&&(!Number.isInteger(+agua)||+agua<0||+agua>50)){alert('Revisá los vasos de agua ingresados.');return}
+if(movimiento!==''&&(!Number.isInteger(+movimiento)||+movimiento<0||+movimiento>1440)){alert('Revisá los minutos de movimiento ingresados.');return}
 const arr=leer('vf_historial',[]);
 const habitosHoy=document.querySelectorAll('#habitos input:checked').length;
 const ejerciciosHoy=document.querySelectorAll('#rutina input:checked').length;
@@ -429,9 +431,9 @@ $('avisoPlan').textContent='Objetivo: '+(perfilPlan.objetivo||'mejorar hábitos'
 }
 cargarPerfil();cargarHabitos();cargarRutina();mostrarHistorial();
 </script>
-<script src="./daily.js?v=34"></script>
+<script src="./daily.js?v=35"></script>
 <script src="./store-config.js"></script>
-<script defer src="./store.js?v=34"></script>
+<script defer src="./store.js?v=35"></script>
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", async () => { try { const registration=await navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}); await registration.update(); } catch(error) { console.warn("No se pudo comprobar la actualización",error); } });
@@ -461,6 +463,6 @@ if ("serviceWorker" in navigator) {
 
  });
 </script>
-<script defer src="./avisos.js?v=34"></script>
+<script defer src="./avisos.js?v=35"></script>
 </body>
 </html>
