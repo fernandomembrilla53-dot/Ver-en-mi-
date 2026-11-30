@@ -22,8 +22,8 @@ test("BM Viajes: interfaz premium conectada sin reemplazar lógica de demo",()=>
  assert.doesNotMatch(script,/\.innerHTML\s*=/);
  assert.match(style,/prefers-reduced-motion/);
  assert.match(style,/--neo-red:#f1304f/);
- assert.match(script,/tile\\.openstreetmap\\.org/);
- assert.doesNotMatch(script,/navigator\\.geolocation/);
+ assert.match(script,/tile\.openstreetmap\.org/);
+ assert.doesNotMatch(script,/navigator\.geolocation/);
  new Function(script);
 });
 
