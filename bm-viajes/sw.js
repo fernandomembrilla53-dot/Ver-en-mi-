@@ -1,7 +1,7 @@
 /* BM Viajes: la app se puede abrir sin conexión; los mapas requieren Internet.
    Nunca guarda en caché ubicaciones GPS ni datos del servidor. */
-const CACHE="bm-viajes-shell-2026-11-30-bm-v21";
-const SHELL=["./","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./enhancements.js?v=bm-20261111-1","./uver.css?v=bm-20261111-1","./uver.js?v=bm-20261111-1","./premium.css?v=bm-20261130-1","./premium.js?v=bm-20261130-1","./premium-panels.css?v=bm-20261130-1","./piloto.html","./pilot.js","./config.js","./privacidad.html"];
+const CACHE="bm-viajes-shell-2026-11-30-neo-v22";
+const SHELL=["./","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./enhancements.js?v=bm-20261111-1","./uver.css?v=bm-20261111-1","./uver.js?v=bm-20261111-1","./premium.css?v=bm-20261130-2","./premium.js?v=bm-20261130-2","./premium-panels.css?v=bm-20261130-2","./piloto.html","./pilot.js","./config.js","./privacidad.html"];
 self.addEventListener("install",event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting()));
 });
