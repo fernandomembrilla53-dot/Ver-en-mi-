@@ -1,0 +1,122 @@
+[
+  [
+    "horno",
+    "Verduras para horno",
+    "Verduras para horno con pollo y arroz",
+    "Verduras para horno con garbanzos y arroz"
+  ],
+  [
+    "mila-berenjena",
+    "Milanesas de berenjena",
+    "Milanesas de berenjena al horno con arroz, tomate y hummus",
+    "Milanesas de berenjena al horno con arroz, tomate y hummus"
+  ],
+  [
+    "arrollado-zanahoria",
+    "Arrollado de zanahoria",
+    "Arrollado de zanahoria con ensalada de lentejas y hojas verdes",
+    "Arrollado de zanahoria con ensalada de lentejas y hojas verdes"
+  ],
+  [
+    "tuco",
+    "Verduras para tuco",
+    "Fideos con tuco de verduras, carne magra y tomate",
+    "Fideos con tuco de verduras, lentejas y tomate"
+  ],
+  [
+    "mix-brocoli",
+    "Mix de zapallo y brócoli",
+    "Mix de zapallo y brócoli salteado con arroz y huevo",
+    "Mix de zapallo y brócoli salteado con arroz y huevo"
+  ],
+  [
+    "arrollado-acelga",
+    "Arrollado de acelga",
+    "Arrollado de acelga con paleta y queso, ensalada fresca y pan integral",
+    null
+  ],
+  [
+    "espinaca",
+    "Espinaca lavada y cortada",
+    "Tortilla de espinaca con ensalada de tomate y papa hervida",
+    "Tortilla de espinaca con ensalada de tomate y papa hervida"
+  ],
+  [
+    "mila-zapallo",
+    "Milanesas de zapallo",
+    "Milanesas de zapallo al horno con huevo y ensalada de garbanzos",
+    "Milanesas de zapallo al horno con huevo y ensalada de garbanzos"
+  ],
+  [
+    "mix-zucchini",
+    "Mix de zucchini y berenjena",
+    "Mix de zucchini y berenjena con pollo y cuscús",
+    "Mix de zucchini y berenjena con garbanzos y cuscús"
+  ],
+  [
+    "arrollado-zapallitos",
+    "Arrollado de zapallitos",
+    "Arrollado de zapallitos con paleta y queso, ensalada mixta y arroz",
+    null
+  ],
+  [
+    "batata",
+    "Batata en cubos",
+    "Batata asada con pescado y ensalada de repollo",
+    "Batata asada con porotos y ensalada de repollo"
+  ],
+  [
+    "ensalada-mixta",
+    "Ensalada mixta simple",
+    "Ensalada mixta con huevo, lentejas y tostadas integrales",
+    "Ensalada mixta con huevo, lentejas y tostadas integrales"
+  ],
+  [
+    "mix-zanahoria",
+    "Mix de zapallitos y zanahoria",
+    "Salteado de zapallitos y zanahoria con pollo y arroz",
+    "Salteado de zapallitos y zanahoria con huevo y arroz"
+  ],
+  [
+    "arrollado-papa",
+    "Arrollado de papa",
+    "Arrollado de papa con paleta y queso, ensalada de tomate y hojas verdes",
+    null
+  ],
+  [
+    "zapallo",
+    "Zapallo en cubos",
+    "Sopa de zapallo con lentejas y tostadas",
+    "Sopa de zapallo con lentejas y tostadas"
+  ],
+  [
+    "mix-cebollas",
+    "Mix de cebollas",
+    "Tortilla de papa con mix de cebollas y ensalada de porotos",
+    "Tortilla de papa con mix de cebollas y ensalada de porotos"
+  ],
+  [
+    "morron",
+    "Mix de morrones picados",
+    "Arroz con morrones, pollo y arvejas",
+    "Arroz con morrones, garbanzos y arvejas"
+  ],
+  [
+    "mix-zapallitos",
+    "Mix de zapallitos",
+    "Revuelto de zapallitos, morrón, huevo y cebolla morada con pan integral",
+    "Revuelto de zapallitos, morrón, huevo y cebolla morada con pan integral"
+  ],
+  [
+    "cebolla",
+    "Cebolla picada",
+    "Guiso de lentejas con cebolla picada, zanahoria y arroz",
+    "Guiso de lentejas con cebolla picada, zanahoria y arroz"
+  ],
+  [
+    "frutas",
+    "Ensalada de frutas",
+    "Pollo al horno con papas y ensalada verde; ensalada de frutas como postre",
+    "Hamburguesas de lentejas con papas y ensalada verde; ensalada de frutas como postre"
+  ]
+]
