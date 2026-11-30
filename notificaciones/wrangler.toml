@@ -1,0 +1,12 @@
+name = "ver-en-mi-avisos"
+main = "worker.js"
+compatibility_date = "2026-11-09"
+compatibility_flags = ["nodejs_compat"]
+
+[triggers]
+crons = ["* 13 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ver-en-mi-tienda"
+database_id = "fddadd94-6c4b-4142-9b65-833ce068cc84"
