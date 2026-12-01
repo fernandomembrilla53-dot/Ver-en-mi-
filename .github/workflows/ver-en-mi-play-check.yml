@@ -1,0 +1,56 @@
+name: Verificar acceso Google Play
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/ver-en-mi-play-check.yml']
+permissions:
+  id-token: write
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Comprobar acceso de solo lectura (sin publicar)
+        env:
+          PROVIDER: projects/893558913355/locations/global/workloadIdentityPools/github-play/providers/github
+          SERVICE_ACCOUNT: bm-play-publisher@bm-apps-play.iam.gserviceaccount.com
+          PACKAGE: io.github.fernandomembrilla53_dot.twa
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request as u, urllib.parse as p, urllib.error as e, sys
+          def request(label,url,token=None,data=None):
+              headers={'Accept':'application/json'}
+              if token: headers['Authorization']='Bearer '+token
+              if data is not None: headers['Content-Type']='application/json'
+              try:
+                  with u.urlopen(u.Request(url,headers=headers,data=json.dumps(data).encode() if data is not None else None),timeout=25) as r:
+                      print(label+': HTTP '+str(r.status),flush=True)
+                      return json.load(r)
+              except e.HTTPError as err:
+                  print(label+': HTTP '+str(err.code),flush=True)
+                  raise SystemExit(1)
+          provider=os.environ['PROVIDER']
+          oidc=request('GitHub OIDC',os.environ['ACTIONS_ID_TOKEN_REQUEST_URL']+'&'+p.urlencode({'audience':provider}),os.environ['ACTIONS_ID_TOKEN_REQUEST_TOKEN'])['value']
+          sts=request('Google STS','https://sts.googleapis.com/v1/token',data={
+              'audience':'//iam.googleapis.com/'+provider,
+              'grantType':'urn:ietf:params:oauth:grant-type:token-exchange',
+              'requestedTokenType':'urn:ietf:params:oauth:token-type:access_token',
+              'scope':'https://www.googleapis.com/auth/cloud-platform',
+              'subjectTokenType':'urn:ietf:params:oauth:token-type:jwt',
+              'subjectToken':oidc})['access_token']
+          access=request('IAM credenciales temporales','https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/'+os.environ['SERVICE_ACCOUNT']+':generateAccessToken',sts,{
+              'scope':['https://www.googleapis.com/auth/androidpublisher','https://www.googleapis.com/auth/playdeveloperreporting'],
+              'lifetime':'600s'})['accessToken']
+          package=os.environ['PACKAGE']
+          result=request('Play Reporting','https://playdeveloperreporting.googleapis.com/v1beta1/apps:search',access)
+          found=any(a.get('name')=='apps/'+package or a.get('packageName')==package for a in result.get('apps',[]))
+          while not found and result.get('nextPageToken'):
+              result=request('Play Reporting','https://playdeveloperreporting.googleapis.com/v1beta1/apps:search?'+p.urlencode({'pageToken':result['nextPageToken']}),access)
+              found=any(a.get('name')=='apps/'+package or a.get('packageName')==package for a in result.get('apps',[]))
+          print('VER-EN-MI visible en Reporting: '+str(found))
+          if not found: sys.exit(1)
+          request('Android Publisher','https://androidpublisher.googleapis.com/androidpublisher/v3/applications/'+package+'/reviews?maxResults=1',access)
+          print('Conexion validada. No se modificaron publicaciones ni se imprimieron credenciales.')
+          PY
