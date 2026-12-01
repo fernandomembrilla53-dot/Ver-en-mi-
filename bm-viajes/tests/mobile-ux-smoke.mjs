@@ -1,4 +1,4 @@
-// Smoke visual y funcional local; no accede a Cloudflare ni crea viajes reales.
+// Prueba E2E de BM Viajes NEO: ningún viaje, autenticación ni pago real.
 import assert from "node:assert/strict";
 import {chromium} from "playwright";
 const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
@@ -9,23 +9,54 @@ try{
   const page=await ctx.newPage();
   page.on("pageerror",error=>errors.push(width+": "+error.message));
   await page.route("**/*",route=>new URL(route.request().url()).hostname!=="127.0.0.1"?route.abort():route.continue());
-  const response=await page.goto("http://127.0.0.1:8765/bm-viajes/",{waitUntil:"domcontentloaded"});
-  assert.equal(response.status(),200);
+  const res=await page.goto("http://127.0.0.1:8765/bm-viajes/",{waitUntil:"domcontentloaded"});
+  assert.equal(res.status(),200);
   await page.locator(".bm-entry-links a").first().waitFor();
   assert.equal(await page.locator(".bm-entry-links a").count(),2);
   assert.ok(await page.locator('a[href="./conductores.html"]').first().isVisible());
   await page.locator(".destination-search").click();
   assert.ok(await page.locator("#screen-trip").isVisible());
-  assert.ok(await page.getByRole("button",{name:"1. Marcar partida"}).isVisible());
+
+  // El pasajero ve primero los campos, no el mapa ni el panel de herramientas.
+  assert.ok(await page.locator("#origin").isVisible());
+  assert.ok(await page.locator("#destination").isVisible());
+  assert.equal(await page.locator("#neo-places .neo-place-chip").count(),4);
   assert.equal(await page.locator(".bm-journey-steps li").count(),3);
+  assert.equal(await page.locator("#neo-map-toggle").getAttribute("aria-expanded"),"false");
+  assert.equal(await page.locator(".bm-toolbox").isVisible(),false);
+  assert.equal(await page.locator("#screen-trip .map-panel").isVisible(),false);
+
+  // Validación visible en pantalla: no se crea una demo incompleta.
+  await page.locator("#order").click();
+  assert.match(await page.locator("#neo-form-error").innerText(),/de dónde salís/);
+  assert.equal(await page.locator("#trip-detail").isVisible(),false);
+
+  // Mapa opcional, no GPS automático.
+  await page.locator("#neo-map-toggle").click();
+  assert.equal(await page.locator("#neo-map-toggle").getAttribute("aria-expanded"),"true");
+  assert.ok(await page.getByRole("button",{name:"1. Marcar partida"}).isVisible());
+  assert.ok(await page.locator("#screen-trip .map-panel").isVisible());
+  await page.locator(".neo-map-close").click();
+  assert.equal(await page.locator("#neo-map-toggle").getAttribute("aria-expanded"),"false");
+
+  // Destinos rápidos, modalidad, confirmación y simulación del conductor.
   await page.locator("#origin").fill("Terminal de Ómnibus");
-  await page.locator("#destination").fill("Hospital Municipal");
-  assert.match(await page.locator(".bm-field-hint").innerText(),/Elegí la modalidad/);
+  await page.getByRole("button",{name:"Elegir Hospital Municipal como destino"}).click();
+  assert.equal(await page.locator("#destination").inputValue(),"Hospital Municipal");
+  assert.equal(await page.locator("#neo-form-error").isVisible(),false);
+  assert.match(await page.locator(".bm-field-hint").innerText(),/Elegí el tipo de viaje/);
   await page.locator("#order").click();
   assert.ok(await page.locator("#trip-detail").isVisible());
-  await page.locator("#reset").click();
-  await page.locator("#tab-driver").click();
+  await page.locator("#neo-try-driver").waitFor({state:"visible",timeout:3000});
+  assert.equal(await page.locator(".neo-trip-progress li").count(),3);
+  await page.locator("#neo-try-driver").click();
   assert.ok(await page.locator("#driver-panel").isVisible());
+  await page.locator("#driver-accept").click();
+  await page.locator("#driver-finish").click();
+  await page.locator("#tab-passenger").click();
+  assert.match(await page.locator("#trip-status").innerText(),/finalizado/i);
+  await page.locator("#reset").click();
+  assert.ok(await page.locator("#request-form").isVisible());
   await page.locator('button[data-open="home"]').last().click();
   assert.ok(await page.locator("#screen-home").isVisible());
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);
@@ -33,5 +64,5 @@ try{
   await ctx.close();
  }
  assert.deepEqual(errors,[],"Sin errores JavaScript en tamaños móviles");
- console.log("BM Viajes · Mobile UX OK: 360, 390 y 768 px");
+ console.log("BM Viajes · NEO UX completa OK: 360, 390 y 768 px");
 }finally{await browser.close();}

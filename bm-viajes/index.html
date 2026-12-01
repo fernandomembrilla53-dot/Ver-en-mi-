@@ -34,7 +34,7 @@
 .bm-disclaimer{padding:13px 16px;border:1px solid #f3dfaa;border-radius:12px;background:#fff8e8;color:#6b5730;font-size:12px;line-height:1.6;margin:0 0 15px}
 @media(max-width:600px){.bm-toolbox{padding:14px;border-radius:0 12px 12px 12px}.bm-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.bm-controls button{padding:10px 6px;font-size:11px}.map-panel .map-top{left:9px;right:9px;top:9px}.map-top .location{font-size:10px;padding:7px}.map-top .map-label{font-size:9px;padding:7px}}
 .bm-pilot-link{display:inline-flex;align-items:center;padding:10px 13px;background:#fff5df;color:#694912;border:1px solid #edc67b;border-radius:10px;font-size:12px;font-weight:900;text-decoration:none}.bm-pilot-link:hover{background:#ffe6af}
-</style><link rel="stylesheet" href="./uver.css?v=bm-20261111-1"><link rel="stylesheet" href="./premium.css?v=bm-20261130-2"></head><body><div class="app-shell">
+</style><link rel="stylesheet" href="./uver.css?v=bm-20261111-1"><link rel="stylesheet" href="./premium.css?v=bm-20261201-1"></head><body><div class="app-shell">
 <header class="uver-header" aria-label="BM Viajes">
   <button class="city" type="button" data-open="home" aria-label="BM Viajes, inicio"><span class="neo-mark">BM</span><span class="neo-brand-name">VIAJES<small>BY BM-APPS</small></span></button>
   <div class="neo-header-right"><span class="neo-city-label"><span class="neo-live-dot"></span> AYACUCHO</span><span class="demo-badge">DEMO</span></div>
@@ -78,7 +78,7 @@
   </div>
 </section>
 <section id="screen-trip" class="screen" hidden><div class="screen-heading"><button class="back" data-open="home" aria-label="Volver al inicio">←</button><div class="neo-trip-heading"><span class="neo-overline">ARMÁ TU RECORRIDO</span><h1>Tu próximo viaje</h1></div><span class="demo-badge">DEMO</span></div>
-<div class="tabs" role="tablist" aria-label="Elegir modo"><button id="tab-passenger" class="active" role="tab" aria-selected="true">Pasajero</button><button id="tab-driver" role="tab" aria-selected="false">Conductor</button></div>
+<div class="tabs" role="tablist" aria-label="Elegir modo"><button id="tab-passenger" class="active" role="tab" aria-controls="passenger-panel" aria-selected="true">Pasajero</button><button id="tab-driver" role="tab" aria-controls="driver-panel" aria-selected="false">Conductor</button></div>
 <div class="workspace"><div class="main"><section class="bm-toolbox" aria-label="Herramientas del mapa"><div class="bm-controls"><button id="get-gps" class="bm-gps">Usar GPS con permiso</button><button id="use-gps-origin" disabled>Usar GPS como origen</button><button id="map-pick-origin" aria-pressed="false">Marcar origen</button><button id="map-pick-dest" aria-pressed="false">Marcar destino</button></div><button id="street-route" class="cta">Calcular ruta por calles</button><p class="bm-status" id="gps-status" role="status"></p><p class="fine">Al calcular, los puntos se envían al servicio público de rutas OSRM. No se envía tu perfil.</p><details class="bm-more"><summary>Favoritos y ubicación</summary><div class="bm-extra"><button id="stop-gps">Borrar mi posición</button><button id="share-location" disabled>Compartir mi posición</button><button id="save-favorite">Guardar recorrido</button><button id="load-favorite">Cargar favorito</button><button id="share-trip">Compartir demo</button></div></details></section>      <div class="formside">
         <div id="passenger-panel">
           <div class="section-head"><h2 id="form-title">Elegí tu recorrido</h2><span class="step">VISTA PREVIA</span></div>
@@ -174,4 +174,4 @@ document.addEventListener("uver-route",calc);
 calc();render();
 })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script><script src="./enhancements.js?v=bm-20261111-1"></script><script src="./uver.js?v=bm-20261111-1"></script><script src="./premium.js?v=bm-20261130-3"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script><script src="./enhancements.js?v=bm-20261111-1"></script><script src="./uver.js?v=bm-20261111-1"></script><script src="./premium.js?v=bm-20261201-1"></script></body></html>
