@@ -1,0 +1,88 @@
+name: VER-EN-MI - Preparar AAB sin firma
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ver-en-mi-android-build.yml'
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  android:
+    name: Compilar VER-EN-MI sin clave privada
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Preparar manifiesto Android
+        run: |
+          mkdir -p "$RUNNER_TEMP/ver-en-mi-android"
+          cat > "$RUNNER_TEMP/ver-en-mi-android/twa-manifest.json" <<'JSON'
+          {
+            "packageId": "io.github.fernandomembrilla53_dot.twa",
+            "host": "fernandomembrilla53-dot.github.io",
+            "name": "VER-EN-MI",
+            "launcherName": "Ver en Mi",
+            "display": "standalone",
+            "themeColor": "#104946",
+            "themeColorDark": "#104946",
+            "navigationColor": "#f4f6f1",
+            "backgroundColor": "#f4f6f1",
+            "enableNotifications": true,
+            "startUrl": "/Ver-en-mi-/",
+            "fullScopeUrl": "https://fernandomembrilla53-dot.github.io/Ver-en-mi-/",
+            "iconUrl": "https://fernandomembrilla53-dot.github.io/Ver-en-mi-/icon-512.png",
+            "splashScreenFadeOutDuration": 300,
+            "signingKey": {"path":"signing.keystore","alias":"my-key-alias"},
+            "appVersionCode": 20261201,
+            "appVersionName": "1.1.0",
+            "appVersion": "1.1.0",
+            "generatorApp": "bubblewrap-cli",
+            "webManifestUrl": "https://fernandomembrilla53-dot.github.io/Ver-en-mi-/manifest.json",
+            "fallbackType": "customtabs",
+            "orientation": "portrait",
+            "minSdkVersion": 24,
+            "fingerprints": []
+          }
+          JSON
+      - name: Instalar Bubblewrap
+        run: npm install -g @bubblewrap/cli
+      - name: Preparar Android SDK/JDK sin preguntas interactivas
+        run: |
+          mkdir -p "$HOME/.bubblewrap"
+          node - <<'JS'
+          const fs=require("node:fs"),os=require("node:os"),path=require("node:path");
+          const config={jdkPath:process.env.JAVA_HOME,androidSdkPath:process.env.ANDROID_HOME};
+          if(!config.jdkPath||!config.androidSdkPath)throw Error("JDK/Android SDK ausente");
+          fs.writeFileSync(path.join(os.homedir(),".bubblewrap","config.json"),JSON.stringify(config));
+          console.log("Bubblewrap configurado con SDK/JDK del runner");
+          JS
+      - name: Compatibilidad de rutas de Android SDK para Bubblewrap
+        run: |
+          if [ ! -e "$ANDROID_HOME/bin" ]; then
+            SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager -print -quit)
+            if [ -z "$SDKMANAGER" ]; then echo "sdkmanager ausente en el runner"; exit 1; fi
+            ln -s "$(dirname "$SDKMANAGER")" "$ANDROID_HOME/bin"
+          fi
+          test -x "$ANDROID_HOME/bin/sdkmanager"
+      - name: Generar proyecto TWA con configuración existente
+        working-directory: ${{ runner.temp }}/ver-en-mi-android
+        run: bubblewrap update --skipVersionUpgrade
+      - name: Compilar SOLO bundle sin firma para revisión
+        working-directory: ${{ runner.temp }}/ver-en-mi-android
+        run: bubblewrap build --skipSigning
+      - name: Archivar paquete no publicable
+        uses: actions/upload-artifact@v4
+        with:
+          name: ver-en-mi-1.1.0-sin-firma
+          path: |
+            ${{ runner.temp }}/ver-en-mi-android/*.aab
+          if-no-files-found: error
+          retention-days: 7
