@@ -54,7 +54,7 @@ html,body{background:#f3f5f8;color:var(--simple-ink)}
 #screen-trip .field{margin:0 0 13px!important}#screen-trip .field>label{color:#3b4959!important;font-size:13px!important}
 #screen-trip .input-wrap{background:#f5f7f9!important;border:1px solid #cfd8e1!important;border-radius:12px!important;min-height:53px}#screen-trip .input-wrap input{color:#17202a!important;font-size:16px!important}#screen-trip .input-wrap input::placeholder{color:#697788!important}
 #screen-trip .input-wrap:focus-within{border-color:#c71f3b!important;box-shadow:0 0 0 3px #c71f3b18!important}
-#swap,.simple-text-button{min-height:44px;background:none!important;border:0!important;color:#a51a32!important;padding:6px 0!important;margin:0 0 9px!important;font-size:13px!important;font-weight:750;text-align:left}
+#simple-gps{display:block;margin-bottom:0!important}.simple-gps-feedback{font-size:12px;line-height:1.5;color:#526173;margin:0 0 10px}#swap,.simple-text-button{min-height:44px;background:none!important;border:0!important;color:#a51a32!important;padding:6px 0!important;margin:0 0 9px!important;font-size:13px!important;font-weight:750;text-align:left}
 #screen-trip .neo-map-toggle{background:#f5f7f9!important;color:#17202a!important;border:1px solid #dce2e9!important;min-height:46px!important;margin:10px 0 16px;box-shadow:none!important;padding:8px 12px!important}#screen-trip .neo-map-toggle-symbol{background:transparent!important;color:#a51a32!important;width:25px;height:25px;font-size:19px}#screen-trip .neo-map-toggle-arrow{color:#a51a32!important}
 .simple-route-summary{background:#f5f7f9;border:1px solid #dce2e9;padding:13px;border-radius:12px;margin-bottom:18px;font-weight:750;line-height:1.5;overflow-wrap:anywhere}
 #screen-trip .services{margin:0 0 13px!important}#screen-trip .svc{background:#fff!important;color:#17202a!important;border:1px solid #cfd8e1!important;min-height:85px!important;padding:12px!important;border-radius:12px!important}#screen-trip .svc.selected{border:2px solid #c71f3b!important;background:#fff1f3!important}#screen-trip .svc b{color:#17202a!important;white-space:normal}#screen-trip .svc small{color:#526173!important}.svc .emoji{display:none!important}
@@ -90,7 +90,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
           <p class="subhead" id="intro-text">Elegí tu recorrido. Los lugares, conductores y precios son ejemplos para explorar la app.</p>
           <div id="request-form"><div class="simple-stage" id="simple-locations">
             <div class="field"><label for="origin">Punto de partida</label><div class="input-wrap"><span class="pin"></span><input id="origin" list="places" placeholder="¿Desde dónde salís?" autocomplete="off" value=""></div></div>
-            <button type="button" class="swap" id="swap">⇅ Intercambiar origen y destino</button>
+            <button type="button" id="simple-gps" class="simple-text-button">Usar mi ubicación actual</button><p id="simple-gps-feedback" class="simple-gps-feedback" role="status" hidden></p><button type="button" class="swap" id="swap">⇅ Intercambiar origen y destino</button>
             <div class="field"><label for="destination">Destino</label><div class="input-wrap"><span class="pin end"></span><input id="destination" list="places" placeholder="¿Adónde querés ir?" autocomplete="off" value=""></div></div>
             <datalist id="places"><option value=""><option value="Terminal de Ómnibus"><option value="Hospital Municipal"><option value="Estación de Tren"><option value="Zona de Quintas"><option value="Barrio La Feria"><option value="Parque Municipal"></datalist>
             <button id="simple-next" class="cta" type="button">Continuar al precio</button><p id="simple-location-error" class="simple-error" role="alert" hidden></p></div><div class="simple-stage" id="simple-review" hidden><button id="simple-edit" class="simple-text-button" type="button">← Cambiar origen o destino</button><div id="simple-route-summary" class="simple-route-summary"></div><div class="field"><label>Elegí la modalidad</label><div class="services" id="services">
@@ -199,6 +199,20 @@ $("tab-driver").addEventListener("click",()=>{if(mapToggle?.getAttribute("aria-e
 $("order").addEventListener("click",()=>{if(!$("request-form").classList.contains("hidden"))return;$("form-title").textContent="Tu solicitud de prueba";});
 $("tab-passenger").addEventListener("click",()=>{if(!$("request-form").classList.contains("hidden"))$("form-title").textContent=review.hidden?"¿Dónde te buscamos?":"Revisá el precio";else $("form-title").textContent="Tu solicitud de prueba";});
 if($("request-form").classList.contains("hidden"))$("form-title").textContent="Tu solicitud de prueba";
+const gps=$("simple-gps"),gpsFeedback=$("simple-gps-feedback"),gpsStatus=$("gps-status"),gpsUse=$("use-gps-origin"),gpsRequest=$("get-gps");
+if(gps&&gpsFeedback&&gpsStatus&&gpsUse&&gpsRequest){
+ let waiting=false;
+ const watch=new MutationObserver(()=>{
+  if(!waiting)return;
+  const message=gpsStatus.textContent.trim();
+  if(message.startsWith("Solicitando"))return;
+  gpsFeedback.textContent=message;
+  waiting=false;gps.disabled=false;
+  if(message.startsWith("GPS obtenido")&&!gpsUse.disabled){gpsUse.click();gpsFeedback.textContent="Ubicación agregada como punto de partida.";}
+ });
+ watch.observe(gpsStatus,{childList:true,characterData:true,subtree:true});
+ gps.addEventListener("click",()=>{waiting=true;gps.disabled=true;gpsFeedback.hidden=false;gpsFeedback.textContent="Buscando tu ubicación…";gpsRequest.click();});
+}
 const activity=$("screen-activity");if(activity){const b=activity.querySelector("button.cta");if(b)b.textContent="Pedir un remis";}
 })();
 </script></body></html>
