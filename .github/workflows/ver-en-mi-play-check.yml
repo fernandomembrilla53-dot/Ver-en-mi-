@@ -30,9 +30,18 @@ jobs:
                       return json.load(r)
               except e.HTTPError as err:
                   print(label+': HTTP '+str(err.code),flush=True)
+                  try:
+                      details=json.load(err)
+                      code=details.get('error','')
+                      if isinstance(code,dict): code=code.get('status','')
+                      if isinstance(code,str) and code.replace('_','').isalnum() and len(code)<60: print('Codigo de error: '+code,flush=True)
+                      desc=details.get('error_description','')
+                      for hint in ('audience','attribute condition','issuer','disabled','permission','not found','invalid_grant'):
+                          if hint in desc.lower(): print('Indicio: '+hint,flush=True)
+                  except Exception: pass
                   raise SystemExit(1)
           provider=os.environ['PROVIDER']
-          oidc=request('GitHub OIDC',os.environ['ACTIONS_ID_TOKEN_REQUEST_URL']+'&'+p.urlencode({'audience':provider}),os.environ['ACTIONS_ID_TOKEN_REQUEST_TOKEN'])['value']
+          oidc=request('GitHub OIDC',os.environ['ACTIONS_ID_TOKEN_REQUEST_URL']+'&'+p.urlencode({'audience':'https://iam.googleapis.com/'+provider}),os.environ['ACTIONS_ID_TOKEN_REQUEST_TOKEN'])['value']
           sts=request('Google STS','https://sts.googleapis.com/v1/token',data={
               'audience':'//iam.googleapis.com/'+provider,
               'grantType':'urn:ietf:params:oauth:grant-type:token-exchange',
