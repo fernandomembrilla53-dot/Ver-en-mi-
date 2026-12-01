@@ -289,7 +289,7 @@ function enhanceProgress(){
    const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ver-en-mi-mis-datos-'+dateKey(today())+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
   });card.append(button);
   const erase=document.createElement('button');erase.type='button';erase.className='secondary';erase.textContent='Eliminar todos mis datos de bienestar';
-  erase.onclick=()=>{if(!confirm('Esto elimina perfil, preferencias de alimentación, hábitos, rutinas e historial de bienestar en este dispositivo. No se puede deshacer. ¿Continuar?'))return;try{for(const key of ['vf_perfil','vf_habitos','vf_rutina','vf_historial','vf_plan_personalizado','vem_nivel'])localStorage.removeItem(key);location.reload()}catch{alert('No se pudo completar la eliminación. Revisá los datos del sitio en los ajustes del navegador.')}};
+  erase.onclick=()=>{if(!confirm('Esto elimina perfil, preferencias de alimentación, hábitos, rutinas, listas semanales de compras e historial de bienestar en este dispositivo. No se puede deshacer. ¿Continuar?'))return;try{const keys=['vf_perfil','vf_habitos','vf_rutina','vf_historial','vf_plan_personalizado','vem_nivel'];for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key&&/^vem_lista_\d{4}-\d{2}-\d{2}$/.test(key))keys.push(key)}for(const key of keys)localStorage.removeItem(key);location.reload()}catch{alert('No se pudo completar la eliminación. Revisá los datos del sitio en los ajustes del navegador.')}};
   card.append(erase);
  }
  renderProgressSummary();
