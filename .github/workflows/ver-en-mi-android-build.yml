@@ -83,6 +83,6 @@ jobs:
         with:
           name: ver-en-mi-1.1.0-sin-firma
           path: |
-            ${{ runner.temp }}/ver-en-mi-android/*.aab
+            ${{ runner.temp }}/ver-en-mi-android/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: error
           retention-days: 7
