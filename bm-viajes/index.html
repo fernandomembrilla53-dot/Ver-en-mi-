@@ -34,75 +34,80 @@
 .bm-disclaimer{padding:13px 16px;border:1px solid #f3dfaa;border-radius:12px;background:#fff8e8;color:#6b5730;font-size:12px;line-height:1.6;margin:0 0 15px}
 @media(max-width:600px){.bm-toolbox{padding:14px;border-radius:0 12px 12px 12px}.bm-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.bm-controls button{padding:10px 6px;font-size:11px}.map-panel .map-top{left:9px;right:9px;top:9px}.map-top .location{font-size:10px;padding:7px}.map-top .map-label{font-size:9px;padding:7px}}
 .bm-pilot-link{display:inline-flex;align-items:center;padding:10px 13px;background:#fff5df;color:#694912;border:1px solid #edc67b;border-radius:10px;font-size:12px;font-weight:900;text-decoration:none}.bm-pilot-link:hover{background:#ffe6af}
-</style><link rel="stylesheet" href="./uver.css?v=bm-20261111-1"><link rel="stylesheet" href="./premium.css?v=bm-20261201-1"></head><body><div class="app-shell">
+</style><link rel="stylesheet" href="./uver.css?v=bm-20261111-1"><link rel="stylesheet" href="./premium.css?v=bm-20261201-1"><style id="bm-simple-v3">
+:root{color-scheme:light;--simple-ink:#17202a;--simple-muted:#566474;--simple-red:#c71f3b;--neo-red:#c71f3b;--neo-ink:#17202a;--neo-bg:#f3f5f8}
+html,body{background:#f3f5f8;color:var(--simple-ink)}
+.app-shell{max-width:760px;background:#f3f5f8;padding-bottom:92px;min-height:100dvh}
+.uver-header{height:64px;background:#fff;border-bottom:1px solid #e4e8ed;padding:0 18px;position:sticky;top:0}
+.city,.neo-brand-name{color:#17202a}.neo-brand-name small{color:#596675}.neo-mark{background:#c71f3b;color:white;box-shadow:none;width:40px;height:40px}
+.demo-badge{background:#fff0df;color:#835011;border:1px solid #e8ceac;font-size:11px;letter-spacing:0;text-transform:none;padding:6px 10px;border-radius:20px}
+#screen-home{padding:0!important}.simple-home{padding:22px 18px 12px;max-width:620px;margin:auto}.simple-intro h1{font-size:clamp(30px,7vw,42px);line-height:1.12;letter-spacing:-1.6px;margin:6px 0 9px;color:#17202a}.simple-intro p{margin:0 0 18px;color:#566474;line-height:1.5;font-size:15px}.simple-intro .simple-kicker{font-size:11px;font-weight:850;letter-spacing:1px;margin:0;color:#667483}
+.simple-start{justify-content:space-between!important;margin-bottom:16px}.simple-map{height:clamp(155px,26vh,240px);background:#e3e9e5;position:relative;border-radius:18px;overflow:hidden;border:1px solid #dbe2e5}.simple-map-canvas{position:absolute;inset:0}.simple-map-caption{position:absolute;left:10px;top:10px;background:white;color:#243041;padding:8px 11px;border-radius:9px;z-index:500;font-weight:750;font-size:12px;pointer-events:none}
+.simple-label{font-size:13px;font-weight:800;margin:22px 0 9px;color:#344254}.simple-shortcuts{display:grid;gap:7px}.simple-shortcuts button{background:#fff;border:1px solid #dce2e9;color:#1a293a;border-radius:12px;padding:12px 14px;text-align:left;font-weight:750;min-height:47px}.simple-shortcuts button:after{content:"→";float:right;color:#a12036}
+.simple-role{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;margin-top:18px;border:1px solid #dce2e9;background:white;padding:14px;border-radius:15px}.simple-role p{margin:3px 0;color:#566474;font-size:13px}.simple-role button,.simple-role a{min-height:42px;display:grid;place-items:center;border:1px solid #dce2e9;background:white;color:#17202a;border-radius:10px;font-weight:750;padding:8px 12px;font-size:13px}.simple-role a{grid-column:2;color:#a51a32}.simple-test{font-size:12px;color:#596675;line-height:1.5;margin:16px 0}
+.bottom-nav{background:#fff!important;border-top:1px solid #dce2e9!important;box-shadow:0 -4px 20px #17202a0c!important;max-width:760px}.bottom-nav button{color:#596675!important;font-size:11px!important}.bottom-nav button[aria-current=page]{color:#b51c35!important;background:#fff0f2!important}.uver-footer{color:#667483!important}
+#screen-trip,#screen-options,#screen-activity,#screen-account,#screen-detail{padding:18px 14px!important;color:#17202a}.screen-heading h1,.neo-trip-heading h1,#screen-options>h1,#screen-activity>h1,.profile-head h1,#detail-title{color:#17202a!important;font-size:27px!important;letter-spacing:-.7px}.neo-overline{display:none!important}.screen-heading .back{background:white!important;color:#17202a!important;border:1px solid #dce2e9!important}
+#screen-trip .tabs{background:#e7ebf0!important;border:0!important;box-shadow:none!important;margin:0 0 12px!important;width:100%;border-radius:12px!important;padding:4px!important}#screen-trip .tabs button{color:#536173!important;background:transparent!important;flex:1;justify-content:center;min-height:44px}#screen-trip .tabs button.active{background:white!important;color:#17202a!important;box-shadow:0 1px 5px #17202a14!important}
+#screen-trip .workspace{margin:0!important;padding:0!important}#screen-trip .main{background:none!important;box-shadow:none!important;min-height:0!important;gap:12px!important}
+#screen-trip .formside,#screen-trip .bm-toolbox{background:white!important;color:#17202a!important;border:1px solid #dce2e9!important;border-radius:18px!important;padding:18px 16px!important}
+#screen-trip .section-head h2{color:#17202a!important;font-size:23px!important}#screen-trip .section-head .step,#screen-trip .subhead,.bm-journey-steps,.bm-field-hint,#screen-trip .neo-map-hint,#screen-trip .neo-places{display:none!important}
+#screen-trip .field{margin:0 0 13px!important}#screen-trip .field>label{color:#3b4959!important;font-size:13px!important}
+#screen-trip .input-wrap{background:#f5f7f9!important;border:1px solid #cfd8e1!important;border-radius:12px!important;min-height:53px}#screen-trip .input-wrap input{color:#17202a!important;font-size:16px!important}#screen-trip .input-wrap input::placeholder{color:#697788!important}
+#screen-trip .input-wrap:focus-within{border-color:#c71f3b!important;box-shadow:0 0 0 3px #c71f3b18!important}
+#swap,.simple-text-button{min-height:44px;background:none!important;border:0!important;color:#a51a32!important;padding:6px 0!important;margin:0 0 9px!important;font-size:13px!important;font-weight:750;text-align:left}
+#screen-trip .neo-map-toggle{background:#f5f7f9!important;color:#17202a!important;border:1px solid #dce2e9!important;min-height:46px!important;margin:10px 0 16px;box-shadow:none!important;padding:8px 12px!important}#screen-trip .neo-map-toggle-symbol{background:transparent!important;color:#a51a32!important;width:25px;height:25px;font-size:19px}#screen-trip .neo-map-toggle-arrow{color:#a51a32!important}
+.simple-route-summary{background:#f5f7f9;border:1px solid #dce2e9;padding:13px;border-radius:12px;margin-bottom:18px;font-weight:750;line-height:1.5;overflow-wrap:anywhere}
+#screen-trip .services{margin:0 0 13px!important}#screen-trip .svc{background:#fff!important;color:#17202a!important;border:1px solid #cfd8e1!important;min-height:85px!important;padding:12px!important;border-radius:12px!important}#screen-trip .svc.selected{border:2px solid #c71f3b!important;background:#fff1f3!important}#screen-trip .svc b{color:#17202a!important;white-space:normal}#screen-trip .svc small{color:#526173!important}.svc .emoji{display:none!important}
+#screen-trip .farebox{background:#f3f6f9!important;border:1px solid #dce2e9!important;margin:12px 0!important}#screen-trip .farebox .split span,#screen-trip .split span{color:#526173!important}#screen-trip .farebox .split strong,#screen-trip .split strong{color:#17202a!important}#screen-trip .farebox .split.total{border-color:#dce2e9!important}#screen-trip .farebox .split.total strong{color:#b51c35!important}
+#screen-trip .method label{background:#f5f7f9!important;color:#17202a!important;border:1px solid #dce2e9!important}.simple-tariff{font-size:13px;color:#536173;margin:12px 0;line-height:1.5;cursor:pointer}
+#order,.cta,#screen-trip .neo-try-driver{background:#c71f3b!important;color:#fff!important;box-shadow:none!important;border:0!important;border-radius:12px!important;min-height:54px!important;font-size:16px!important;font-weight:800!important}#order:hover,.cta:hover{background:#a61931!important}
+#screen-trip .fine,.bm-status{color:#536173!important;font-size:12px!important}.simple-error,#screen-trip .neo-form-error{color:#a51a32!important;background:#fff0f2!important;border:1px solid #eab8c1!important;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:700}
+#screen-trip .trip-state,#screen-trip .driver-wrap,#screen-trip .driver-card,#screen-trip .metric,#screen-trip .notice,.info-card,.account-card,.account-grid button,.option-list button,.option-list a{background:#fff!important;color:#17202a!important;border:1px solid #dce2e9!important;box-shadow:none!important}#screen-trip .trip-state h3,.info-card h2,.account-card h2,.option-list b,#screen-trip .driver-metrics .metric strong{color:#17202a!important}#screen-trip .trip-state p,.driver-note,.info-card p,.account-card p,.option-list p,.lead,.profile-caption,#screen-trip .driver-metrics .metric span{color:#536173!important}#screen-trip .secondary,.secondary{background:white!important;color:#17202a!important;border:1px solid #cfd8e1!important}#screen-trip .avatar{background:#fff0f2!important;color:#a51a32!important}
+#screen-trip .neo-trip-progress li{background:#f3f5f8!important;color:#526173!important;border-color:#dce2e9!important}#screen-trip .neo-trip-progress li[data-current=true]{background:#fff0f2!important;color:#a51a32!important;border-color:#eab8c1!important}
+.bm-map-more,.bm-map-more summary,.bm-map-more .bm-controls button,.bm-main-location-actions button,.neo-map-close,.bm-more,.bm-more summary,.bm-extra button,#street-route{background:#f5f7f9!important;color:#17202a!important;border-color:#dce2e9!important}.bm-main-location-actions button[aria-pressed=true]{background:#c71f3b!important;color:white!important}
+#screen-trip .map-panel{border:1px solid #dce2e9!important}.profile-form input{background:white!important;color:#17202a!important;border-color:#cfd8e1!important}.setting,.profile-form label{color:#17202a!important}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #a51a32!important;outline-offset:3px}
+@media(min-width:720px){.simple-shortcuts{grid-template-columns:1fr 1fr 1fr}.simple-shortcuts button:after{display:none}#screen-trip.neo-map-expanded .main{display:flex!important;flex-direction:column!important}}
+@media(max-width:360px){.simple-home{padding:17px 13px}.simple-role{grid-template-columns:1fr}.simple-role a{grid-column:1}.simple-intro h1{font-size:29px}}
+</style></head><body><div class="app-shell">
 <header class="uver-header" aria-label="BM Viajes">
   <button class="city" type="button" data-open="home" aria-label="BM Viajes, inicio"><span class="neo-mark">BM</span><span class="neo-brand-name">VIAJES<small>BY BM-APPS</small></span></button>
-  <div class="neo-header-right"><span class="neo-city-label"><span class="neo-live-dot"></span> AYACUCHO</span><span class="demo-badge">DEMO</span></div>
+  <div class="neo-header-right"><span class="demo-badge">Prueba</span></div>
 </header>
 <main>
 <section id="screen-home" class="screen">
-  <div class="neo-home">
-    <div class="neo-map-stage">
-      <div id="home-map" class="neo-map-canvas" role="img" aria-label="Vista del mapa público de Ayacucho, Buenos Aires"></div>
-      <div class="neo-map-shade" aria-hidden="true"></div>
-      <div class="neo-map-grid" aria-hidden="true"></div>
-      <div class="neo-map-heading">
-        <div class="neo-eyebrow"><span class="neo-line"></span> BM MOVILIDAD · AYACUCHO</div>
-        <h1>Tu ciudad.<br>Tu tiempo.<br><em>Tu viaje.</em></h1>
-        <p>Donde estés, hacia donde quieras.</p>
-      </div>
-      <div class="neo-map-label"><span class="neo-live-dot"></span> MAPA DE AYACUCHO <span class="neo-map-label-divider">/</span> VISTA PÚBLICA</div>
-    </div>
-    <div class="neo-booking-sheet">
-      <div class="neo-grabber" aria-hidden="true"></div>
-      <div class="neo-sheet-heading"><div><span class="neo-overline">EMPEZÁ ACÁ</span><h2>¿A dónde vamos?</h2></div><span class="neo-sheet-counter">01 <span>/ 03</span></span></div>
-      <button class="destination-search" data-open="trip" type="button">
-        <span class="neo-search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 22s7-7 7-13a7 7 0 0 0-14 0c0 6 7 13 7 13Z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
-        <strong>Elegí tu destino</strong><span class="search-arrow" aria-hidden="true">→</span>
-      </button>
-      <div class="neo-service-heading"><span>TIPO DE VIAJE</span><span>TARIFAS DE PRUEBA</span></div>
-      <div class="neo-service-buttons" aria-label="Elegí una modalidad de prueba">
-        <button class="neo-service-action" data-open="trip" data-neo-kind="one_way" type="button"><span class="neo-service-symbol" aria-hidden="true">↗</span><strong>Viaje directo</strong><span>Desde $4.000</span></button>
-        <button class="neo-service-action" data-open="trip" data-neo-kind="round_trip" type="button"><span class="neo-service-symbol" aria-hidden="true">⇄</span><strong>Ida y vuelta</strong><span>Desde $6.000</span></button>
-      </div>
-      <div class="neo-demo-note"><span class="neo-note-dot"></span><p>Versión de prueba. Sin traslados ni cobros reales.</p></div>
-    </div>
-    <div class="neo-home-secondary">
-      <div class="neo-section-label"><span>CONOCÉ BM VIAJES</span><span>02 / 02</span></div>
-      <nav class="bm-entry-links" aria-label="Accesos diferenciados de BM Viajes">
-        <a href="./conductores.html" class="neo-role-card"><span class="neo-role-icon" aria-hidden="true">◈</span><span><strong>Conducí con BM</strong><small>Registro y verificación de choferes</small></span><span class="neo-role-arrow" aria-hidden="true">↗</span></a>
-        <a href="./piloto.html" class="neo-role-card neo-role-pilot"><span class="neo-role-icon" aria-hidden="true">⌁</span><span><strong>Piloto conectado</strong><small>Acceso privado · viajes deshabilitados</small></span><span class="neo-role-arrow" aria-hidden="true">↗</span></a>
-      </nav>
-      <div class="home-note"><span class="neo-shield" aria-hidden="true">✓</span><div><strong>Tu ubicación, bajo tu control</strong><p>Solo usamos tu GPS si lo autorizás. Podés explorar la demo sin registrarte.</p></div></div>
-    </div>
-  </div>
-</section>
-<section id="screen-trip" class="screen" hidden><div class="screen-heading"><button class="back" data-open="home" aria-label="Volver al inicio">←</button><div class="neo-trip-heading"><span class="neo-overline">ARMÁ TU RECORRIDO</span><h1>Tu próximo viaje</h1></div><span class="demo-badge">DEMO</span></div>
+<div class="simple-home"><div class="simple-intro"><p class="simple-kicker">AYACUCHO · BUENOS AIRES</p><h1>¿A dónde querés ir?</h1><p>Elegí tu recorrido y conocé el precio antes de pedir un remis.</p></div>
+<button class="simple-start cta" data-open="trip" type="button">Pedir un remis <span aria-hidden="true">→</span></button>
+<div class="simple-map"><div id="home-map" class="simple-map-canvas" aria-label="Mapa público de Ayacucho"></div><div class="simple-map-caption">Ayacucho</div></div>
+<p class="simple-label">Destinos frecuentes</p><div class="simple-shortcuts"><button data-open="trip" data-simple-dest="Hospital Municipal">Hospital Municipal</button><button data-open="trip" data-simple-dest="Terminal de Ómnibus">Terminal de Ómnibus</button><button data-open="trip" data-simple-dest="Parque Municipal">Parque Municipal</button></div>
+<div class="simple-role"><div><strong>¿Sos remisero?</strong><p>Entrá a tu panel o registrate.</p></div><button data-open="driver" type="button">Conductor →</button><a href="./conductores.html">Registrarme</a></div>
+<p class="simple-test">Modo de prueba: todavía no se realizan viajes ni cobros reales.</p></div></section>
+<section id="screen-trip" class="screen" hidden><div class="screen-heading"><button class="back" data-open="home" aria-label="Volver al inicio">←</button><div class="neo-trip-heading"><span class="neo-overline">PEDIR REMIS</span><h1>Tu viaje</h1></div><span class="demo-badge">DEMO</span></div>
 <div class="tabs" role="tablist" aria-label="Elegir modo"><button id="tab-passenger" class="active" role="tab" aria-controls="passenger-panel" aria-selected="true">Pasajero</button><button id="tab-driver" role="tab" aria-controls="driver-panel" aria-selected="false">Conductor</button></div>
 <div class="workspace"><div class="main"><section class="bm-toolbox" aria-label="Herramientas del mapa"><div class="bm-controls"><button id="get-gps" class="bm-gps">Usar GPS con permiso</button><button id="use-gps-origin" disabled>Usar GPS como origen</button><button id="map-pick-origin" aria-pressed="false">Marcar origen</button><button id="map-pick-dest" aria-pressed="false">Marcar destino</button></div><button id="street-route" class="cta">Calcular ruta por calles</button><p class="bm-status" id="gps-status" role="status"></p><p class="fine">Al calcular, los puntos se envían al servicio público de rutas OSRM. No se envía tu perfil.</p><details class="bm-more"><summary>Favoritos y ubicación</summary><div class="bm-extra"><button id="stop-gps">Borrar mi posición</button><button id="share-location" disabled>Compartir mi posición</button><button id="save-favorite">Guardar recorrido</button><button id="load-favorite">Cargar favorito</button><button id="share-trip">Compartir demo</button></div></details></section>      <div class="formside">
         <div id="passenger-panel">
           <div class="section-head"><h2 id="form-title">Elegí tu recorrido</h2><span class="step">VISTA PREVIA</span></div>
           <p class="subhead" id="intro-text">Elegí tu recorrido. Los lugares, conductores y precios son ejemplos para explorar la app.</p>
-          <div id="request-form">
+          <div id="request-form"><div class="simple-stage" id="simple-locations">
             <div class="field"><label for="origin">Punto de partida</label><div class="input-wrap"><span class="pin"></span><input id="origin" list="places" placeholder="¿Desde dónde salís?" autocomplete="off" value=""></div></div>
             <button type="button" class="swap" id="swap">⇅ Intercambiar origen y destino</button>
             <div class="field"><label for="destination">Destino</label><div class="input-wrap"><span class="pin end"></span><input id="destination" list="places" placeholder="¿Adónde querés ir?" autocomplete="off" value=""></div></div>
             <datalist id="places"><option value=""><option value="Terminal de Ómnibus"><option value="Hospital Municipal"><option value="Estación de Tren"><option value="Zona de Quintas"><option value="Barrio La Feria"><option value="Parque Municipal"></datalist>
-            <div class="field"><label>Elegí la modalidad</label><div class="services" id="services">
+            <button id="simple-next" class="cta" type="button">Continuar al precio</button><p id="simple-location-error" class="simple-error" role="alert" hidden></p></div><div class="simple-stage" id="simple-review" hidden><button id="simple-edit" class="simple-text-button" type="button">← Cambiar origen o destino</button><div id="simple-route-summary" class="simple-route-summary"></div><div class="field"><label>Elegí la modalidad</label><div class="services" id="services">
               <button class="svc selected" data-type="one_way" type="button" aria-pressed="true"><span class="emoji">🚗</span><b>Viaje directo</b><small>$4.000 (diurno)</small></button>
               <button class="svc" data-type="round_trip" type="button" aria-pressed="false"><span class="emoji">🚙</span><b>Ida y vuelta</b><small>Desde $6.000</small></button>
             </div></div>
             <div class="farebox">
               <div class="split"><span id="distance-label">Distancia ilustrativa</span><strong id="km">3,2 km</strong></div>
               <div class="split"><span id="time-label">Tiempo ilustrativo</span><strong id="eta">8 min</strong></div>
-              <div class="split total"><span>Tarifa base del piloto (diurna)</span><strong id="price">$ 4.000</strong></div>
+              <div class="split total"><span>Precio de prueba (diurno)</span><strong id="price">$ 4.000</strong></div>
             </div>
             <div class="field"><label>Método de pago</label><div class="method">
               <label><input type="radio" name="payment" value="Efectivo" checked>Efectivo</label>
               <label><input type="radio" name="payment" value="Mercado Pago (simulado)">Mercado Pago*</label>
             </div></div>
-            <button id="order" type="button" class="cta">Simular pedido de viaje →</button>
-            <p class="fine">Directo diurno: $4.000. Ida y vuelta diurna: $6.000, incluye 5 minutos de espera; después $250 por minuto iniciado. Directo nocturno: $4.500. Ida y vuelta nocturna sin tarifa definida. No se realizan cobros ni se contacta a conductores.</p>
+            <button id="order" type="button" class="cta">Confirmar viaje de prueba</button>
+            <details class="simple-tariff"><summary>Ver condiciones de la tarifa de prueba</summary><p class="fine">Directo diurno: $4.000. Ida y vuelta diurna: $6.000, incluye 5 minutos de espera; después $250 por minuto iniciado. Directo nocturno: $4.500. Ida y vuelta nocturna sin tarifa definida. No se realizan cobros ni se contacta a conductores.</p></details></div>
           </div>
           <div id="trip-detail" class="hidden" aria-live="polite">
             <div class="trip-state">
@@ -144,7 +149,7 @@
 <section id="screen-activity" class="screen" hidden><h1>Actividad</h1><p class="lead">Tu última simulación en este dispositivo.</p><div id="activity-content"></div><button class="cta" data-open="trip">Explorar un recorrido</button></section>
 <section id="screen-account" class="screen" hidden><div class="profile-head"><div><h1 id="profile-title">Tu cuenta</h1><span class="profile-caption">Perfil local de demostración</span></div><span class="profile-avatar" data-icon="user"></span></div><div class="account-grid"><button data-open="help"><span data-icon="help"></span>Ayuda</button><button data-open="safety"><span data-icon="shield"></span>Seguridad</button></div><button class="account-card" data-open="safety"><div><h2>Tu tranquilidad<br>va primero</h2><p>Conocé los controles de privacidad</p></div><span data-icon="shield"></span></button><div class="option-list"><button data-open="profile"><span data-icon="user"></span><div><b>Editar perfil</b><p>Nombre guardado sólo en este dispositivo</p></div><span>›</span></button><button data-open="settings"><span data-icon="settings"></span><div><b>Configuración</b><p>Apariencia, instalación y datos locales</p></div><span>›</span></button><button data-open="driver"><span data-icon="wheel"></span><div><b>Conducí con BM Viajes</b><p>Conocé el panel de demostración</p></div><span>›</span></button><a href="./conductores.html"><span data-icon="user"></span><div><b>Registro de conductores</b><p>Inscripción segura y revisión de documentación</p></div><span>›</span></a><a href="./finanzas.html"><span data-icon="receipt"></span><div><b>Administración de BM Viajes</b><p>Privado: cuentas, historial y deudas de choferes</p></div><span>›</span></a><a href="./piloto.html"><span data-icon="link"></span><div><b>Acceso al piloto conectado</b><p>Requiere servidor configurado</p></div><span>›</span></a></div></section>
 <section id="screen-detail" class="screen" hidden><div class="screen-heading"><button class="back" data-open="account" aria-label="Volver a cuenta">←</button><h1 id="detail-title"></h1></div><div id="detail-content"></div></section>
-</main><nav class="bottom-nav" aria-label="Navegación principal"><button data-open="home" aria-current="page"><span data-icon="home"></span>Inicio</button><button data-open="options"><span data-icon="grid"></span>Opciones</button><button data-open="activity"><span data-icon="receipt"></span>Actividad</button><button data-open="account"><span data-icon="user"></span>Cuenta</button></nav><footer class="uver-footer">BM Viajes · BM-Apps · <a href="./privacidad.html">Privacidad</a> <span id="connection-status"></span></footer></div><div class="toast" id="toast" role="status" aria-live="polite"></div><script>
+</main><nav class="bottom-nav" aria-label="Navegación principal"><button data-open="home" aria-current="page"><span data-icon="home"></span>Inicio</button><button data-open="driver"><span data-icon="wheel"></span>Conductor</button><button data-open="activity"><span data-icon="receipt"></span>Actividad</button><button data-open="account"><span data-icon="user"></span>Cuenta</button></nav><footer class="uver-footer">BM Viajes · BM-Apps · <a href="./privacidad.html">Privacidad</a> <span id="connection-status"></span></footer></div><div class="toast" id="toast" role="status" aria-live="polite"></div><script>
 (function(){
 "use strict";
 var types={one_way:{label:"Viaje directo",base:4000},round_trip:{label:"Ida y vuelta",base:6000}};
@@ -174,4 +179,26 @@ document.addEventListener("uver-route",calc);
 calc();render();
 })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script><script src="./enhancements.js?v=bm-20261111-1"></script><script src="./uver.js?v=bm-20261111-1"></script><script src="./premium.js?v=bm-20261201-1"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script><script src="./enhancements.js?v=bm-20261111-1"></script><script src="./uver.js?v=bm-20261111-1"></script><script src="./premium.js?v=bm-20261201-1"></script><script id="bm-simple-flow">
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id),from=$("origin"),to=$("destination"),locations=$("simple-locations"),review=$("simple-review"),error=$("simple-location-error"),next=$("simple-next"),edit=$("simple-edit");
+if(!from||!to||!locations||!review||!error||!next||!edit)return;
+function step(n){locations.hidden=n===2;review.hidden=n!==2;$("form-title").textContent=n===2?"Revisá el precio":"¿Dónde te buscamos?";if(n===2){$("simple-route-summary").textContent=from.value.trim()+" → "+to.value.trim();const toggle=$("neo-map-toggle");if(toggle?.getAttribute("aria-expanded")==="true")toggle.click();}error.hidden=true;window.scrollTo({top:0,behavior:"auto"});}
+function warn(msg,field){error.textContent=msg;error.hidden=false;field.focus();}
+next.addEventListener("click",()=>{const a=from.value.trim(),b=to.value.trim();if(!a)return warn("Escribí el lugar de partida.",from);if(!b)return warn("Escribí tu destino.",to);if(a.toLocaleLowerCase("es-AR")===b.toLocaleLowerCase("es-AR"))return warn("Elegí dos lugares diferentes.",to);step(2);});
+edit.addEventListener("click",()=>step(1));
+[from,to].forEach(el=>el.addEventListener("input",()=>{error.hidden=true;}));
+$("reset")?.addEventListener("click",()=>step(1));
+$("tab-passenger").textContent="Pasajero";$("tab-driver").textContent="Remisero";
+$("form-title").textContent="¿Dónde te buscamos?";
+const mapToggle=$("neo-map-toggle");
+if(mapToggle){const label=mapToggle.querySelector(".neo-map-toggle-label");if(label)label.textContent="Elegir en el mapa o usar GPS";}
+document.querySelectorAll("[data-simple-dest]").forEach(btn=>btn.addEventListener("click",()=>{to.value=btn.dataset.simpleDest;to.dispatchEvent(new Event("input",{bubbles:true}));step(1);}));
+$("tab-driver").addEventListener("click",()=>{if(mapToggle?.getAttribute("aria-expanded")==="true")mapToggle.click();});
+$("order").addEventListener("click",()=>{if(!$("request-form").classList.contains("hidden"))return;$("form-title").textContent="Tu solicitud de prueba";});
+$("tab-passenger").addEventListener("click",()=>{if(!$("request-form").classList.contains("hidden"))$("form-title").textContent=review.hidden?"¿Dónde te buscamos?":"Revisá el precio";else $("form-title").textContent="Tu solicitud de prueba";});
+if($("request-form").classList.contains("hidden"))$("form-title").textContent="Tu solicitud de prueba";
+const activity=$("screen-activity");if(activity){const b=activity.querySelector("button.cta");if(b)b.textContent="Pedir un remis";}
+})();
+</script></body></html>
