@@ -1,0 +1,112 @@
+name: VER-EN-MI - Publicar 1.1.0 en Alfa
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ver-en-mi-alpha-1-1-0.yml'
+permissions:
+  actions: read
+  id-token: write
+concurrency:
+  group: ver-en-mi-alpha-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46634045958
+          name: ver-en-mi-1.1.0-sin-firma
+          path: bundle
+      - name: Reconstruir AAB con firma publica verificada localmente
+        run: |
+          python3 - <<'PY'
+          import zipfile,hashlib,base64
+          src='bundle/app-release.aab'
+          assert hashlib.sha256(open(src,'rb').read()).hexdigest()=='300b9d5b2aff4efd3f59279646affff5b350f794a54aed6623100c7d3e2d6866'
+          def digest(b):return base64.b64encode(hashlib.sha256(b).digest())
+          def line(key,value):
+              b=key.encode()+b': '+value
+              return b[:70]+b'\r\n'+b''.join(b' '+b[i:i+69]+b'\r\n' for i in range(70,len(b),69))
+          def excluded(n):
+              return n.upper()=='META-INF/MANIFEST.MF' or (n.upper().startswith('META-INF/') and n.upper().endswith(('.SF','.RSA','.DSA','.EC')) and n.count('/')==1)
+          with zipfile.ZipFile(src) as z:
+              files=sorted(n for n in z.namelist() if not n.endswith('/') and not excluded(n))
+              head=b'Manifest-Version: 1.0\r\nCreated-By: BM-Apps\r\n\r\n'
+              sections=[(n,line('Name',n.encode())+line('SHA-256-Digest',digest(z.read(n)))+b'\r\n') for n in files]
+              mf=head+b''.join(s for n,s in sections)
+              sf=b'Signature-Version: 1.0\r\nCreated-By: BM-Apps\r\n'+line('SHA-256-Digest-Manifest',digest(mf))+line('SHA-256-Digest-Manifest-Main-Attributes',digest(head))+b'\r\n'+b''.join(line('Name',n.encode())+line('SHA-256-Digest',digest(s))+b'\r\n' for n,s in sections)
+              assert hashlib.sha256(sf).hexdigest()=='7a71b68d30c71e71f18814559acd19d58484c72013c8b5a249b93d17b807f616'
+              signature=base64.b64decode('MIIFDQYJKoZIhvcNAQcCoIIE/jCCBPoCAQExDTALBglghkgBZQMEAgEwCwYJKoZIhvcNAQcBoIIDTDCCA0gwggIwoAMCAQICCQDqavxO0atc6jANBgkqhkiG9w0BAQsFADBRMQswCQYDVQQGEwJVUzESMBAGA1UEChMJdmVyLWVuLW1pMRQwEgYDVQQLEwtFbmdpbmVlcmluZzEYMBYGA1UEAxMPdmVyLWVuLW1pIEFkbWluMCAXDTI2MTAxMDEwNDYzN1oYDzIwODEwNzEzMTA0NjM3WjBRMQswCQYDVQQGEwJVUzESMBAGA1UEChMJdmVyLWVuLW1pMRQwEgYDVQQLEwtFbmdpbmVlcmluZzEYMBYGA1UEAxMPdmVyLWVuLW1pIEFkbWluMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuxeWIM9K2sQ0djlAu7vlf6oCChbNh73VfYrOAAI7fz8FOb6tYGwYeTpn1OrqwYP2RFV9kJVwyY2zPAyY4JXah2sDaSEbQK39b9n3oiKZwOZ6KJib+WTGTdiHlIooygrDAVxLWI1VNudgjmU8+k5KCyWv5xOmsgatKNpCfeS34dMZnTdITl78hjFmqoMr85Y8mtmha8mn/gUpMKQhz2ZzhG9Nogg3+GF/V7UcE3V86z6patO/UrpdvJ5hdGeBMxBE3dzfmFmeuGUjH0S3Ccliy/lYKcLSNAuwV67zmXr2ESCCA5L3+//vuTcbGu1DOpysiaDEfQegS1MtTXvFO8bnkwIDAQABoyEwHzAdBgNVHQ4EFgQUoEH70VGkWt/X0HcuqUkkYWJ2At8wDQYJKoZIhvcNAQELBQADggEBAKC/v/4lK/qe86BCNrheT4eZ/gA1nWgD6VYzACUdsYP6ZVI3t1Mx7Q8bTFxweWPMSUXYfpEp4GOWEprvrG664ygCXZ1P8YRKQYrJKoi46v2a+rgLv23slXd1nE2CWZAzyB0ruFqzv5Ds8faNpxsaAsq01ZceD45Lfh1G/NDRzMtZu8kQ0z36gQdBUtYUhHfw0f3n/BMcesDaxdD4or8V+yUFbiTozwvMuA79djjfMVx1ZTjurfGdybZOR4lu0gmxAI7sfvRQX7a/cPbXIMXVKm67yNWHxpKLQbByEvY8lzZ4tswlqoa2mMr6DznmxvZL534sZWWVdIb9zXye8hNcIXoxggGHMIIBgwIBATBeMFExCzAJBgNVBAYTAlVTMRIwEAYDVQQKEwl2ZXItZW4tbWkxFDASBgNVBAsTC0VuZ2luZWVyaW5nMRgwFgYDVQQDEw92ZXItZW4tbWkgQWRtaW4CCQDqavxO0atc6jALBglghkgBZQMEAgEwDQYJKoZIhvcNAQEBBQAEggEANgcafwvLybjYUwiOsnax/pOv/ZXBPsXWi2z2qEK06CCLNsOzjlwet/m1Z0QG5c1ELxPtaNXoTpFc0YDk6fasdqiCSKg9JX5bBdrH5ispDCg0fO8Gm0SmglunqRgKz2yzAi0w0xrwebg+oyP+lSW0gs/bw6V62cMxFUi1fgepxwLc8gw4ZtZMilx7fmmeS782c2WtfFjdb753LO4OPPZuzMuZnZaQH4VQgLrIMce1O4Vd+pvZuA7kVI3asvC3tqoP2D1A3IxlFicTsXs+ri2D3Tq509z3XaXTnPDaF6PoMKxzsrGzDXW49mtqJQE1bcuy8x7NtMssPnhxyfWnvmoqMQ==')
+              with zipfile.ZipFile('signed.aab','w') as out:
+                  for name,data in [('META-INF/MANIFEST.MF',mf),('META-INF/MY-KEY-A.SF',sf),('META-INF/MY-KEY-A.RSA',signature)]:out.writestr(name,data,compress_type=zipfile.ZIP_DEFLATED)
+                  for info in z.infolist():
+                      if not excluded(info.filename):out.writestr(info,z.read(info))
+          PY
+          jarsigner -verify signed.aab | tee signature-check.txt
+          grep -F 'jar verified.' signature-check.txt
+          keytool -printcert -jarfile signed.aab | grep -F '23:67:3D:B9:0E:BA:A3:6F:03:10:17:7F:B0:59:3D:DB:F3:C5:5A:9F:07:E1:A5:D5:36:D9:4B:CB:DE:08:B3:90'
+      - name: Validar y publicar exclusivamente Alfa
+        env:
+          PROVIDER: projects/893558913355/locations/global/workloadIdentityPools/github-play/providers/github
+          SERVICE_ACCOUNT: bm-play-publisher@bm-apps-play.iam.gserviceaccount.com
+          PACKAGE: io.github.fernandomembrilla53_dot.twa
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request as u,urllib.parse as p,urllib.error as e
+          def req(label,url,token=None,data=None,method=None,media=False):
+              headers={'Accept':'application/json'}
+              if token:headers['Authorization']='Bearer '+token
+              if data is not None:
+                  headers['Content-Type']='application/octet-stream' if media else 'application/json'
+              try:
+                  with u.urlopen(u.Request(url,headers=headers,data=(data if media else json.dumps(data).encode()) if data is not None else None,method=method),timeout=120) as r:
+                      print(label+': HTTP '+str(r.status),flush=True)
+                      raw=r.read()
+                      return json.loads(raw) if raw else {}
+              except e.HTTPError as err:
+                  print(label+': HTTP '+str(err.code),flush=True)
+                  try:
+                      obj=json.loads(err.read())
+                      msg=obj.get('error',{})
+                      if isinstance(msg,dict):
+                          print('Google: '+str(msg.get('message',''))[:600],flush=True)
+                  except Exception:pass
+                  raise RuntimeError(label+' fallo') from None
+          provider=os.environ['PROVIDER']
+          oidc=req('OIDC',os.environ['ACTIONS_ID_TOKEN_REQUEST_URL']+'&'+p.urlencode({'audience':'https://iam.googleapis.com/'+provider}),os.environ['ACTIONS_ID_TOKEN_REQUEST_TOKEN'])['value']
+          sts=req('STS','https://sts.googleapis.com/v1/token',data={'audience':'//iam.googleapis.com/'+provider,'grantType':'urn:ietf:params:oauth:grant-type:token-exchange','requestedTokenType':'urn:ietf:params:oauth:token-type:access_token','scope':'https://www.googleapis.com/auth/cloud-platform','subjectTokenType':'urn:ietf:params:oauth:token-type:jwt','subjectToken':oidc})['access_token']
+          access=req('IAM','https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/'+os.environ['SERVICE_ACCOUNT']+':generateAccessToken',sts,{'scope':['https://www.googleapis.com/auth/androidpublisher'],'lifetime':'600s'})['accessToken']
+          package=os.environ['PACKAGE']
+          base='https://androidpublisher.googleapis.com/androidpublisher/v3/applications/'+package
+          active=req('Versiones Alfa',base+'/tracks/alpha/releases',access)
+          if any(int(a.get('versionCode',0))==20261201 for r in active.get('releases',[]) for a in r.get('activeArtifacts',[])):
+              print('Version ya registrada en Alfa; sin cambios.')
+              raise SystemExit(0)
+          edit=req('Crear edicion',base+'/edits',access,{})['id']
+          url=base+'/edits/'+edit
+          committed=False
+          try:
+              track=req('Consultar Alfa',url+'/tracks/alpha',access)
+              releases=track.get('releases',[])
+              if not releases or any(r.get('status')!='completed' or any(int(v)!=1 for v in r.get('versionCodes',[])) for r in releases):
+                  raise RuntimeError('Alfa cambio o tiene una edicion pendiente; no se modifica.')
+              up='https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications/'+package+'/edits/'+edit+'/bundles?uploadType=media'
+              bundle=req('Subir AAB',up,access,open('signed.aab','rb').read(),media=True)
+              assert int(bundle['versionCode'])==20261201
+              payload={'track':'alpha','releases':[{'name':'1.1.0','versionCodes':['20261201'],'status':'completed','releaseNotes':[{'language':'es-419','text':'Nueva experiencia visual, comidas y rutinas diarias, seguimiento de hábitos y mejoras de estabilidad.'}]}]}
+              req('Actualizar solamente Alfa',url+'/tracks/alpha',access,payload,method='PUT')
+              req('Validar edicion',url+':validate',access,{})
+              req('Confirmar edicion',url+':commit',access,{})
+              committed=True
+              print('Version 1.1.0 enviada al canal Alfa; puede quedar en revision de Google.')
+          finally:
+              if not committed:
+                  try:req('Descartar edicion sin publicar',url,access,method='DELETE')
+                  except Exception:pass
+          PY
