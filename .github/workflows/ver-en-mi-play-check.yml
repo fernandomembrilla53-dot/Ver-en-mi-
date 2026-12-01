@@ -63,13 +63,16 @@ jobs:
           request('Android Publisher','https://androidpublisher.googleapis.com/androidpublisher/v3/applications/'+package+'/reviews?maxResults=1',access)
           base='https://androidpublisher.googleapis.com/androidpublisher/v3/applications/'+package
           releases=request('Consultar pista alfa',base+'/tracks/alpha/releases',access).get('releases',[])
+          target=20261201
           versions=sorted({int(a['versionCode']) for r in releases for a in r.get('activeArtifacts',[])})
           print('Codigos de version activos en alfa: '+','.join(map(str,versions)),flush=True)
-          if versions:
-              apks=request('Certificado de firma Play',base+'/generatedApks/'+str(versions[-1]),access)
-              for group in apks.get('generatedApks',[]):
-                  cert=group.get('certificateSha256Hash','')
-                  if len(cert.replace(':',''))==64 and all(c in '0123456789abcdefABCDEF:' for c in cert):
-                      print('Huella publica de firma Android: '+cert.upper(),flush=True)
+          print('Nueva version 1.1.0 activa en alfa: '+str(target in versions),flush=True)
+          for r in releases:
+              if any(int(a.get('versionCode',0))==target for a in r.get('activeArtifacts',[])):
+                  for k in ('status','releaseStatus','state'):
+                      value=r.get(k)
+                      if isinstance(value,str) and len(value)<60 and value.replace('_','').replace('-','').isalnum():
+                          print(k+': '+value,flush=True)
+          print('La disponibilidad efectiva en un dispositivo no se comprueba con esta API.',flush=True)
           print('Conexion validada. No se modificaron publicaciones ni se imprimieron credenciales.')
           PY
