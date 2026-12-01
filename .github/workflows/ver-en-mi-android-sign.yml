@@ -1,0 +1,62 @@
+name: VER-EN-MI - Firmar AAB
+on:
+  workflow_dispatch:
+    inputs:
+      build_run_id:
+        description: ID de la compilacion Android aprobada
+        required: true
+        default: '46633567421'
+        type: string
+permissions:
+  actions: read
+jobs:
+  sign:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Validar origen de la compilacion
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_RUN_ID: ${{ inputs.build_run_id }}
+        run: |
+          [[ "$BUILD_RUN_ID" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BUILD_RUN_ID" |
+            jq -e '.head_branch=="main" and .conclusion=="success" and (.path|split("@")[0])==".github/workflows/ver-en-mi-android-build.yml"' >/dev/null
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.build_run_id }}
+          name: ver-en-mi-1.1.0-sin-firma
+          path: ${{ runner.temp }}/bundle
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Firmar con la clave de subida original
+        env:
+          VEM_KEYSTORE_B64: ${{ secrets.VEM_KEYSTORE_B64 }}
+          VEM_STORE_PASSWORD: ${{ secrets.VEM_STORE_PASSWORD }}
+          VEM_KEY_PASSWORD: ${{ secrets.VEM_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$VEM_KEYSTORE_B64" || -z "$VEM_STORE_PASSWORD" ]]; then
+            echo "::error::Falta configurar la clave de subida original en GitHub Secrets."
+            exit 1
+          fi
+          export VEM_KEY_PASSWORD="${VEM_KEY_PASSWORD:-$VEM_STORE_PASSWORD}"
+          KEYFILE="$RUNNER_TEMP/vem-original.keystore"
+          trap 'rm -f "$KEYFILE"' EXIT
+          umask 077
+          printf '%s' "$VEM_KEYSTORE_B64" | base64 --decode > "$KEYFILE"
+          mapfile -t bundles < <(find "$RUNNER_TEMP/bundle" -type f -name '*.aab')
+          [[ "${#bundles[@]}" == 1 ]]
+          mkdir -p "$RUNNER_TEMP/vem-signed"
+          jarsigner -keystore "$KEYFILE" -storepass:env VEM_STORE_PASSWORD -keypass:env VEM_KEY_PASSWORD -signedjar "$RUNNER_TEMP/vem-signed/VER-EN-MI-1.1.0.aab" "${bundles[0]}" my-key-alias
+          jarsigner -verify "$RUNNER_TEMP/vem-signed/VER-EN-MI-1.1.0.aab"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ver-en-mi-1.1.0-firmado
+          path: ${{ runner.temp }}/vem-signed/*.aab
+          if-no-files-found: error
+          retention-days: 7
