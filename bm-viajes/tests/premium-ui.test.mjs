@@ -5,10 +5,16 @@ const read=path=>readFileSync(new URL("../"+path,import.meta.url),"utf8");
 
 test("BM Viajes: interfaz premium conectada sin reemplazar lógica de demo",()=>{
  const html=read("index.html"),style=read("premium.css"),script=read("premium.js");
- assert.match(html,/premium\.css\?v=bm-20261130-2/);
- assert.match(html,/premium\.js\?v=bm-20261130-3/);
+ assert.match(html,/premium\.css\?v=bm-20261201-1/);
+ assert.match(html,/premium\.js\?v=bm-20261201-1/);
  for(const key of ['id="origin"','id="destination"','id="map-pick-origin"','id="map-pick-dest"','id="get-gps"','id="use-gps-origin"','id="street-route"','id="order"','id="tab-driver"'])assert.ok(html.includes(key),key);
  assert.match(script,/bm-journey-steps/);
+ for(const token of ["neo-places","neo-map-toggle","neo-form-error","neo-trip-progress","neo-try-driver"])assert.ok(script.includes(token),token);
+ assert.match(style,/neo-map-expanded/);
+ assert.match(style,/neo-place-chip/);
+ assert.match(style,/neo-map-tools-header/);
+ assert.match(style,/neo-trip-progress/);
+ assert.match(style,/neo-form-error/);
  assert.match(html,/class="bm-entry-links"/);
  assert.match(html,/id="home-map"/);
  assert.match(html,/neo-map-stage/);
