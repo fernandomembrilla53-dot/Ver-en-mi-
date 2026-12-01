@@ -241,3 +241,60 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
   #screen-trip .formside{grid-column:2;grid-row:2}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* BM Viajes NEO 2.1 — viaje primero, herramientas solo cuando se necesitan */
+#screen-trip .main{display:flex;flex-direction:column;gap:14px;align-items:stretch}
+#screen-trip .formside{order:0;width:100%}
+#screen-trip .bm-toolbox{order:1;width:100%}
+#screen-trip .map-panel{order:2;width:100%}
+#screen-trip:not(.neo-map-expanded) .bm-toolbox,
+#screen-trip:not(.neo-map-expanded) .map-panel{display:none!important}
+#screen-trip .formside{scroll-margin-top:85px}
+#screen-trip .bm-toolbox{scroll-margin-top:20px}
+#screen-trip .map-panel{scroll-margin-top:25px}
+#screen-trip .neo-places{margin:-5px 0 19px;padding:0}
+#screen-trip .neo-places-label{display:block;margin-bottom:11px;color:#aeb0bc;font-size:10px;font-weight:900;letter-spacing:1.55px}
+#screen-trip .neo-places-grid{display:flex;flex-wrap:wrap;gap:8px}
+#screen-trip .neo-place-chip{border:1px solid #50505b;background:#2c2d36;color:#e6e7ee;padding:10px 13px;min-height:44px;border-radius:100px;font-size:13px;font-weight:750;line-height:1.2;box-shadow:inset 0 1px #ffffff0b;transition:border-color .16s,background .16s}
+#screen-trip .neo-place-chip:hover,#screen-trip .neo-place-chip:focus-visible{background:#422330;border-color:#fc526d;color:#fff}
+#screen-trip .neo-map-toggle{width:100%;display:flex;align-items:center;gap:12px;min-height:60px;padding:12px 15px;border:1px solid #5d3b47;border-radius:15px;background:linear-gradient(110deg,#2b202b,#23232d);color:#fff;font-size:14px;font-weight:850;text-align:left;box-shadow:inset 0 1px #ffffff0e}
+#screen-trip .neo-map-toggle[aria-expanded=true]{border-color:#f0536d;background:#432330}
+#screen-trip .neo-map-toggle-symbol{width:33px;height:33px;display:grid;place-items:center;flex:none;font-size:24px;color:#ff6580;background:#fa3c5a21;border-radius:10px}
+#screen-trip .neo-map-toggle-label{flex:1;line-height:1.35}
+#screen-trip .neo-map-toggle-arrow{font-size:19px;color:#ff6981}
+#screen-trip .neo-map-hint{font-size:12px;line-height:1.6;color:#a5a8b5;margin:9px 2px 19px}
+#screen-trip .neo-map-tools-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}
+#screen-trip .neo-map-tools-header h2{margin:0;font-size:20px;letter-spacing:-.5px}
+#screen-trip .neo-map-close{border:1px solid #53525c;background:#33313b;border-radius:10px;color:#f8f3f6;padding:9px 11px;font-size:12px;line-height:1.3;font-weight:800;min-height:44px}
+#screen-trip .neo-map-close:focus-visible,#screen-trip .neo-map-close:hover{border-color:#f35b75;background:#452633}
+#screen-trip .neo-form-error{color:#ffd8df;background:#4a1d2c;border:1px solid #da4762;border-radius:12px;padding:13px 15px;margin:10px 0;font-weight:750;line-height:1.5;font-size:14px}
+#screen-trip .neo-form-error[hidden]{display:none!important}
+#screen-trip input[aria-invalid=true]{outline:2px solid #ff5e77!important;outline-offset:1px!important}
+#screen-trip .neo-trip-progress{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;list-style:none;padding:0;margin:0 0 13px}
+#screen-trip .neo-trip-progress li{display:flex;align-items:center;gap:6px;padding:10px 7px;background:#22242c;border:1px solid #373944;border-radius:11px;color:#b4b5c3;font-size:12px;font-weight:800;line-height:1.35}
+#screen-trip .neo-trip-progress li:before{content:"";display:block;flex:none;width:8px;height:8px;border-radius:50%;background:#757685}
+#screen-trip .neo-trip-progress li[data-complete=true]{background:#20382f;border-color:#3b6a53;color:#bcf0d8}
+#screen-trip .neo-trip-progress li[data-complete=true]:before{background:#5add9c}
+#screen-trip .neo-trip-progress li[data-current=true]{background:#3d2230;border-color:#ce3e5c;color:#fff}
+#screen-trip .neo-trip-progress li[data-current=true]:before{background:#ff5574;box-shadow:0 0 0 3px #ff557430}
+#screen-trip .neo-trip-progress[hidden]{display:none!important}
+#screen-trip .neo-try-driver{width:100%;padding:13px 15px;min-height:53px;margin-bottom:15px;border:1px solid #ff5f79;border-radius:12px;background:linear-gradient(110deg,#e62649,#fa3a59);box-shadow:0 7px 20px #ea22463a;font-size:14px;font-weight:900;color:#fff}
+#screen-trip .neo-try-driver[hidden]{display:none!important}
+@media(min-width:720px){
+ #screen-trip .main{display:flex}
+ #screen-trip .formside{grid-column:auto;grid-row:auto}
+ #screen-trip .bm-toolbox{grid-column:auto;grid-row:auto}
+ #screen-trip .map-panel{grid-column:auto;grid-row:auto}
+ #screen-trip.neo-map-expanded .main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:14px;align-items:start}
+ #screen-trip.neo-map-expanded .formside{grid-column:1;grid-row:1/span 2}
+ #screen-trip.neo-map-expanded .bm-toolbox{grid-column:2;grid-row:1}
+ #screen-trip.neo-map-expanded .map-panel{grid-column:2;grid-row:2;height:385px}
+ #screen-trip:not(.neo-map-expanded) .main{max-width:630px;margin:0 auto}
+}
+@media(max-width:570px){
+ #screen-trip .formside{padding:19px 16px}
+ #screen-trip .neo-places-grid{gap:7px}
+ #screen-trip .neo-place-chip{font-size:12px;padding:10px}
+ #screen-trip .bm-journey-steps li{min-height:57px}
+ #screen-trip .neo-trip-progress li{font-size:11px;padding:9px 5px}
+}
