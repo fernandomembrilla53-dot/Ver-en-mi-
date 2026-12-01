@@ -67,8 +67,10 @@
  const mapToggle=document.createElement("button");mapToggle.type="button";
  mapToggle.className="neo-map-toggle";mapToggle.id="neo-map-toggle";
  mapToggle.setAttribute("aria-expanded","false");
- mapToggle.innerHTML='<span class="neo-map-toggle-symbol" aria-hidden="true">⌖</span><span class="neo-map-toggle-label">Elegir puntos en el mapa</span><span class="neo-map-toggle-arrow" aria-hidden="true">↗</span>';
- const mapLabel=mapToggle.querySelector(".neo-map-toggle-label");
+ const mapSymbol=document.createElement("span");mapSymbol.className="neo-map-toggle-symbol";mapSymbol.textContent="⌖";mapSymbol.setAttribute("aria-hidden","true");
+ const mapLabel=document.createElement("span");mapLabel.className="neo-map-toggle-label";mapLabel.textContent="Elegir puntos en el mapa";
+ const mapArrow=document.createElement("span");mapArrow.className="neo-map-toggle-arrow";mapArrow.textContent="↗";mapArrow.setAttribute("aria-hidden","true");
+ mapToggle.append(mapSymbol,mapLabel,mapArrow);
  const mapHint=document.createElement("p");mapHint.className="neo-map-hint";
  mapHint.textContent="Opcional: el mapa permite marcar lugares precisos; sin eso, la distancia y el tiempo son ilustrativos.";
  if(destinationField){const endOfPlaceList=$("neo-places")||destinationField;endOfPlaceList.after(mapToggle,mapHint);}
