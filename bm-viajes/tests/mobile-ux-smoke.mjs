@@ -47,7 +47,7 @@ try{
   assert.match(await page.locator(".bm-field-hint").innerText(),/Elegí el tipo de viaje/);
   await page.locator("#order").click();
   assert.ok(await page.locator("#trip-detail").isVisible());
-  assert.ok(await page.locator("#neo-try-driver").isVisible());
+  await page.locator("#neo-try-driver").waitFor({state:"visible",timeout:3000});
   assert.equal(await page.locator(".neo-trip-progress li").count(),3);
   await page.locator("#neo-try-driver").click();
   assert.ok(await page.locator("#driver-panel").isVisible());
