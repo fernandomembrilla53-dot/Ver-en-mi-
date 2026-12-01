@@ -173,8 +173,8 @@
    shortcut.hidden=!active||!(pending||accepted);
    shortcut.textContent=pending?"Probar la aceptación como conductor":"Continuar y finalizar como conductor";
   }
-  document.addEventListener("uver-trip-changed",()=>setTimeout(syncDemo,0));
-  $("tab-passenger")?.addEventListener("click",()=>setTimeout(syncDemo,0));
+  document.addEventListener("uver-trip-changed",()=>queueMicrotask(syncDemo));
+  $("tab-passenger")?.addEventListener("click",()=>queueMicrotask(syncDemo));
   syncDemo();
  }
 
