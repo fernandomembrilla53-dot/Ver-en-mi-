@@ -1,11 +1,13 @@
 /* Ver en Mi: offline con actualización resiliente y caché acotada. */
-const CACHE="ver-en-mi-v35";
-const FILES=["./","./index.html","./daily.js","./premium.css","./manifest.json","./icon.svg","./icon-192.png","./icon-512.png","./privacidad.html","./store.css","./store-config.js","./store.js","./assets/producto-01.jpg","./assets/producto-02.jpg","./assets/producto-03.jpg","./assets/producto-04.jpg","./assets/producto-05.jpg","./assets/producto-06.jpg","./assets/producto-07.jpg","./assets/producto-08.jpg","./assets/producto-09.jpg","./assets/producto-10.jpg","./assets/producto-11.jpg","./assets/producto-12.jpg","./assets/producto-13.jpg","./assets/producto-14.jpg","./assets/producto-15.jpg","./assets/producto-16.jpg"];
+const CACHE="ver-en-mi-v35-cache2";
+const FILES=["./index.html","./daily.js","./premium.css","./manifest.json","./icon.svg","./icon-192.png","./icon-512.png","./privacidad.html","./store.css","./store-config.js","./store.js","./assets/producto-01.jpg","./assets/producto-02.jpg","./assets/producto-03.jpg","./assets/producto-04.jpg","./assets/producto-05.jpg","./assets/producto-06.jpg","./assets/producto-07.jpg","./assets/producto-08.jpg","./assets/producto-09.jpg","./assets/producto-10.jpg","./assets/producto-11.jpg","./assets/producto-12.jpg","./assets/producto-13.jpg","./assets/producto-14.jpg","./assets/producto-15.jpg","./assets/producto-16.jpg"];
 FILES.push("./avisos.js","./assets/historia-1968.jpg","./assets/historia-1970.jpg","./assets/historia-1971.jpg","./assets/historia-1972.jpg","./assets/historia-1974.jpg","./assets/historia-1977.jpg","./assets/historia-1978.jpg","./assets/historia-1979.jpg","./assets/historia-1980.jpg","./assets/historia-1983.jpg","./assets/historia-1984.jpg","./assets/historia-1985.jpg");
-const APP_SHELL=new URL("./index.html",self.registration.scope).href;
+const SCOPE=new URL(self.registration.scope);
+const APP_SHELL=new URL("./index.html",SCOPE).href;
+const STATIC_FILES=new Set(FILES.map(path=>new URL(path,SCOPE).href));
 // La instalación PWA no debe fallar si una imagen opcional falta o se agota
 // la cuota mientras se guardan fotografías. El núcleo offline es prioritario.
-const CORE_FILES=["./","./index.html","./daily.js","./premium.css","./manifest.json","./icon.svg"];
+const CORE_FILES=["./index.html","./daily.js","./premium.css","./manifest.json","./icon.svg","./store.css","./store-config.js","./store.js"];
 const OPTIONAL_FILES=FILES.filter(path=>!CORE_FILES.includes(path));
 self.addEventListener("install",event=>{
  event.waitUntil((async()=>{
@@ -22,33 +24,23 @@ self.addEventListener("activate",event=>{
 });
 self.addEventListener("fetch",event=>{
  const req=event.request;
- if(req.method!=="GET"||new URL(req.url).origin!==self.location.origin)return;
+ if(req.method!=="GET")return;
+ const url=new URL(req.url);
+ if(url.origin!==SCOPE.origin)return;
+ const isAppPage=req.mode==="navigate"&&(url.pathname===SCOPE.pathname||url.pathname===new URL(APP_SHELL).pathname);
+ const key=isAppPage?APP_SHELL:new URL(url.pathname,SCOPE.origin).href;
+ // Solo interceptar los recursos propios; BM Viajes y otros subdirectorios
+ // del mismo dominio conservan su navegación y su propio caché.
+ if(!isAppPage&&!STATIC_FILES.has(key))return;
  event.respondWith((async()=>{
   const cache=await caches.open(CACHE);
-  const isNavigation=req.mode==="navigate";
-  const url=new URL(req.url);
-  // La app tiene rutas estáticas. No guardar copias adicionales por parámetros
-  // de búsqueda ni documentos ajenos a la PWA.
-  const inScope=url.href.startsWith(self.registration.scope);
-  const relative=inScope?url.pathname.slice(new URL(self.registration.scope).pathname.length):null;
-  const isAppPage=isNavigation&&(relative===""||relative==="index.html");
   try{
    const response=await fetch(req,{cache:"no-cache"});
-   if(response.ok&&inScope){
-    // Una cuota de almacenamiento agotada no debe convertir una respuesta
-    // online válida en un error ni forzar la versión anterior.
-    const key=isAppPage?APP_SHELL:new URL(url.pathname,self.location.origin).href;
-    const allowed=FILES.some(path=>new URL(path,self.registration.scope).href===key);
-    if(allowed)await cache.put(key,response.clone()).catch(()=>{});
-   }
+   if(response.ok)await cache.put(key,response.clone()).catch(()=>{});
    return response;
   }catch(_){
-   const key=isAppPage?APP_SHELL:new URL(url.pathname,self.location.origin).href;
-   const cached=await cache.match(key);
-   if(cached)return cached;
-   // No sustituir documentos de privacidad ni otras aplicaciones por el inicio.
-   if(isAppPage)return (await cache.match(APP_SHELL))||Response.error();
-   return Response.error();
+   // Una navegación a privacidad no debe mostrar por error la pantalla inicial.
+   return (await cache.match(key))||Response.error();
   }
  })());
 });
