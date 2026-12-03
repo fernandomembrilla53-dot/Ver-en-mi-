@@ -15,11 +15,13 @@ test("BM Viajes: interfaz premium conectada sin reemplazar lógica de demo",()=>
  assert.match(style,/neo-map-tools-header/);
  assert.match(style,/neo-trip-progress/);
  assert.match(style,/neo-form-error/);
- assert.match(html,/class="bm-entry-links"/);
+ assert.match(html,/class="simple-role"/);
  assert.match(html,/id="home-map"/);
- assert.match(html,/neo-map-stage/);
- assert.match(html,/neo-booking-sheet/);
- assert.match(html,/neo-service-action/);
+ assert.match(html,/class="simple-map"/);
+ assert.match(html,/id="simple-locations"/);
+ assert.match(html,/id="simple-review"/);
+ assert.match(html,/id="connected-entry"/);
+ assert.match(html,/cfg\.live_rides_enabled===true/);
  assert.match(html,/conductores\.html/);
  assert.match(html,/piloto\.html/);
  assert.doesNotMatch(script,/fetch\(/);
