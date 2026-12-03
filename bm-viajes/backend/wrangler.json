@@ -7,7 +7,9 @@
     "FRONTEND_ORIGIN": "https://fernandomembrilla53-dot.github.io",
     "ENABLE_LIVE_RIDES": "false",
     "MP_SANDBOX_ENABLED": "false",
-    "ENFORCE_DRIVER_REVIEW": "true"
+    "ENFORCE_DRIVER_REVIEW": "true",
+    "COMMISSION_GRACE_DAYS": "2",
+    "AUTO_BLOCK_DRIVER_DEBT": "false"
   },
   "d1_databases": [
     {
