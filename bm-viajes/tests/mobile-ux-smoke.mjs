@@ -11,10 +11,10 @@ try{
   await page.route("**/*",route=>new URL(route.request().url()).hostname!=="127.0.0.1"?route.abort():route.continue());
   const res=await page.goto("http://127.0.0.1:8765/bm-viajes/",{waitUntil:"domcontentloaded"});
   assert.equal(res.status(),200);
-  await page.locator(".bm-entry-links a").first().waitFor();
-  assert.equal(await page.locator(".bm-entry-links a").count(),2);
+  await page.locator("#connected-entry").waitFor();
+  assert.equal(await page.locator("#connected-entry").getAttribute("href"),"./piloto.html?role=passenger");
   assert.ok(await page.locator('a[href="./conductores.html"]').first().isVisible());
-  await page.locator(".destination-search").click();
+  await page.locator(".simple-start").click();
   assert.ok(await page.locator("#screen-trip").isVisible());
 
   // El pasajero ve primero los campos, no el mapa ni el panel de herramientas.
@@ -27,8 +27,8 @@ try{
   assert.equal(await page.locator("#screen-trip .map-panel").isVisible(),false);
 
   // Validación visible en pantalla: no se crea una demo incompleta.
-  await page.locator("#order").click();
-  assert.match(await page.locator("#neo-form-error").innerText(),/de dónde salís/);
+  await page.locator("#simple-next").click();
+  assert.match(await page.locator("#simple-location-error").innerText(),/lugar de partida/);
   assert.equal(await page.locator("#trip-detail").isVisible(),false);
 
   // Mapa opcional, no GPS automático.
@@ -41,10 +41,15 @@ try{
 
   // Destinos rápidos, modalidad, confirmación y simulación del conductor.
   await page.locator("#origin").fill("Terminal de Ómnibus");
-  await page.getByRole("button",{name:"Elegir Hospital Municipal como destino"}).click();
+  await page.locator("#destination").fill("Hospital Municipal");
   assert.equal(await page.locator("#destination").inputValue(),"Hospital Municipal");
-  assert.equal(await page.locator("#neo-form-error").isVisible(),false);
-  assert.match(await page.locator(".bm-field-hint").innerText(),/Elegí el tipo de viaje/);
+  assert.equal(await page.locator("#simple-location-error").isVisible(),false);
+  await page.locator("#simple-next").click();
+  assert.ok(await page.locator("#simple-review").isVisible());
+  assert.equal(await page.locator("#origin").isVisible(),false);
+  await page.locator("#simple-edit").click();
+  assert.ok(await page.locator("#origin").isVisible());
+  await page.locator("#simple-next").click();
   await page.locator("#order").click();
   assert.ok(await page.locator("#trip-detail").isVisible());
   await page.locator("#neo-try-driver").waitFor({state:"visible",timeout:3000});

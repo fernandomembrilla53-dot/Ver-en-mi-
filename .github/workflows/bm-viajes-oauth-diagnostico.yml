@@ -1,0 +1,44 @@
+name: BM Viajes - Diagnostico privado de Gmail
+on:
+  push:
+    branches: [bm-viajes-prelanzamiento]
+    paths: [".github/workflows/bm-viajes-oauth-diagnostico.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  oauth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      CLIENT_ID: ${{ secrets.BM_VIAJES_GMAIL_CLIENT_ID }}
+      CLIENT_SECRET: ${{ secrets.BM_VIAJES_GMAIL_CLIENT_SECRET }}
+      REFRESH_TOKEN: ${{ secrets.BM_VIAJES_GMAIL_REFRESH_TOKEN }}
+    steps:
+      - name: Verificar autorizacion sin imprimir credenciales
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request,urllib.parse,urllib.error
+          required=['CLIENT_ID','CLIENT_SECRET','REFRESH_TOKEN']
+          missing=[x for x in required if not os.environ.get(x)]
+          if missing:
+              raise SystemExit('Secretos OAuth faltantes: '+', '.join(missing))
+          form=urllib.parse.urlencode(dict(client_id=os.environ['CLIENT_ID'],client_secret=os.environ['CLIENT_SECRET'],refresh_token=os.environ['REFRESH_TOKEN'],grant_type='refresh_token')).encode()
+          req=urllib.request.Request('https://oauth2.googleapis.com/token',data=form,headers={'Content-Type':'application/x-www-form-urlencoded'})
+          try:
+              with urllib.request.urlopen(req,timeout=20) as r:
+                  result=json.load(r)
+          except urllib.error.HTTPError as e:
+              try:
+                  code=json.loads(e.read()).get('error')
+              except Exception:
+                  code=None
+              allowed={'invalid_grant','invalid_client','unauthorized_client','invalid_scope','invalid_request','access_denied','temporarily_unavailable','server_error'}
+              raise SystemExit('OAuth HTTP '+str(e.code)+'; '+(code if code in allowed else 'error no clasificado')+'. No se modifico Cloudflare.')
+          except Exception:
+              raise SystemExit('No se pudo consultar Google OAuth. No se modifico Cloudflare.')
+          if not result.get('access_token'):
+              raise SystemExit('Google no devolvio autorizacion utilizable.')
+          print('Google acepto el refresh token. No se muestran tokens ni se envian correos.')
+          PY

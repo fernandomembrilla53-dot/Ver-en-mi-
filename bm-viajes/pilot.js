@@ -4,6 +4,7 @@
   const $=id=>document.getElementById(id);
   const BASE=String(window.BM_VIAJES_API_URL||"").trim().replace(/\/$/,"");
   const center=[-37.1515,-58.4859];
+  const preferredRole=new URLSearchParams(location.search).get("role")==="driver"?"driver":"passenger";
   let token=sessionStorage.getItem("bm-viajes-pilot-token")||"";
   let user=null,live=false,map=null,pick=null,markers={},line=null,coords={origin:null,destination:null},myRides=[],tab="passenger";
   let pickupGeneration=0,authGeneration=0;
@@ -59,6 +60,7 @@
       $("driver-status").textContent=next.driver_status==="approved"?"Cuenta revisada para el piloto.":"Estado de conductor: "+(next.driver_status||"no solicitado")+". No podés recibir viajes hasta la verificación manual.";
       $("driver-apply").disabled=next.driver_status==="approved"||next.driver_status==="pending";
       if(!map)initMap();else setTimeout(()=>map.invalidateSize(),50);
+      if(preferredRole==="driver"&&tab!=="driver")switchTab("driver");
       if(refreshTimer)clearInterval(refreshTimer);
       refreshTimer=setInterval(()=>{if(!document.hidden)refresh().catch(()=>{});},15000);
       refreshWithFeedback();
@@ -403,7 +405,9 @@
     if(!BASE){serverStatus("La API de Cloudflare todavía no está configurada. Esta pantalla no permite registrarse ni pedir viajes; usá la demo pública.","");$("pilot-api-mode").textContent="Por configurar";return;}
     try{
       const r=await api("/api/config");
-      live=!!r.live_rides_enabled;$("pilot-api-mode").textContent=live?"Piloto habilitado":"Solo pruebas";
+      const health=await api("/api/health");
+      if(health.database!=="ready")throw Error("Base de datos no disponible.");
+      live=r.live_rides_enabled===true;$("pilot-api-mode").textContent=live?"Piloto habilitado":"Solo pruebas";
       serverStatus(live?"Servidor disponible para el piloto de conductores verificados. Sin pagos integrados.":"Servidor conectado, viajes reales deshabilitados hasta aprobar seguridad y documentación.","success");
       // Restore the saved session before allowing a new authentication attempt.
       if(token){
@@ -411,7 +415,8 @@
         try{const data=await api("/api/me");if(epoch===sessionEpoch&&!user)setUser(data.user);}
         catch(e){if(epoch===sessionEpoch&&!user){token="";sessionStorage.removeItem("bm-viajes-pilot-token");}}
       }
-      $("send-code").disabled=false;
+      $("send-code").disabled=health.email_configured!==true;
+      if(health.email_configured!==true)alertText("El correo automático no está configurado. Contactá a BM Viajes.",true);
       redraw();
     }catch(e){serverStatus("No se pudo conectar al servidor: "+e.message,"error");}
   }
