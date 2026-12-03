@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'bm-viajes/apk-preview/**'
+      - 'bm-viajes/icon.svg'
       - '.github/workflows/bm-viajes-apk-preview.yml'
   workflow_dispatch:
 permissions:
@@ -39,7 +40,11 @@ jobs:
           WORK="$(mktemp -d)"
           trap 'rm -rf "$WORK"' EXIT
           mkdir -p "$WORK/res/drawable" "$WORK/classes" "$WORK/dex" dist
-          cp bm-viajes/icon-512.png "$WORK/res/drawable/bm_icon.png"
+          # El SVG es la única fuente del logo BM; no reutilizar PNG antiguos.
+          python3 -m venv "$WORK/icon-venv"
+          "$WORK/icon-venv/bin/pip" -q install CairoSVG==2.8.2
+          "$WORK/icon-venv/bin/cairosvg" bm-viajes/icon.svg -o "$WORK/res/drawable/bm_icon.png" -W 512 -H 512
+          cp "$WORK/res/drawable/bm_icon.png" dist/BM-Viajes-icono.png
           "$BT/aapt2" compile --dir "$WORK/res" -o "$WORK/resources.zip"
           "$BT/aapt2" link -I "$JAR" --manifest "$SRC/AndroidManifest.xml" -o "$WORK/unsigned.apk" "$WORK/resources.zip"
           javac -encoding UTF-8 -source 8 -target 8 -classpath "$JAR" -d "$WORK/classes" "$SRC/MainActivity.java"
@@ -69,4 +74,4 @@ jobs:
         run: |
           set -euo pipefail
           TAG="bm-viajes-apk-preview-${GITHUB_RUN_ID}"
-          gh release create "$TAG" dist/BM-Viajes-prueba.apk dist/BM-Viajes-prueba.apk.sha256 --target "$GITHUB_SHA" --prerelease --title "BM Viajes APK de prueba" --notes "APK de evaluación Android 7+. Cliente WebView de BM Viajes, sin barra del navegador. Viajes y pagos reales no habilitados. Requiere Internet. Firma temporal y paquete de prueba independiente; la versión comercial utilizará otra firma. No publicado en Google Play."
+          gh release create "$TAG" dist/BM-Viajes-prueba.apk dist/BM-Viajes-prueba.apk.sha256 dist/BM-Viajes-icono.png --target "$GITHUB_SHA" --prerelease --title "BM Viajes APK de prueba 0.1.1" --notes "APK de evaluación Android 7+. Cliente WebView de BM Viajes, sin barra del navegador. Viajes y pagos reales no habilitados. Requiere Internet. Firma temporal y paquete de prueba independiente; la versión comercial utilizará otra firma. No publicado en Google Play."
