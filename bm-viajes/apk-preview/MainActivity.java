@@ -14,6 +14,7 @@ import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceError;
 import android.webkit.WebView;
+import android.webkit.ValueCallback;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 
@@ -22,6 +23,8 @@ public final class MainActivity extends Activity {
     private static final String PATH = "/Ver-en-mi-/bm-viajes/";
     private static final String HOME = "https://" + HOST + PATH;
     private static final int GPS_REQUEST = 41;
+    private static final int FILE_REQUEST = 42;
+    private ValueCallback<Uri[]> pendingFiles;
     private WebView web;
     private GeolocationPermissions.Callback pendingLocation;
     private String pendingOrigin;
@@ -93,6 +96,21 @@ public final class MainActivity extends Activity {
             }
         });
         web.setWebChromeClient(new WebChromeClient() {
+            @Override public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
+                if (pendingFiles != null) pendingFiles.onReceiveValue(null);
+                pendingFiles = callback;
+                if (view.getUrl() == null || !allowed(Uri.parse(view.getUrl()))) {
+                    pendingFiles.onReceiveValue(null); pendingFiles = null; return true;
+                }
+                Intent choose = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                choose.addCategory(Intent.CATEGORY_OPENABLE);
+                choose.setType("image/*");
+                choose.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"image/jpeg", "image/png"});
+                choose.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                try { startActivityForResult(choose, FILE_REQUEST); }
+                catch (android.content.ActivityNotFoundException e) { pendingFiles.onReceiveValue(null); pendingFiles = null; }
+                return true;
+            }
             @Override public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback callback) {
                 if (!locationOriginAllowed(origin) || web.getUrl() == null || !allowed(Uri.parse(web.getUrl()))) {
                     callback.invoke(origin, false, false);
@@ -124,12 +142,30 @@ public final class MainActivity extends Activity {
         }
     }
 
+    @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == FILE_REQUEST && pendingFiles != null) {
+            Uri uri = resultCode == RESULT_OK && data != null ? data.getData() : null;
+            Uri[] files = null;
+            if (uri != null && "content".equals(uri.getScheme())) {
+                try {
+                    String type = getContentResolver().getType(uri);
+                    if ("image/jpeg".equals(type) || "image/png".equals(type)) files = new Uri[]{uri};
+                } catch (SecurityException ignored) {}
+            }
+            pendingFiles.onReceiveValue(files);
+            pendingFiles = null;
+        }
+    }
+
     @Override public void onBackPressed() {
         if (web != null && web.canGoBack()) web.goBack();
         else super.onBackPressed();
     }
 
     @Override protected void onDestroy() {
+        if (pendingFiles != null) pendingFiles.onReceiveValue(null);
+        pendingFiles = null;
         if (pendingLocation != null) pendingLocation.invoke(pendingOrigin, false, false);
         pendingLocation = null;
         if (web != null) {
