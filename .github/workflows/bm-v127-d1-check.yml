@@ -1,4 +1,4 @@
-name: BM Viajes v127 - comprobar acceso remoto de revisión en preview aislado
+name: BM Viajes v127 - comprobar metadatos de preview ya creada
 on:
   push:
     branches: [qa/bm-viajes-v127-d1-check-20261222]
@@ -14,7 +14,7 @@ jobs:
       REVIEW_CONFIG: ${{ secrets.BM_VIAJES_V127_REVIEW_CONFIG }}
       CF_ACCOUNT: d41d328f1e8a9ba2131aba8b57923f2a
     steps:
-      - name: Crear Preview aislado sólo si la ruta ya está habilitada; cero tráfico de clientes
+      - name: Consultar exclusivamente preview existente y comprobar aislamiento, sin escribir
         shell: bash
         run: |
           python3 - <<'PY'
@@ -57,28 +57,24 @@ jobs:
           config=json.loads(os.environ['REVIEW_CONFIG'])
           assert set(config)=={'BM_REVIEW_MARKER','BM_REVIEW_AUTH_SECRET','BM_REVIEW_PASSENGER_HASH','BM_REVIEW_DRIVER_HASH'} and all(re.fullmatch('[a-f0-9]{64}',v) for v in config.values())
           gate=hmac.new(config['BM_REVIEW_AUTH_SECRET'].encode(),b'bm-v127-preview-gate',hashlib.sha256).hexdigest()
-          # Create an isolated preview without base config or production resources.
-          existing=call(preview)
-          if isinstance(existing,dict):existing=existing.get('previews',[])
-          assert isinstance(existing,list) and all(x.get('name')!=name for x in existing),'Preview ya existe; detener para inspeccionar'
-          place=call(preview+'?ignore_base_config=true',{'name':name,'logpush':False,'observability':{'enabled':False}})
-          urls=place.get('urls') or []
-          valid=[u for u in urls if re.fullmatch('https://[a-z0-9-]+-bm-viajes-api\.fernandomembrilla53\.workers\.dev/?',u)]
-          if not valid:
-              print('Preview creado sin URL utilizable; no cargar código ni habilitar rutas.')
+          # Existing preview from run 51100104675; inspect only, never recreate.
+          place=call(preview+'/'+name)
+          assert place['name']==name
+          key=place['id'];print('Preview identificada:',key)
+          info=call(preview+'/'+key+'/deployments/latest?include=modules')
+          print('Campos de metadatos:',sorted(info.keys()))
+          actual=info.get('bindings')
+          if actual is None and isinstance(info.get('env'),dict):
+              actual=[dict(v,name=k) for k,v in info['env'].items()]
+          if not isinstance(actual,list):
+              print('No se verificaron bindings; detener sin solicitudes HTTP.')
               raise SystemExit(0)
-          origin=valid[0].rstrip('/')
-          key=place['id'];assert isinstance(key,str) and re.fullmatch('[a-f0-9-]{16,64}',key)
-          chosen=[modules[n] for n in sorted(hashes)]
-          chosen.append({'name':'preview-review-main.mjs','content_type':'application/javascript+module','content_base64':base64.b64encode("import {dispatch} from './paper-panel-dispatch.mjs';\nimport {reviewGateway} from './review-gateway.mjs';\nconst reject=()=>new Response('No disponible',{status:404,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});\nexport default {async fetch(req,env,ctx){const u=new URL(req.url);if(!env.BM_PREVIEW_HOST||u.origin!==env.BM_PREVIEW_HOST||!u.pathname.startsWith('/revision/api/')||env.DB||!env.BM_REVIEW_DB||typeof env.BM_PREVIEW_GATE!=='string'||req.headers.get('X-BM-Review-Preview')!==env.BM_PREVIEW_GATE)return reject();const res=await reviewGateway(dispatch,u.origin)(req,env,ctx);if(!res)return reject();const h=new Headers(res.headers);h.set('X-BM-Preview-Proof','review-isolated-v127');h.set('X-Robots-Tag','noindex');return new Response(res.body,{status:res.status,headers:h})}};\n".encode()).decode()})
-          bindings=[{'name':'BM_REVIEW_DB','type':'d1','database_id':review},{'name':'BM_REVIEW_ENABLED','type':'plain_text','text':'true'},{'name':'BM_PREVIEW_HOST','type':'plain_text','text':origin},{'name':'BM_PREVIEW_GATE','type':'secret_text','text':gate}]
-          bindings.extend({'name':n,'type':'secret_text','text':v} for n,v in config.items())
-          body={k:q[k] for k in ('compatibility_date','compatibility_flags') if q.get(k) is not None}
-          body.update(main_module='preview-review-main.mjs',modules=chosen,bindings=bindings,annotations={'workers/message':'BM Viajes prueba privada acceso revisión sin DB pública'})
-          d=call(preview+'/'+key+'/deployments',body)
-          check=call(preview+'/'+key+'/deployments/'+d['id']+'?include=modules')
-          actual={x['name']:x for x in check['bindings']};assert set(actual)==set(x['name'] for x in bindings)
-          assert actual['BM_REVIEW_DB'].get('database_id',actual['BM_REVIEW_DB'].get('id'))==review and 'DB' not in actual
+          actual={x['name']:x for x in actual}
+          expected={'BM_REVIEW_DB','BM_REVIEW_ENABLED','BM_PREVIEW_HOST','BM_PREVIEW_GATE',*config.keys()}
+          assert set(actual)==expected and actual['BM_REVIEW_DB'].get('database_id',actual['BM_REVIEW_DB'].get('id'))==review and 'DB' not in actual
+          assert info.get('main_module')=='preview-review-main.mjs'
+          origin=actual['BM_PREVIEW_HOST'].get('text')
+          assert origin and re.fullmatch(r'https://[a-z0-9-]+-bm-viajes-api\.fernandomembrilla53\.workers\.dev',origin)
           assert active()==old
           print('PREVIEW_AISLADO_URL='+origin)
           def probe(protected):
