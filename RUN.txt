@@ -1,0 +1,1 @@
+Comprobar únicamente el acceso D1 de la credencial histórica BM Viajes. No acceder a filas de usuarios ni modificar recursos.
