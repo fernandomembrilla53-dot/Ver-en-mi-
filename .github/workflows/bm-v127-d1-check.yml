@@ -1,0 +1,31 @@
+name: BM Viajes v127 - verificar permiso D1 histórico
+on:
+  push:
+    branches: [qa/bm-viajes-v127-d1-check-20261222]
+permissions: {}
+jobs:
+  read:
+    if: github.repository == 'fernandomembrilla53-dot/Ver-en-mi-' && github.ref == 'refs/heads/qa/bm-viajes-v127-d1-check-20261222'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    env:
+      CF_TOKEN: ${{ secrets.BM_VIAJES_CLOUDFLARE_API_TOKEN }}
+      CF_ACCOUNT: d41d328f1e8a9ba2131aba8b57923f2a
+    steps:
+      - name: Confirmar acceso D1, sin datos ni escrituras
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request,urllib.error
+          token=os.environ.get('CF_TOKEN')
+          if not token: raise SystemExit('Credencial BM Viajes no disponible')
+          req=urllib.request.Request('https://api.cloudflare.com/client/v4/accounts/'+os.environ['CF_ACCOUNT']+'/d1/database?per_page=100',headers={'Authorization':'Bearer '+token,'Accept':'application/json'})
+          try:
+              with urllib.request.urlopen(req,timeout=20) as r: obj=json.load(r)
+          except urllib.error.HTTPError as e:
+              raise SystemExit('D1: acceso no autorizado: HTTP '+str(e.code))
+          assert obj.get('success') is True
+          info=obj.get('result_info',{})
+          print('Acceso D1 de lectura: verificado')
+          print('Cantidad de bases:',info.get('total_count',len(obj['result'])))
+          print('No se leyeron registros, no se modificó ninguna base ni aplicación.')
+          PY
