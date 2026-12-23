@@ -1,4 +1,4 @@
-name: BM Viajes - habilitar portal de baja y conservar revisión
+name: BM Viajes - enlazar baja desde política pública
 on:
   push:
     branches: [qa/bm-viajes-v127-d1-check-20261222]
@@ -8,21 +8,18 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 3
     env:
       CF_TOKEN: ${{ secrets.BM_VIAJES_CLOUDFLARE_API_TOKEN }}
-      REVIEW_CONFIG: ${{ secrets.BM_VIAJES_V127_REVIEW_CONFIG }}
       CF_ACCOUNT: d41d328f1e8a9ba2131aba8b57923f2a
     steps:
-      - name: Activar baja de cuentas y revisión sin cambiar tarifas ni APK ni API normal de cuentas
+      - name: Cambiar solo enrutamiento de política de privacidad; preservar los archivos existentes
         shell: bash
         run: |
           python3 - <<'PY'
-          import os,urllib.request,urllib.error,json,re,base64,hashlib
+          import os,urllib.request,urllib.error,json,fnmatch
           root='https://api.cloudflare.com/client/v4/accounts/'+os.environ['CF_ACCOUNT']
-          worker='bm-viajes-api';pin='b43e58c0-e4b6-4e35-9cc2-822ee5db22ac';candidate='f1a5449e-4ad6-43d4-8510-f33047da9b8c';active_review='0ead2ed5-3dc3-4522-87f5-3c8fcb48de1d'
-          prod='5593c40b-39b6-494b-8131-a0f708d11d86';review='8d75cc07-b151-4635-a48f-265ea162b5ab'
-          dep='/workers/scripts/'+worker+'/deployments';versions='/workers/workers/'+worker+'/versions'
+          worker='bm-viajes-api';pin='d5e934d3-68f4-4c7f-9814-f2bef7230121';dep='/workers/scripts/'+worker+'/deployments';versions='/workers/workers/'+worker+'/versions'
           class NoRedirect(urllib.request.HTTPRedirectHandler):
               def redirect_request(self,*args,**kw):return None
           client=urllib.request.build_opener(NoRedirect())
@@ -39,58 +36,42 @@ jobs:
               d=call(dep)['deployments'][0];vs=d['versions']
               assert len(vs)==1 and vs[0]['percentage']==100
               return d['id'],vs[0]['version_id']
-          old=active();assert old[1]==active_review
-          base=call(versions+'/'+pin+'?include=modules');cand=call(versions+'/'+candidate+'?include=modules')
-          ab={x['name']:x for x in base['bindings']};cb={x['name']:x for x in cand['bindings']}
-          assert ab['DB'].get('database_id',ab['DB'].get('id'))==prod and cb['DB'].get('database_id',cb['DB'].get('id'))==prod
-          assert cb['BM_REVIEW_DB'].get('database_id',cb['BM_REVIEW_DB'].get('id'))==review and review!=prod
-          ah={x['name']:hashlib.sha256(base64.b64decode(x['content_base64'])).hexdigest() for x in base['modules']}
-          ch={x['name']:hashlib.sha256(base64.b64decode(x['content_base64'])).hexdigest() for x in cand['modules']}
-          assert len(ah)==22 and set(ah).issubset(ch)
-          diff=[n for n,h in ah.items() if ch[n]!=h];assert len(diff)==1 and ah[diff[0]]=='5c136434b9aef76a1f2b46b543b518024003e00e7b4f725d5d3f037926d8490f' and ch[diff[0]]=='1dfeaaf1bac2a8d1011cfdf933dcc53471082a3414dffebf1d9e4b903c6deef2'
-          assert ch['bm-v127-play/review-gateway.mjs']=='26c0735e6dd820b24f276bbb38c0253c40fffeb40cf63b712714f3ff183bf66e'
-          expected={"account-deletion.mjs":"990b34dc79399a60adf3a96b8367146250e6f017290e4fc640ab67147e2589dd","apply-compliance.mjs":"2b11a6be9b66c49ce13ddbf2543fab5897c6403f3f51605d6862553560003305","deletion-retention-review.mjs":"1796054d9e93c6dc3d2db3e9c29927ec7d4d1fad2fbd2762cf8da62152b15dc5","erase-account.mjs":"1cdd5ad68f2ac07de24231658b74d0075519727fab9e6c9264d7bdd8958d992e","passenger-retention-close.mjs":"03ad1c9b92aecedacd76f6e4399be4ac7d9161d760aeb717e5da52779a4e2a13","review-gateway.mjs":"26c0735e6dd820b24f276bbb38c0253c40fffeb40cf63b712714f3ff183bf66e","accounts-assets.mjs":"206284ce5fdd59766d96256edb577964bfbaab520b500e6d4d0a24fcf9845110","accounts-auth.mjs":"d8e1ac9d6a55244ba675d760676c620e9011ed7e0e22f8a4499c5e0f23b49676"}
-          assert set(ch)-set(ah)=={'bm-v127-play-entry.mjs'}|{'bm-v127-play/'+n for n in expected}
-          assert all(ch['bm-v127-play/'+n]==h for n,h in expected.items())
-          assert cand['main_module']=='bm-v127-play-entry.mjs'
-          flags=['BM_DELETION_REQUESTS_ENABLED','BM_ACCOUNT_ERASURE_ENABLED','BM_REVIEW_ENABLED','BM_RETENTION_REVIEW_ENABLED','BM_PASSENGER_RETENTION_CLOSE_ENABLED']
-          assert all(cb[n].get('text')=='true' for n in flags)
-          conf=json.loads(os.environ['REVIEW_CONFIG'])
-          assert set(conf)=={'BM_REVIEW_MARKER','BM_REVIEW_AUTH_SECRET','BM_REVIEW_PASSENGER_HASH','BM_REVIEW_DRIVER_HASH'} and all(re.fullmatch(r'[a-f0-9]{64}',v) for v in conf.values())
-          # Restrict new admin adapter to the new deletion routes, leaving existing finance/trip/auth
-          # panel requests completely on their original path. UI addition is the reviewed panel patch.
-          modules=cand['modules']; entry=next(m for m in modules if m['name']==cand['main_module'])
-          src=base64.b64decode(entry['content_base64']).decode()
-          anchor="if(u.pathname.startsWith('/cuentas/api/'))return admin(req,env,ctx);"
-          replacement="if(u.pathname==='/cuentas/api/admin/account-deletion-requests'||u.pathname.startsWith('/cuentas/api/admin/account-deletion-requests/'))return admin(req,env,ctx);"
-          assert src.count(anchor)==1
-          narrowed=src.replace(anchor,replacement)
-          entry['content_base64']=base64.b64encode(narrowed.encode()).decode()
+          old=active();assert old[1]==pin
+          v=call(versions+'/'+pin+'?include=modules')
+          binding={x['name']:x for x in v['bindings']}
+          assert binding['BM_DELETION_REQUESTS_ENABLED'].get('text')=='true' and binding['BM_ACCOUNT_ERASURE_ENABLED'].get('text')=='true'
+          original={k:x for k,x in ((v.get('assets') or {}).get('config') or {}).items() if k in ('html_handling','not_found_handling','run_worker_first','base_path') and x is not None}
+          current=original.get('run_worker_first',False);target='/viajes/privacidad'
+          if current is True:raise SystemExit('Worker already runs first. No config change; investigate before proceeding.')
+          if current is False:proposed=[target]
+          elif isinstance(current,list):
+              assert all(isinstance(x,str) for x in current) and len(current)<100
+              assert not any(x.startswith('!') and fnmatch.fnmatchcase(target,x[1:]) for x in current),'Existing negative pattern covers privacy. Stop.'
+              assert not any(not x.startswith('!') and fnmatch.fnmatchcase(target,x) for x in current),'Privacy already handled first. Stop.'
+              proposed=current+[target]
+          else:raise SystemExit('Unknown routing configuration; no change.')
+          cfg=dict(original,run_worker_first=proposed)
           MANIFEST={'/bm-viajes/config.js': ['45db6575e0d2c20811a391621b3603d9', 138, 'f8a900dec13dc223b8b3be6b25b8f511ed2fc6a0d8386c4a3904395027e6dffa'], '/bm-viajes/enhancements.js': ['756b1d5e23bb7ce2211e2d430faef738', 14813, 'bbf8e22eb5278821e75e412d54e4275e7e2594af98b589582ff720aa9adf2c88'], '/bm-viajes/icon-192.png': ['1354d502db4bd16975786b2d6843adca', 2970, '45dd9043bc8115a17245ead1cb05712e04bfd0959dae6df473cfa9354c64ac7d'], '/bm-viajes/icon-512.png': ['b07b11257fa8baf0976761567da3e678', 12681, 'eb5a850f8066696d27cb7bc7bf78bdeff71726dc69143f3985386d9347c23dcd'], '/bm-viajes/icon.svg': ['d3ab600bc38a678e68d8d1ff069700b3', 942, '1a9c921ae93fbb8d8b19c0537d4b6ec13fa711d2a41e49b8d6bdad6962efe6ba'], '/bm-viajes/index.html': ['b6f3e3fc491bf3e8a69e6a8bbbee47a2', 34675, '1de38c88281e3fb83fe84ed0c2c7535a3b2e27b1bac09225cb8b9cb38f919eb0'], '/bm-viajes/manifest.webmanifest': ['f8d91fbb2109cdc5142e289e7973b081', 1013, 'c281ce80647f674a4b43a7c26b19fe964cd593cbc0e245df30679e6c461d26d5'], '/bm-viajes/operaciones.html': ['e95005cef88ce67cf9955548e06daefb', 4561, '134c38d1a778e6a8afcc999619d13354ff093a8fd63bfbea4796db7a43021c2e'], '/bm-viajes/operations-ui.js': ['0073955d3c97a4424da5c12a1c87c55c', 6789, '7cda8231334ded08fad072f48632ceca2b3a8b3b14217bc14faa66c694cdef17'], '/bm-viajes/pilot.js': ['7646d1745f9561c705cb294402d7ce87', 31979, '0423f8360f0a7d10773b41bbc3f6bc232167a391e1ce324a2e7b736d8be22786'], '/bm-viajes/piloto.html': ['1d5ccd225b56bf4a230685e7ce619705', 8848, '950100297a447042e70b233cd1db70a26dabd1e3220deae44c4bcb6e91fa99d9'], '/bm-viajes/privacidad.html': ['2c5d01ad9d3bbc24594bc8da764ced58', 3624, 'c1ac530ca04a140ff648aed13f3a006611a31a51a1f4c8c577d959a974e2d631'], '/bm-viajes/sw.js': ['71eef737a0ec324cc5771c2a0dec4ecd', 2848, '238cb52d55fa52c5c815fbefa9161dca8da83be9ef15985b64029b5c5544f994'], '/bm-viajes/uver.css': ['1600327c5f65d2783b7fb82ec7ebad47', 9324, '5811f0e1598c306ee397e2e1e2e23774d4c091697b7c19894f3701e26a07736e'], '/bm-viajes/uver.js': ['f0632afdfa0179850230eb6daff97422', 6748, '983c69b92fbd4c996615f47a63f66a6943cf124580e16fa84f5ace4c72d9f6ca'], '/descargas/BM-Viajes-Android-v114.apk': ['87ea304231408637e30ee9688a7607ba', 3033327, '7b5bec6ea0f5af358cf7c20999c7349a9fcb40fe5184f7a1f5533fad49e713b7'], '/descargas/BM-Viajes-Android-v115.apk': ['9ee3257be7f13b8ab0ad3b8c096b7eaa', 3131631, '4cc8fc31d16f661d306a228c9252f05bc7a551721a07584020228c838f66fd6a'], '/descargas/BM-Viajes-Android-v116.apk': ['a29da36ec6324f0e3c30b04f66efef32', 3135799, '0d442ebb6b77c0c3802ce1ffeb499f6f0a3ce9bc74398312cd9f3de0803a4307'], '/descargas/BM-Viajes-Android-v117.apk': ['2fb9c089a765e1cf21cc41f688a34dac', 3135799, '644a31f584eddd1a21aa702b5091d852d2ff9626383c81587e7e3c7391018ac1'], '/descargas/BM-Viajes-Android-v118.apk': ['e889405f0a14ee8b7ea519cd9008f410', 3135799, '73baa8d95abfe08883e3112a1e40e3ef46a2a61d3888b1500a525234dac5c581'], '/descargas/BM-Viajes-Android-v119.apk': ['5eb1130f0b93ede0aff1f039716581e4', 3135799, '6d48f2fb1eeb978cc4d0e7d23ae25b7e5b09d3cc29acae640cbfe104c6d638fb'], '/descargas/BM-Viajes-Android-v123.apk': ['75c4bd98e17f981e493918e333adba37', 3139895, 'bc8c2451d791b9e3d87eab60dc4fe8e1999b1a58331097796fcd2948b841533a'], '/descargas/BM-Viajes-Android-v125.apk': ['44c7894edc6056ebc6b510e96c58a4d8', 3143991, '223ba21ad18ca497ed8d74eddae1690ab87d82a493e092033ef3f5908599f224'], '/descargas/BM-Viajes-Android-v126.apk': ['304cf916cb39396c441fbea800d6af2c', 3140030, '45f32334d322110b9eedb93469e2fb354ad284fc53a0fae27c5b15342d6b4a49'], '/screen-bundles/v1/bm-screen.bin': ['44f59033372aa194b987a68f70c60e1a', 144440, 'b564e806e1f333d67c3f7c8fe7dfad369406e9e7f991e2e9b5ad3f19dd5e2f40'], '/viajes/LEAFLET-LICENSE.txt': ['ce61e155be2135bfb6a69deed835d479', 1395, '53e8dc25862014e4324741ca18fbe3611e11d42ef69f59f86ea8c5389647d4cb'], '/viajes/android-layout.css': ['4f24959640740102137fc6a5132246cb', 6691, '8c9c1edd36cb60969b9437ef49de88fa8d6966d26842a8ad7f36ebf7c6453069'], '/viajes/compartir-app-directa.png': ['86c2e66f366c92f1d4f5200721a41323', 1091, '52f6c6b4282379d74d2eb9d9a36aa824f33bf4fa915825ff81f7d33b8c31ff2c'], '/viajes/compartir-app-play.png': ['f66dd54c5a2a5f741b093329143d764b', 695, '5e17cd4103e7b09517196d517efdef943520225e1c8367a326ea23f84e5841f7'], '/viajes/config.js': ['310b5844d7b91507d9e88aca74de36b0', 113, '66d9d06fa3d5de84be3cf54a5c37681c2283d5cc1050532dbee6d4c32c673ae9'], '/viajes/icon.svg': ['340957e0c6fab35d2fee0ad5e20f100e', 1972, 'e82ed1b998c4fcf933719670a5c79f423657e0e8051e30b6c956f6325da4deef'], '/viajes/index.html': ['dd97acea65d959d6532f7fdd19d9ee8d', 7705, 'ce9a1a5aa27e12bee59dfd669a44281cf08432909bdb7936691f8c23734e245c'], '/viajes/layers-2x.png': ['574a66b7858bd15084098d1b61951359', 1259, '066daca850d8ffbef007af00b06eac0015728dee279c51f3cb6c716df7c42edf'], '/viajes/layers.png': ['1bbd6562bd7be91dac070ef8cb73ef63', 696, '1dbbe9d028e292f36fcba8f8b3a28d5e8932754fc2215b9ac69e4cdecf5107c6'], '/viajes/leaflet.css': ['5077c02f696bbe3f152f09d094498d8c', 14785, 'ce700c6b4a3dcb9daa4388744df0d38b1b2d69fbe463a580b5ebc86993377767'], '/viajes/leaflet.js': ['9982a7377d8819dadc7261408f9dc85e', 147552, 'db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a'], '/viajes/marker-icon-2x.png': ['5c9c3e883a66a3dc7fff4032d853edc7', 2464, '00179c4c1ee830d3a108412ae0d294f55776cfeb085c60129a39aa6fc4ae2528'], '/viajes/marker-icon.png': ['ec2ff3f83f8c9d6769c902af9b89ac69', 1466, '574c3a5cca85f4114085b6841596d62f00d7c892c7b03f28cbfa301deb1dc437'], '/viajes/marker-shadow.png': ['8b12910573f8654a70dd34e8ec2ec55a', 618, '264f5c640339f042dd729062cfc04c17f8ea0f29882b538e3848ed8f10edb4da'], '/viajes/pilot.js': ['054ebc4f451ad97a0108c53e02365c16', 72991, '25cd67554f82027133dfaafbfc1c12769e4009f39d0cc53494dc6b2fcf0c84df'], '/viajes/privacidad.html': ['2f657b1cdab577780cf55e8b821f526a', 1652, '5441562acaf8fef0d00979194209e3ac2ca81f01e49ccd76760e02e705e61aeb'], '/viajes/ui-v113.css': ['6d5a7b9fdbf23a7d946011aa8e00edf9', 6929, '330cca95f7bf70fb246404e36ef27f9d9437eb44a7c17d316c29b263a7819495']}
           assert len(MANIFEST)==42 and MANIFEST['/descargas/BM-Viajes-Android-v126.apk'][2]=='45f32334d322110b9eedb93469e2fb354ad284fc53a0fae27c5b15342d6b4a49'
-          session=call('/workers/scripts/'+worker+'/assets-upload-session',{'manifest':{p:{'hash':x[0],'size':x[1]} for p,x in MANIFEST.items()}})
-          assert not session.get('buckets')
-          jwt=session.get('jwt');assert jwt and isinstance(jwt,str)
-          cfg={k:v for k,v in ((base.get('assets') or {}).get('config') or {}).items() if k in ('html_handling','not_found_handling','run_worker_first','base_path') and v is not None}
-          bindings=[{'name':n,'type':'inherit','version_id':pin} for n in ab if n!='ASSETS']
-          bindings.append({'name':'ASSETS','type':'assets'})
-          bindings.extend({'name':n,'type':'plain_text','text':'true'} for n in flags)
-          bindings.append({'name':'BM_REVIEW_DB','type':'d1','database_id':review})
-          bindings.extend({'name':n,'type':'secret_text','text':v} for n,v in conf.items())
-          body={k:base[k] for k in ('compatibility_date','compatibility_flags','usage_model','placement','limits','cache_options','exports') if base.get(k) is not None}
-          body.update(main_module=cand['main_module'],modules=modules,bindings=bindings,assets={'jwt':jwt,'config':cfg},annotations={'workers/message':'BM Viajes - baja de cuentas y revisión; API de cuentas previa preservada'})
+          s=call('/workers/scripts/'+worker+'/assets-upload-session',{'manifest':{p:{'hash':x[0],'size':x[1]} for p,x in MANIFEST.items()}})
+          assert not s.get('buckets');jwt=s.get('jwt');assert jwt and isinstance(jwt,str)
+          bindings=[{'name':n,'type':'inherit','version_id':pin} for n in binding if n!='ASSETS']+[{'name':'ASSETS','type':'assets'}]
+          body={k:v[k] for k in ('compatibility_date','compatibility_flags','usage_model','placement','limits','cache_options','exports') if v.get(k) is not None}
+          body.update(main_module=v['main_module'],modules=v['modules'],bindings=bindings,assets={'jwt':jwt,'config':cfg},annotations={'workers/message':'BM Viajes: visita de política pública atendida por Worker para mostrar enlace de baja'})
           assert active()==old
           result=call(versions+'?deploy=false',body);nid=result['id']
           rb=call(versions+'/'+nid+'?include=modules')
-          assert rb['main_module']==cand['main_module'] and {m['name']:m['content_base64'] for m in rb['modules']}=={m['name']:m['content_base64'] for m in modules}
-          rbb={x['name']:x for x in rb['bindings']}
-          assert rbb['DB'].get('database_id',rbb['DB'].get('id'))==prod and rbb['BM_REVIEW_DB'].get('database_id',rbb['BM_REVIEW_DB'].get('id'))==review
-          assert all(rbb[n].get('text')=='true' for n in flags)
+          assert rb['main_module']==v['main_module']
+          assert {m['name']:m['content_base64'] for m in rb['modules']}=={m['name']:m['content_base64'] for m in v['modules']}
+          rbbs={x['name']:x for x in rb['bindings']}
+          assert set(rbbs)==set(binding) and all(rbbs[n]['type']==x['type'] for n,x in binding.items())
+          assert rbbs['DB'].get('database_id',rbbs['DB'].get('id'))==binding['DB'].get('database_id',binding['DB'].get('id'))
+          assert rbbs['BM_REVIEW_DB'].get('database_id',rbbs['BM_REVIEW_DB'].get('id'))==binding['BM_REVIEW_DB'].get('database_id',binding['BM_REVIEW_DB'].get('id'))
+          c=(rb.get('assets') or {}).get('config') or {}
+          assert c.get('run_worker_first')==proposed and all(c.get(k)==x for k,x in cfg.items())
           assert active()==old
-          print('NUEVA VERSION VERIFICADA ANTES DE ACTIVAR:',nid)
-          d=call(dep,{'strategy':'percentage','versions':[{'version_id':nid,'percentage':100}]})
+          call(dep,{'strategy':'percentage','versions':[{'version_id':nid,'percentage':100}]})
           assert active()[1]==nid
-          print('BAJA Y REVISION ACTIVAS:',nid)
-          print('Rollback previo review-only:',active_review)
-          print('Ningún viaje modificado; APK v126 y QR con 42 assets preservados. API normal de cuentas continúa por el handler original.')
+          print('PRIVACY ROUTE FIRST ACTIVE:',nid)
+          print('Sólo /viajes/privacidad; código, datos y 42 assets conservados.')
           PY
