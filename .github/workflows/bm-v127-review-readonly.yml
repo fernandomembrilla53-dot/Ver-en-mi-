@@ -34,7 +34,7 @@ jobs:
           assert len(v)==1 and v[0]['percentage']==100,'Distribución distinta, detener'
           vid=v[0]['version_id']; print('VERSION_ACTIVA:',vid)
           assert vid=='5e6ce71e-5cfa-4c04-876e-bd99ea74b112','Versión cambió, detener'
-          m=get('/workers/workers/'+worker+'/versions/'+vid)
+          m=get('/workers/workers/'+worker+'/versions/'+vid+'?include=modules')
           b={x['name']:x for x in m.get('bindings',[])}
           print('ENTRY:',m.get('main_module'))
           cfg=(m.get('assets') or {}).get('config') or {}
@@ -51,5 +51,8 @@ jobs:
               source=base64.b64decode(entry['content_base64']).decode(errors='replace')
               print('ENTRY_REFERENCES_REVIEW_GATEWAY:', 'reviewGateway' in source)
               print('ENTRY_REFERENCES_REVISION:', '/revision' in source)
+              for line in source.splitlines():
+                  if any(x in line for x in ('reviewGateway','/revision','async fetch','ORIGIN','review(req','review(request','reviewResponse','await review','if (','if(')) and len(line)<250 and not any(x in line.lower() for x in ('secret','password','token','authorization','marker')):
+                      print('ENTRY_ROUTE:',line.strip())
           print('READ_ONLY: no requests to ride endpoints; no writes.')
           PY
