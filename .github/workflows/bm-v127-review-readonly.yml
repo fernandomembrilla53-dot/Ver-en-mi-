@@ -1,0 +1,55 @@
+name: BM Viajes - diagnóstico de ruta de revisión (solo lectura)
+on:
+  push:
+    branches: [qa/bm-viajes-v127-review-404-20261226]
+    paths: ['.github/workflows/bm-v127-review-readonly.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      CF_TOKEN: ${{ secrets.BM_VIAJES_CLOUDFLARE_API_TOKEN }}
+      CF_ACCOUNT: d41d328f1e8a9ba2131aba8b57923f2a
+    steps:
+      - name: Leer únicamente metadatos de publicación del Worker BM Viajes
+        run: |
+          python3 - <<'PY'
+          import os,urllib.request,urllib.error,json,hashlib,base64
+          root='https://api.cloudflare.com/client/v4/accounts/'+os.environ['CF_ACCOUNT']
+          worker='bm-viajes-api'
+          token=os.environ.get('CF_TOKEN')
+          assert token,'Falta credencial autorizada'
+          def get(path):
+              req=urllib.request.Request(root+path,headers={'Authorization':'Bearer '+token,'Accept':'application/json'},method='GET')
+              try:
+                  with urllib.request.urlopen(req,timeout=25) as r: d=json.load(r)
+              except urllib.error.HTTPError as e:
+                  raise SystemExit('Consulta de metadatos HTTP '+str(e.code))
+              assert d.get('success') is True
+              return d['result']
+          d=get('/workers/scripts/'+worker+'/deployments')['deployments'][0]
+          v=d['versions']
+          assert len(v)==1 and v[0]['percentage']==100,'Distribución distinta, detener'
+          vid=v[0]['version_id']; print('VERSION_ACTIVA:',vid)
+          assert vid=='5e6ce71e-5cfa-4c04-876e-bd99ea74b112','Versión cambió, detener'
+          m=get('/workers/workers/'+worker+'/versions/'+vid)
+          b={x['name']:x for x in m.get('bindings',[])}
+          print('ENTRY:',m.get('main_module'))
+          cfg=(m.get('assets') or {}).get('config') or {}
+          print('ASSET_ROUTING:',json.dumps({k:cfg.get(k) for k in ('run_worker_first','html_handling','not_found_handling','base_path')}))
+          print('REVIEW_FLAG_ACTIVE:',b.get('BM_REVIEW_ENABLED',{}).get('text')=='true')
+          print('REVIEW_BINDINGS:',json.dumps({k:b.get(k,{}).get('type','missing') for k in ('BM_REVIEW_DB','BM_REVIEW_MARKER','BM_REVIEW_AUTH_SECRET','BM_REVIEW_PASSENGER_HASH','BM_REVIEW_DRIVER_HASH')}))
+          def did(n): return b.get(n,{}).get('database_id',b.get(n,{}).get('id'))
+          print('ISOLATED_DATABASE_BINDING:',bool(did('DB') and did('BM_REVIEW_DB') and did('DB')!=did('BM_REVIEW_DB')))
+          modules={x['name']:x for x in m.get('modules',[])}
+          n='bm-v127-play/review-gateway.mjs'
+          print('REVIEW_GATEWAY_MATCHES_TESTED_SOURCE:',n in modules and hashlib.sha256(base64.b64decode(modules[n]['content_base64'])).hexdigest()=='26c0735e6dd820b24f276bbb38c0253c40fffeb40cf63b712714f3ff183bf66e')
+          entry=modules.get(m.get('main_module'),{})
+          if entry:
+              source=base64.b64decode(entry['content_base64']).decode(errors='replace')
+              print('ENTRY_REFERENCES_REVIEW_GATEWAY:', 'reviewGateway' in source)
+              print('ENTRY_REFERENCES_REVISION:', '/revision' in source)
+          print('READ_ONLY: no requests to ride endpoints; no writes.')
+          PY
