@@ -54,5 +54,12 @@ jobs:
               for line in source.splitlines():
                   if any(x in line for x in ('reviewGateway','/revision','async fetch','ORIGIN','review(req','review(request','reviewResponse','await review','if (','if(')) and len(line)<250 and not any(x in line.lower() for x in ('secret','password','token','authorization','marker')):
                       print('ENTRY_ROUTE:',line.strip())
+          for n in (m.get('main_module'),'bm-v127-play/apply-compliance.mjs'):
+              if n not in modules: continue
+              x=base64.b64decode(modules[n]['content_base64']).decode(errors='replace')
+              print('MODULE:',n)
+              for line in x.splitlines():
+                  if (n==m.get('main_module') or any(k in line for k in ('reviewGateway','reviewRoute','review(req','/revision','integrate','return async','return {','async fetch','await review','const review'))) and len(line)<250 and not any(k in line.lower() for k in ('secret','password','token','authorization','marker','email')):
+                      print('ROUTING:',line.strip())
           print('READ_ONLY: no requests to ride endpoints; no writes.')
           PY
