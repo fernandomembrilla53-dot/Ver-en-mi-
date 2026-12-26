@@ -59,7 +59,7 @@ jobs:
               x=base64.b64decode(modules[n]['content_base64']).decode(errors='replace')
               print('MODULE:',n)
               for line in x.splitlines():
-                  if (n==m.get('main_module') or any(k in line for k in ('reviewGateway','reviewRoute','review(req','/revision','integrate','return async','return {','async fetch','await review','const review'))) and len(line)<250 and not any(k in line.lower() for k in ('secret','password','token','authorization','marker','email')):
-                      print('ROUTING:',line.strip())
+                  if (n==m.get('main_module') or any(k in line for k in ('reviewGateway','reviewRoute','review(req','/revision','integrate','return async','return {','async fetch','await review','const review'))) and not any(k in line.lower() for k in ('secret','password','token','authorization','marker','email')):
+                      print('ROUTING:',line.strip()[:1500])
           print('READ_ONLY: no requests to ride endpoints; no writes.')
           PY
