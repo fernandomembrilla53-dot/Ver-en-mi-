@@ -1,0 +1,43 @@
+name: El Pacto - comprobar cuota de IA sin cargos
+on:
+  push:
+    branches: [qa/el-pacto-ai-free-check-20261226]
+    paths: ['.github/workflows/el-pacto-ai-readonly.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      CF_TOKEN: ${{ secrets.BM_VIAJES_CLOUDFLARE_API_TOKEN }}
+      CF_ACCOUNT: d41d328f1e8a9ba2131aba8b57923f2a
+    steps:
+      - name: Verificar solo plan de Workers y disponibilidad del nuevo nombre
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.error, json, os
+          assert os.environ.get('CF_TOKEN')
+          base='https://api.cloudflare.com/client/v4/accounts/'+os.environ['CF_ACCOUNT']
+          def get(p):
+              q=urllib.request.Request(base+p,headers={'Authorization':'Bearer '+os.environ['CF_TOKEN'],'Accept':'application/json'})
+              try:
+                  with urllib.request.urlopen(q,timeout=20) as r:return r.status,json.load(r)
+              except urllib.error.HTTPError as e:
+                  try:d=json.load(e)
+                  except Exception:d={}
+                  return e.code,d
+          status,d=get('/subscriptions')
+          print('BILLING_HTTP:',status,'BILLING_READ_OK:',status==200 and d.get('success') is True)
+          if status==200 and d.get('success') is True and isinstance(d.get('result'),list):
+              workers=[r for r in d['result'] if 'worker' in str(r.get('rate_plan',{})).lower() or 'workers' in str(r.get('component_values',[])).lower()]
+              active=[r for r in workers if r.get('state') not in ('Cancelled','Expired','Failed')]
+              paid=any(float(r.get('price') or 0)>0 or any(q in str(r.get('rate_plan')).lower() for q in ('paid','unbound','standard')) for r in active)
+              free=any('free' in str(r.get('rate_plan')).lower() and not float(r.get('price') or 0) for r in active)
+              print('WORKERS_PAID_DETECTED:',paid,'WORKERS_EXPLICIT_FREE_PLAN:',free,'NO_ACTIVE_WORKER_SUBSCRIPTION:',not bool(active))
+              print('SUBSCRIPTION_LIST_COMPLETE:',not d.get('result_info',{}).get('total_pages',1)>1)
+          w,wd=get('/workers/scripts/el-pacto-ia/settings')
+          print('NEW_WORKER_NAME_HTTP:',w,'EXISTS:',w==200 and wd.get('success') is True)
+          # No model requests, resource changes, or billing modifications.
+          print('READ_ONLY: no resources or invoices altered.')
+          PY
